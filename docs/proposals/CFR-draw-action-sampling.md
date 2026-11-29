@@ -102,3 +102,7 @@ fast sizing、`max_draw=5`、bucket、stack 20、seed 42、simple + uniform,和 
 限制:
 - 只有一個 seed、fast sizing、雲端計時(同時跑多個工作)。
 - full sizing 的加速倍數沒量過:postdraw 子樹更大，加速應該不會更小 **[推測]**,但要在筆電上實測。
+
+## 7. 決定(day76)
+
+使用者決定採用 k = 4。full sizing 雲端實測(前 300 次迭代):k = 4 56 s / 43,578 節點,k = 0 384 s(約 6.9 倍)。C1 新解 `hu_d5_full_bucket_s20_e70s_ds4`(e70s + k = 4)交給筆電跑(`docs/PENDING_RUNS.md` 第 2 項):同樣時間對 e70s 8k、同樣迭代數對 e70 32k。
