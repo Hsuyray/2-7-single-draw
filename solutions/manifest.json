@@ -183,7 +183,39 @@
         "iteration_weighting": "uniform",
         "traversal_mode": "external_sampling"
       },
-      "checkpoints": [],
+      "checkpoints": [
+        {
+          "cfr_nodes": 1342329,
+          "created_at_utc": "2026-11-26T01:24:55+00:00",
+          "evaluation": {
+            "benchmark_run": true,
+            "checkpoint_sha256": "040606101e1f8d4e245631e05af19669ddf101514da7f3b69751172742b6eb91",
+            "evaluated_at_utc": "2026-11-26T07:31:07+00:00",
+            "failing_gates": [
+              "Q1",
+              "Q2",
+              "Q3",
+              "Q6"
+            ],
+            "gates_version": 2,
+            "preset": "standard",
+            "report_path": "hu_d5_full_bucket_s20_e70s/eval/strategy_008000__04060610__standard__s2027.json",
+            "sbr_lower_bound": 2.240924626935517,
+            "sbr_mean_gain": 3.4927000000000015,
+            "sbr_standard_error": 0.6258876865322422,
+            "seed": 2027,
+            "verdict": "FAIL"
+          },
+          "git_commit": "1516830027775f1fcad613fb2bf65085e733e5da",
+          "iterations": 8000,
+          "path": "hu_d5_full_bucket_s20_e70s/strategy_008000.chk.gz",
+          "peak_rss_gb_max": 3.3641815185546875,
+          "sha256": "040606101e1f8d4e245631e05af19669ddf101514da7f3b69751172742b6eb91",
+          "size_bytes": 15337024,
+          "training_segments": 1,
+          "wall_seconds_total": 28011.003233199997
+        }
+      ],
       "game": {
         "big_blind": 2.0,
         "big_blind_ante": 1.5,
@@ -201,7 +233,78 @@
       "released": null,
       "seed": 42,
       "seed_mode": "sequential",
-      "status": "planned"
+      "status": "training"
+    },
+    "hu_d5_full_bucket_s20_e70s_ds4": {
+      "abstraction": {
+        "abstraction": "bucket",
+        "average_mode": "simple",
+        "bet_sizing": "full",
+        "draw_action_mode": "auto",
+        "draw_action_sampling": 4,
+        "iteration_weighting": "uniform",
+        "traversal_mode": "external_sampling"
+      },
+      "checkpoints": [
+        {
+          "cfr_nodes": 619822,
+          "created_at_utc": "2026-12-02T09:06:57+00:00",
+          "evaluation": null,
+          "git_commit": "23dfef5f73c8fc325c818dc60d032bb98b760f7c",
+          "iterations": 8000,
+          "path": "hu_d5_full_bucket_s20_e70s_ds4/strategy_008000.chk.gz",
+          "peak_rss_gb_max": 1.8452873229980469,
+          "sha256": "64636953223d7454bf3e7e2304e5df7758ae025ccefb585dfbeb61dee9fd43b9",
+          "size_bytes": 7356550,
+          "training_segments": 1,
+          "wall_seconds_total": 4552.641328900005
+        },
+        {
+          "cfr_nodes": 908799,
+          "created_at_utc": "2026-12-02T10:44:39+00:00",
+          "evaluation": null,
+          "git_commit": "23dfef5f73c8fc325c818dc60d032bb98b760f7c",
+          "iterations": 16000,
+          "path": "hu_d5_full_bucket_s20_e70s_ds4/strategy_016000.chk.gz",
+          "peak_rss_gb_max": 2.8709144592285156,
+          "sha256": "b70b3cb615bcf5e2908b9fa7f0da61476aa1145b1dc2350dad6a818c76dcc920",
+          "size_bytes": 11997197,
+          "training_segments": 2,
+          "wall_seconds_total": 10294.408529100008
+        },
+        {
+          "cfr_nodes": 1242223,
+          "created_at_utc": "2026-12-02T14:25:23+00:00",
+          "evaluation": null,
+          "git_commit": "23dfef5f73c8fc325c818dc60d032bb98b760f7c",
+          "iterations": 32000,
+          "path": "hu_d5_full_bucket_s20_e70s_ds4/strategy_032000.chk.gz",
+          "peak_rss_gb_max": 3.851856231689453,
+          "sha256": "b46947ea45e524202b3b357049c786acde66ff8f8823de4da0dfabf002a0ee2c",
+          "size_bytes": 18616211,
+          "training_segments": 3,
+          "wall_seconds_total": 23373.529818399926
+        }
+      ],
+      "game": {
+        "big_blind": 2.0,
+        "big_blind_ante": 1.5,
+        "max_draw": 5,
+        "player_count": 2,
+        "small_blind": 1.0,
+        "stack": 20.0
+      },
+      "milestones": [
+        8000,
+        16000,
+        32000,
+        64000
+      ],
+      "note": "Day76: hu_d5_full_bucket_s20_e70s plus draw-action sampling k=4 (docs/proposals/CFR-draw-action-sampling.md); one variable changed vs e70s. Trained with button_seat=0 only; button 1 needs D1 seat relabelling.",
+      "released": null,
+      "seed": 42,
+      "seed_mode": "sequential",
+      "status": "training"
     }
   }
 }
