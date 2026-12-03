@@ -463,3 +463,24 @@ Run: `scripts/train_weighting_variant.py`, `max_draw=5`, bucket, `fast` sizing, 
 
 Equal iterations: worse (expected noise cost). Equal (less) wall-clock: draw near-uniform 26% → 9%, coverage +3.4 points (Q1, Q2 pass for the first time), SBR −1.54 (~3 SE or more); vs uniform and head-to-head within 1 SE. vs call_station −0.37 (~1.8 SE): below the 2 SE falsification threshold, to watch. No falsification condition triggered: k=4 recommended. Single seed, fast sizing; the speed-up at `full` sizing is not measured.
 
+
+
+## C1 draw-action sampling solution, 32k (day77, laptop)
+
+`hu_d5_full_bucket_s20_e70s_ds4` = `hu_d5_full_bucket_s20_e70s` + `--draw-action-sampling 4` (one variable). `solve_library train --until 32000`: 8k 4,553 s / 619,822 info sets, 16k 10,294 s / 908,799, 32k 23,374 s / 1,242,223; peak RSS 3.85 GB (final save). A2 `standard`, seed 2027: `solutions/hu_d5_full_bucket_s20_e70s_ds4/eval/`, sha256 `b46947ea…`; gates FAIL Q3 (draw, postdraw) and Q6; Q1, Q2 pass. Head-to-head reports in `experiments/eval/ds4_32k_vs_e70s_8k/` and `experiments/eval/ds4_32k_vs_e70_32k/`. e70 is reach averaging, e70s / ds4 simple: only e70s 8k is a one-variable comparison.
+
+| | e70 8k | e70s 8k | **ds4 32k** | e70 16k | e70 32k |
+|---|---|---|---|---|---|
+| training s (laptop) | 16,341 | 28,011 | **23,374** | 44,779 | 80,143 |
+| info sets | 1,342,329 | 1,342,329 | 1,242,223 | 1,691,842 | 2,047,494 |
+| coverage | 92.35% | 92.98% | 97.03% | 95.65% | 97.71% |
+| near-uniform when played (pre / draw / post) | 21.2 / 45.0 / 29.3% | 13.8 / 33.4 / 21.9% | 5.2 / 13.5 / 22.9% | 13.7 / 31.3 / 18.2% | 8.1 / 21.2 / 10.4% |
+| deals with any miss | 21.79% | 20.29% | 9.93% | 13.22% | 7.36% |
+| SBR mean | 3.63 | 3.49 | 2.58 | 3.01 | 1.77 |
+| vs uniform / vs call_station | +1.32 / +0.15 | +1.77 / +0.19 | +2.11 / +0.48 | +1.97 / +0.72 | +2.66 / +1.09 |
+| head-to-head (ds4 32k vs) | | +0.13 ± 0.14 | | | −1.08 ± 0.14 |
+
+- Speed-up at `full` sizing on the laptop: ~3.5× per iteration (8k 4,553 s vs e70 16,341 s; 32k 23,374 s vs 80,143 s), not the 6.9× of the cloud's first 300 iterations. e70s 8k (28,011 s) ran on a slow laptop day.
+- vs e70s 8k (less time): draw near-uniform 33.4 → 13.5%, predraw 13.8 → 5.2%, coverage +4 points, SBR −0.9 (~2 SE), both baselines better; head-to-head +0.13 ± 0.14 (no difference). No falsification condition of `docs/proposals/CFR-draw-action-sampling.md` section 5 triggered; the cloud vs call_station concern did not replicate (+0.48 vs +0.19).
+- **Postdraw did not improve:** near-uniform when played 21.9% (e70s 8k) → 22.9%; postdraw coverage 95.95% (e70 32k 99.64%). Likely cause: training time is dominated by postdraw visits, so a 3.5× per-iteration speed-up means ~3.5× fewer postdraw visits per iteration; postdraw updates per hour stay about the same, while predraw and draw (a fixed number of updates per iteration) get the full 3.5×. Not verified by node counts.
+- vs e70 32k (same iterations, 3.4× the time): −1.08 ± 0.14 head-to-head and worse on every metric.
