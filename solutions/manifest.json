@@ -275,7 +275,23 @@
         {
           "cfr_nodes": 1242223,
           "created_at_utc": "2026-12-02T14:25:23+00:00",
-          "evaluation": null,
+          "evaluation": {
+            "benchmark_run": true,
+            "checkpoint_sha256": "b46947ea45e524202b3b357049c786acde66ff8f8823de4da0dfabf002a0ee2c",
+            "evaluated_at_utc": "2026-12-03T15:14:01+00:00",
+            "failing_gates": [
+              "Q3",
+              "Q6"
+            ],
+            "gates_version": 2,
+            "preset": "standard",
+            "report_path": "hu_d5_full_bucket_s20_e70s_ds4/eval/strategy_032000__b46947ea__standard__s2027.json",
+            "sbr_lower_bound": 1.2621041025198267,
+            "sbr_mean_gain": 2.5787250000000017,
+            "sbr_standard_error": 0.6583104487400875,
+            "seed": 2027,
+            "verdict": "FAIL"
+          },
           "git_commit": "23dfef5f73c8fc325c818dc60d032bb98b760f7c",
           "iterations": 32000,
           "path": "hu_d5_full_bucket_s20_e70s_ds4/strategy_032000.chk.gz",
