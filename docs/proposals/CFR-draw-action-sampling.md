@@ -129,3 +129,25 @@ fast sizing、`max_draw=5`、bucket、stack 20、seed 42、simple + uniform,和 
 - 同樣迭代數(對 e70 32k,它花 3.4 倍時間):對打 −1.08 ± 0.14,每一項都比較差。
 
 下一步：繼續訓練到 64k(累計約 42,000 s,和 e70 16k 的 44,779 s 差不多),再評估，看 postdraw 是否跟著時間改善(`docs/PENDING_RUNS.md`)。
+
+## 9. postdraw 為什麼沒變好(day78,雲端診斷)
+
+`scripts/diagnose_postdraw_updates.py`:k = 0 和 k = 4 各訓練 1,500 s(fast sizing、simple、seed 42,兩個同時跑),再用平均策略打 5,000 局(seed 2027),對每個實際打到的決策讀它在訓練中被更新幾次。結果在 `experiments/draw_sampling/postdraw_diag/`。
+
+| fast sizing, 25 min each | k = 0 | k = 4 |
+|---|---|---|
+| iterations | 3,500 | 18,900 (5.4×) |
+| traverser postdraw visits / iteration | 142 | 20 (7.1× fewer) |
+| regret updates / hour: predraw / draw / postdraw | 35.7k / 48.9k / **1,172k** | 200k / 296k / **903k** |
+| average-strategy updates / hour, postdraw | 1,869k | 1,443k |
+| played postdraw states: median regret / average updates | 5 / 10 | 4 / 7 |
+| played postdraw states: never regret-updated | 8.8% | 10.3% |
+| played near-uniform (exact): predraw / draw / postdraw | 14.2 / 38.6 / 28.4% | 4.0 / 12.8 / 20.6% |
+| k = 4 postdraw traverser visits below a draw action kept with q < 1 | – | 89% |
+
+- **[確認] 抽樣沒有讓 postdraw 更新變多，反而少了約 23%**(regret 和平均策略的更新都是)。predraw 每小時多 5.6 倍,draw 多 6.1 倍。
+- **[確認] 原因**:一次迭代裡 postdraw 的工作幾乎都來自 traverser 在 draw 節點的展開：每展開一個換牌，就要把整棵 postdraw 子樹走一遍(k = 0 每次迭代 142 次 traverser 的 postdraw 拜訪)。抽樣只留約 4 / 32 個換牌，每次迭代的 postdraw 工作少約 7 倍，但每小時迭代數只多 5.4 倍。省下來的時間就是砍掉的 postdraw 工作，所以 postdraw 不可能變快。
+- 實際打到的 postdraw 狀態，每小時拿到的更新略少(regret 中位數 5 → 4,平均策略 10 → 7)。
+- **[假設，未測]** k = 4 的 postdraw 更新有 89% 帶 > 1 的重要性權重，雜訊較大，有效學習量可能比次數少 23% 還差一點。
+- 結論:postdraw 現在只靠訓練時間進步，速度跟原本差不多。對筆電 64k(約 42,000 s,和 e70 16k 時間相近)的預測：postdraw 打到時的近均勻接近 e70 16k 的 18%,不會更低。
+- 要讓 postdraw 也變快，必須讓「每一次 postdraw 子樹」變便宜或變得更有用，draw 抽樣本身做不到。

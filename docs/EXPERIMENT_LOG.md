@@ -484,3 +484,25 @@ Equal iterations: worse (expected noise cost). Equal (less) wall-clock: draw nea
 - vs e70s 8k (less time): draw near-uniform 33.4 → 13.5%, predraw 13.8 → 5.2%, coverage +4 points, SBR −0.9 (~2 SE), both baselines better; head-to-head +0.13 ± 0.14 (no difference). No falsification condition of `docs/proposals/CFR-draw-action-sampling.md` section 5 triggered; the cloud vs call_station concern did not replicate (+0.48 vs +0.19).
 - **Postdraw did not improve:** near-uniform when played 21.9% (e70s 8k) → 22.9%; postdraw coverage 95.95% (e70 32k 99.64%). Likely cause: training time is dominated by postdraw visits, so a 3.5× per-iteration speed-up means ~3.5× fewer postdraw visits per iteration; postdraw updates per hour stay about the same, while predraw and draw (a fixed number of updates per iteration) get the full 3.5×. Not verified by node counts.
 - vs e70 32k (same iterations, 3.4× the time): −1.08 ± 0.14 head-to-head and worse on every metric.
+
+
+## Why postdraw does not improve under draw-action sampling (day78, cloud)
+
+`scripts/diagnose_postdraw_updates.py`: one run per k, `max_draw=5`, bucket, `fast` sizing, simple + uniform, seed 42, 1,500 s training each (run concurrently), then 5,000 self-play deals (seed 2027) with the average strategy; each played decision is looked up in the training node to read its update counters. Output in `experiments/draw_sampling/postdraw_diag/`.
+
+| fast sizing, 25 min each | k = 0 | k = 4 |
+|---|---|---|
+| iterations | 3,500 | 18,900 (5.4×) |
+| traverser postdraw visits / iteration | 142 | 20 (7.1× fewer) |
+| regret updates / hour: predraw / draw / postdraw | 35.7k / 48.9k / **1,172k** | 200k / 296k / **903k** |
+| average-strategy updates / hour, postdraw | 1,869k | 1,443k |
+| played postdraw states: median regret / average updates | 5 / 10 | 4 / 7 |
+| played postdraw states: never regret-updated | 8.8% | 10.3% |
+| played near-uniform (exact): predraw / draw / postdraw | 14.2 / 38.6 / 28.4% | 4.0 / 12.8 / 20.6% |
+| k = 4 postdraw traverser visits below a draw action kept with q < 1 | – | 89% |
+
+- **Confirmed:** draw-action sampling does not raise the postdraw update rate; it lowers it by ~23% (regret and average-strategy updates per hour alike). Predraw gets 5.6× and draw 6.1× more regret updates per hour.
+- **Confirmed mechanism:** almost all postdraw work in an iteration comes from the traverser's draw fan-out: every expanded discard runs a whole postdraw subtree (k=0: 142 traverser postdraw visits per iteration). Sampling keeps ~4 of the 32 discards, so postdraw work per iteration falls ~7×, while iterations per hour rise only 5.4×. The time saved is exactly the postdraw work removed, so postdraw cannot gain.
+- Played postdraw states get slightly fewer updates per hour (median regret 5 → 4, average 7 vs 10). Exact near-uniform when played fell 28 → 21% here, within the noise of 2.5k played decisions; A2 at 8k / 32k fast showed no change (12.1 → 12.7%).
+- Hypothesis (not tested): 89% of k=4 postdraw traverser updates carry an importance weight > 1, which adds variance, so effective postdraw learning per hour is likely lower than the 23% drop in counts.
+- Consequence: postdraw now improves only with wall-clock time, at about the old rate. Prediction for the laptop 64k run (~42,000 s, ~e70 16k time): postdraw near-uniform when played near e70 16k (18%), not lower.
