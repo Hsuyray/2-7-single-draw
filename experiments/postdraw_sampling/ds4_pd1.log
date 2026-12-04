@@ -1,0 +1,53 @@
+{
+  "draw_action_sampling": 4,
+  "postdraw_action_sampling": 1,
+  "bet_sizing": "fast",
+  "iterations": 59300,
+  "elapsed_s": 3602.4,
+  "nodes": 355314,
+  "postdraw_traverser_visits_by_subtree_weight": {
+    "weighted": 844671,
+    "unweighted": 94801
+  },
+  "phases": {
+    "draw": {
+      "nodes": 100989,
+      "regret_updates_per_hour": 397355,
+      "strategy_updates_per_hour": 870166,
+      "played_decisions": 7309,
+      "played_states": 4467,
+      "played_median_regret_updates": 24,
+      "played_median_strategy_updates": 83,
+      "played_near_uniform": 0.0539,
+      "played_zero_regret_updates": 0.026,
+      "played_zero_strategy_updates": 0.0085,
+      "played_near_uniform_but_updated": 0.0194
+    },
+    "postdraw_betting": {
+      "nodes": 226888,
+      "regret_updates_per_hour": 938839,
+      "strategy_updates_per_hour": 1018635,
+      "played_decisions": 3072,
+      "played_states": 2950,
+      "played_median_regret_updates": 12.0,
+      "played_median_strategy_updates": 12.0,
+      "played_near_uniform": 0.1191,
+      "played_zero_regret_updates": 0.0365,
+      "played_zero_strategy_updates": 0.0339,
+      "played_near_uniform_but_updated": 0.0488
+    },
+    "predraw_betting": {
+      "nodes": 27437,
+      "regret_updates_per_hour": 263995,
+      "strategy_updates_per_hour": 447817,
+      "played_decisions": 11903,
+      "played_states": 3836,
+      "played_median_regret_updates": 61,
+      "played_median_strategy_updates": 145,
+      "played_near_uniform": 0.0166,
+      "played_zero_regret_updates": 0.0095,
+      "played_zero_strategy_updates": 0.0015,
+      "played_near_uniform_but_updated": 0.0055
+    }
+  }
+}
