@@ -506,3 +506,27 @@ Equal iterations: worse (expected noise cost). Equal (less) wall-clock: draw nea
 - Played postdraw states get slightly fewer updates per hour (median regret 5 → 4, average 7 vs 10). Exact near-uniform when played fell 28 → 21% here, within the noise of 2.5k played decisions; A2 at 8k / 32k fast showed no change (12.1 → 12.7%).
 - Hypothesis (not tested): 89% of k=4 postdraw traverser updates carry an importance weight > 1, which adds variance, so effective postdraw learning per hour is likely lower than the 23% drop in counts.
 - Consequence: postdraw now improves only with wall-clock time, at about the old rate. Prediction for the laptop 64k run (~42,000 s, ~e70 16k time): postdraw near-uniform when played near e70 16k (18%), not lower.
+
+
+## Postdraw-action sampling (day78, cloud)
+
+`--postdraw-action-sampling k` (`docs/proposals/CFR-postdraw-action-sampling.md`): the draw-sampling estimator applied at the traverser's postdraw betting nodes. Three concurrent runs via `scripts/diagnose_postdraw_updates.py`, `max_draw=5`, bucket, `fast` sizing, simple + uniform, draw sampling k=4, seed 42, 3,600 s each; A2 `standard` (seed 2027), k=1 and k=2 head-to-head vs k=0. Output in `experiments/postdraw_sampling/`.
+
+| postdraw k | 0 (baseline) | 2 | 1 |
+|---|---|---|---|
+| iterations / info sets | 42,200 / 397,979 | 56,300 / 371,265 | 59,300 / 355,314 |
+| regret updates / hour: predraw / draw / postdraw | 188k / 286k / 907k | 250k / 371k / 909k | 264k / 397k / 939k |
+| average updates / hour, postdraw | 1,425k | 1,134k | 1,019k |
+| played postdraw median regret / average updates | 9 / 17 | 11 / 14 | 12 / 12 |
+| coverage | 98.52% | 98.81% | 98.75% |
+| near-uniform when played (pre / draw / post) | 2.40 / 7.51 / 9.27% | 1.97 / 5.75 / 8.59% | 1.85 / 5.73 / 11.77% |
+| SBR mean | 3.24 | 2.74 | 3.18 |
+| vs uniform / vs call_station | +1.94 / +0.59 | +2.18 / +0.69 | +1.93 / +0.82 |
+| head-to-head vs k=0 | | +0.32 ± 0.14 | −0.08 ± 0.14 |
+
+- **Confirmed (falsification condition 1):** postdraw regret updates per hour do not rise (+0.2% / +3.5%). Iterations are only 1.33-1.41× faster and the saving is shared by all phases. The proposal's mechanism is wrong.
+- Confirmed: opponent average accumulation at postdraw falls 20-29% (opponent nodes are reached only below kept traverser actions).
+- k=1 makes postdraw near-uniform worse (Q3 FAIL). k=2: postdraw near-uniform −0.7 points and head-to-head +0.32 ± 0.14 (2.2 SE), single run, best of two settings; hypothesis: from the extra predraw/draw updates, not postdraw.
+- Hypothesis (not measured): the speed-up is small because postdraw subtrees are shallow and k·σ ≥ 1 for most actions while σ is still spread.
+- **Not adopted.** Code stays (default 0, fingerprints unchanged), not wired into the production entry points.
+
