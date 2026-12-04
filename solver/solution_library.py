@@ -148,6 +148,9 @@ def new_solution_entry(
     seed_mode: str = "sequential",
     traversal_mode: str = "external_sampling",
     draw_action_mode: str = "auto",
+    average_mode: str = "reach",
+    iteration_weighting: str = "uniform",
+    draw_action_sampling: int = 0,
     note: str = "",
 ) -> dict[str, Any]:
     if stack <= 0:
@@ -185,6 +188,9 @@ def new_solution_entry(
             "bet_sizing": bet_sizing,
             "traversal_mode": traversal_mode,
             "draw_action_mode": draw_action_mode,
+            "average_mode": average_mode,
+            "iteration_weighting": iteration_weighting,
+            "draw_action_sampling": draw_action_sampling,
         },
         "seed": seed,
         "seed_mode": seed_mode,
@@ -276,6 +282,16 @@ def training_argv(
         abstraction["draw_action_mode"],
         "--seed", str(entry["seed"]),
         "--seed-mode", entry["seed_mode"],
+        # Entries written before day75 have no average_mode:
+        # they were trained with "reach".
+        "--average-mode",
+        abstraction.get("average_mode", "reach"),
+        "--iteration-weighting",
+        abstraction.get("iteration_weighting", "uniform"),
+        # Entries written before day76 have no draw_action_sampling:
+        # they explore every draw action (0).
+        "--draw-action-sampling",
+        str(abstraction.get("draw_action_sampling", 0)),
     ]
 
 

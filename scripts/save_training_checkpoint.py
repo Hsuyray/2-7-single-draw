@@ -22,6 +22,8 @@ from solver.bet_sizing import (  # noqa: E402
     BetSizingPolicy,
 )
 from solver.cfr_trainer import (  # noqa: E402
+    AVERAGE_MODES,
+    ITERATION_WEIGHTINGS,
     CFRTrainer,
 )
 from solver.game_state import (  # noqa: E402
@@ -116,6 +118,47 @@ def parse_args(
             "external_sampling",
         ),
         default="external_sampling",
+    )
+
+    parser.add_argument(
+        "--average-mode",
+        choices=AVERAGE_MODES,
+        default="reach",
+        help=(
+            "How external sampling accumulates "
+            "the average strategy: reach (the "
+            "original, default) or simple "
+            "(Lanctot et al. 2009; "
+            "docs/proposals/"
+            "CFR-average-weighting.md)."
+        ),
+    )
+
+    parser.add_argument(
+        "--iteration-weighting",
+        choices=ITERATION_WEIGHTINGS,
+        default="uniform",
+        help=(
+            "uniform (the original, default) "
+            "or linear: iteration t adds t "
+            "times its regrets and average "
+            "weight (Linear CFR; docs/"
+            "proposals/CFR-linear-weighting.md)."
+        ),
+    )
+
+    parser.add_argument(
+        "--draw-action-sampling",
+        type=int,
+        default=0,
+        help=(
+            "0 (the original, default): explore "
+            "every draw action of the traverser. "
+            "k > 0: explore about k draw actions, "
+            "importance weighted; needs "
+            "--average-mode simple (docs/proposals/"
+            "CFR-draw-action-sampling.md)."
+        ),
     )
 
     parser.add_argument(
@@ -364,6 +407,32 @@ def training_config(
         "bet_sizing": args.bet_sizing,
         "seed": args.seed,
         "seed_mode": args.seed_mode,
+        # Only recorded when not the default, so training states
+        # saved before the option existed (all "reach") still
+        # resume.
+        **(
+            {"average_mode": args.average_mode}
+            if args.average_mode != "reach"
+            else {}
+        ),
+        **(
+            {
+                "iteration_weighting": (
+                    args.iteration_weighting
+                )
+            }
+            if args.iteration_weighting != "uniform"
+            else {}
+        ),
+        **(
+            {
+                "draw_action_sampling": (
+                    args.draw_action_sampling
+                )
+            }
+            if args.draw_action_sampling != 0
+            else {}
+        ),
     }
 
 
@@ -499,6 +568,13 @@ def main(
                 args.draw_action_mode
             ),
             random_seed=args.seed,
+            average_mode=args.average_mode,
+            iteration_weighting=(
+                args.iteration_weighting
+            ),
+            draw_action_sampling=(
+                args.draw_action_sampling
+            ),
             game_config=shared_game_config,
         )
 
@@ -620,6 +696,21 @@ def main(
     print(
         f"  traversal: "
         f"{args.traversal_mode}"
+    )
+
+    print(
+        f"  average mode: "
+        f"{args.average_mode}"
+    )
+
+    print(
+        f"  iteration weighting: "
+        f"{args.iteration_weighting}"
+    )
+
+    print(
+        f"  draw action sampling: "
+        f"{args.draw_action_sampling}"
     )
 
     print(

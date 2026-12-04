@@ -398,3 +398,89 @@ Reading:
 - Inference: in external-sampling MCCFR the current strategy stays noisy even when the average converges, so cur-vs-avg is not expected to reach 0; its trend across phases is the signal, not its level.
 - Inference: the 16k segment's slowness was laptop conditions: this segment ran at ~1,050 s per batch again with more nodes, and the test suite took 133 s (vs 284 s before the 16k run).
 - Not explained: SBR seat 1 repeats disagree by 1.9 chips (+0.71 / +2.64), more than the per-run SE (0.65) suggests. Consistent with the known SBR oscillation (CLAUDE.md, known limitations); not investigated.
+
+## Average-strategy weighting: current vs simple averaging (day74, cloud)
+
+One external-sampling run recording both averages (`scripts/compare_average_modes.py`, fingerprint identical to the unmodified trainer): `max_draw=5`, bucket, `fast` sizing, stack 20, seed 42; 8,000 iterations in 4,339 s, 358,987 nodes; eval peak RSS 0.6–1.0 GB. A2 `standard`, seed 2027. Reports in `experiments/average_modes/eval/`; design and full table in `docs/proposals/CFR-average-weighting.md` section 7.
+
+| | current 8k | simple 8k |
+|---|---|---|
+| coverage | 94.29% | 94.73% |
+| near-uniform when played (pre / draw / post) | 14.8 / 36.1 / 16.4% | 8.4 / 26.1 / 12.1% |
+| SBR mean | 3.71 ± 0.12 | 3.76 ± 0.07 |
+| vs uniform / vs call_station | +1.48 / +0.46 | +1.82 / +0.73 (± 0.12–0.15) |
+| head-to-head (simple vs current) | | +0.08 ± 0.13 |
+
+Simple averaging is less uniform in every phase and better against the fixed baselines; SBR and head-to-head show no difference (SBR's per-run SE is ~0.6). Nothing got significantly worse. Not falsified; adopted (user, day75).
+
+## Linear CFR: simple + linear vs simple + uniform (day75, cloud)
+
+`scripts/train_weighting_variant.py` (same deal sequence as the day74 run, so simple + uniform is the day74 simple checkpoint): `max_draw=5`, bucket, `fast` sizing, stack 20, seed 42, `--average-mode simple --iteration-weighting linear`. 2k in 1,209 s / 217,834 nodes; 8k in 5,253 s / 364,825 nodes (uniform: 358,987); eval peak RSS 1.03 GB. A2 `standard`, seed 2027, `--previous` = simple + uniform at the same iteration count. Reports in `experiments/linear_cfr/eval/`; full table in `docs/proposals/CFR-linear-weighting.md` section 7.
+
+| 8k | simple + uniform | simple + linear |
+|---|---|---|
+| coverage | 94.73% | 94.88% |
+| near-uniform when played (pre / draw / post) | 8.36 / 26.07 / 12.13% | 8.38 / 25.84 / 11.46% |
+| SBR mean | 3.76 ± 0.07 | 2.84 ± 0.97 |
+| vs uniform / vs call_station | +1.82 / +0.73 | +1.80 / +0.61 (± 0.12–0.15) |
+| head-to-head (linear vs uniform) | | −0.06 ± 0.14 |
+
+No metric differs by more than ~1 SE except postdraw near-uniform (−0.7 points, ~2 SE). The lower SBR mean comes with one very noisy seat (sd 1.89) and is within 1 SE. 2k was also within noise. By the proposal's falsification rule: **not adopted** at this scale; the code stays (default `uniform`). Hypothesis (untested): linear weighting discounts early regrets, but draw nodes get only a handful of updates by 8k, so per-node sample count, not early-iteration weight, is the bottleneck.
+
+## C1 simple-averaging solution, 8k (day76, laptop)
+
+`hu_d5_full_bucket_s20_e70s`: same game and settings as `hu_d5_full_bucket_s20_e70` (`max_draw=5`, bucket, `full` sizing, external sampling, seed 42 sequential) except `average_mode=simple`. `solve_library train --until 8000`, one segment: 27,906 s, 1,342,329 info sets (identical to e70 8k, as expected: same traversal and regrets), peak RSS 3.36 GB (during the final save). A2 `standard`, seed 2027: report in `solutions/hu_d5_full_bucket_s20_e70s/eval/`, checkpoint sha256 `04060610…`.
+
+| 8k | e70 (reach) | e70s (simple) |
+|---|---|---|
+| coverage | 92.35% | 92.98% |
+| near-uniform when played (pre / draw / post) | 21.15 / 45.03 / 29.28% | 13.76 / 33.37 / 21.89% |
+| deals with any miss | 21.79% | 20.29% |
+| SBR mean (lower bound) | 3.63 ± 0.31 (+2.38) | 3.49 ± 0.12 (+2.24) |
+| vs uniform / vs call_station | +1.32 / +0.15 | +1.77 / +0.19 (± 0.12–0.15) |
+| self-play seat 0 | +0.89 ± 0.10 | +0.84 ± 0.10 |
+
+Gates FAIL (Q1, Q2, Q3, Q6), as e70 8k. Replicates the day74 fast-sizing result at full sizing: less uniform in every phase, better vs uniform (~2.6 SE), no detectable difference in SBR or vs call_station. Head-to-head e70s vs e70 not run yet.
+
+Timing: training took 71% longer than e70 8k (16,341 s) and SBR 54% longer (21,523 s vs 13,984 s). SBR does not depend on the average mode, and a cloud timing of 300 full-sizing iterations gave reach 381 s / simple 384 s (same nodes, 170,391). Likely cause: the laptop ran slower during this run (power / thermal / other load), not the code. Not verified on the laptop.
+
+## Draw-action sampling (day76, cloud)
+
+`--draw-action-sampling k` (`CFRTrainer.draw_action_sampling`; default 0 = unchanged, fingerprints identical): at the traverser's draw nodes each discard action is expanded with probability min(1, max(0.05, k·σ)), importance-weighted (unbiased; needs external sampling + simple averaging). Design: `docs/proposals/CFR-draw-action-sampling.md`. Diagnosis (2k fast run): per iteration only one hand bucket per draw public node is updated; 32 draw actions each expand a full postdraw subtree, so 372 of 458 node visits per iteration are postdraw under the traverser's draw branches.
+
+Run: `scripts/train_weighting_variant.py`, `max_draw=5`, bucket, `fast` sizing, stack 20, seed 42, simple + uniform (same deal sequence as day74). k=4: 8k 838 s / 207,535 nodes, 32k 3,610 s / 365,807 nodes. k=0 baseline: 8k 4,833 s / 358,987 nodes (identical to day74 simple 8k, report identical). Concurrent cloud jobs, so timings are rough. A2 `standard`, seed 2027, reports in `experiments/draw_sampling/eval/`; head-to-head vs k=0 8k.
+
+| | k=0 8k | k=4 8k | k=4 32k (less time) |
+|---|---|---|---|
+| training s | 4,833 | 838 | 3,610 |
+| coverage | 94.73% | 92.64% | 98.13% |
+| near-uniform when played (pre / draw / post) | 8.36 / 26.07 / 12.13% | 8.73 / 24.28 / 45.71% | 2.90 / 9.10 / 12.66% |
+| deals with any miss | 14.49% | 19.51% | 5.92% |
+| SBR mean | 3.76 | 4.12 | 2.22 |
+| vs uniform / vs call_station | +1.82 / +0.73 | +1.05 / +0.37 | +1.94 / +0.37 (± 0.12–0.15) |
+| head-to-head vs k=0 8k | | −0.81 ± 0.14 | −0.14 ± 0.14 |
+| gates failing | Q1 Q2 Q3 Q6 | Q1 Q2 Q3 Q6 | Q3 (postdraw only), Q6 |
+
+Equal iterations: worse (expected noise cost). Equal (less) wall-clock: draw near-uniform 26% → 9%, coverage +3.4 points (Q1, Q2 pass for the first time), SBR −1.54 (~3 SE or more); vs uniform and head-to-head within 1 SE. vs call_station −0.37 (~1.8 SE): below the 2 SE falsification threshold, to watch. No falsification condition triggered: k=4 recommended. Single seed, fast sizing; the speed-up at `full` sizing is not measured.
+
+
+
+## C1 draw-action sampling solution, 32k (day77, laptop)
+
+`hu_d5_full_bucket_s20_e70s_ds4` = `hu_d5_full_bucket_s20_e70s` + `--draw-action-sampling 4` (one variable). `solve_library train --until 32000`: 8k 4,553 s / 619,822 info sets, 16k 10,294 s / 908,799, 32k 23,374 s / 1,242,223; peak RSS 3.85 GB (final save). A2 `standard`, seed 2027: `solutions/hu_d5_full_bucket_s20_e70s_ds4/eval/`, sha256 `b46947ea…`; gates FAIL Q3 (draw, postdraw) and Q6; Q1, Q2 pass. Head-to-head reports in `experiments/eval/ds4_32k_vs_e70s_8k/` and `experiments/eval/ds4_32k_vs_e70_32k/`. e70 is reach averaging, e70s / ds4 simple: only e70s 8k is a one-variable comparison.
+
+| | e70 8k | e70s 8k | **ds4 32k** | e70 16k | e70 32k |
+|---|---|---|---|---|---|
+| training s (laptop) | 16,341 | 28,011 | **23,374** | 44,779 | 80,143 |
+| info sets | 1,342,329 | 1,342,329 | 1,242,223 | 1,691,842 | 2,047,494 |
+| coverage | 92.35% | 92.98% | 97.03% | 95.65% | 97.71% |
+| near-uniform when played (pre / draw / post) | 21.2 / 45.0 / 29.3% | 13.8 / 33.4 / 21.9% | 5.2 / 13.5 / 22.9% | 13.7 / 31.3 / 18.2% | 8.1 / 21.2 / 10.4% |
+| deals with any miss | 21.79% | 20.29% | 9.93% | 13.22% | 7.36% |
+| SBR mean | 3.63 | 3.49 | 2.58 | 3.01 | 1.77 |
+| vs uniform / vs call_station | +1.32 / +0.15 | +1.77 / +0.19 | +2.11 / +0.48 | +1.97 / +0.72 | +2.66 / +1.09 |
+| head-to-head (ds4 32k vs) | | +0.13 ± 0.14 | | | −1.08 ± 0.14 |
+
+- Speed-up at `full` sizing on the laptop: ~3.5× per iteration (8k 4,553 s vs e70 16,341 s; 32k 23,374 s vs 80,143 s), not the 6.9× of the cloud's first 300 iterations. e70s 8k (28,011 s) ran on a slow laptop day.
+- vs e70s 8k (less time): draw near-uniform 33.4 → 13.5%, predraw 13.8 → 5.2%, coverage +4 points, SBR −0.9 (~2 SE), both baselines better; head-to-head +0.13 ± 0.14 (no difference). No falsification condition of `docs/proposals/CFR-draw-action-sampling.md` section 5 triggered; the cloud vs call_station concern did not replicate (+0.48 vs +0.19).
+- **Postdraw did not improve:** near-uniform when played 21.9% (e70s 8k) → 22.9%; postdraw coverage 95.95% (e70 32k 99.64%). Likely cause: training time is dominated by postdraw visits, so a 3.5× per-iteration speed-up means ~3.5× fewer postdraw visits per iteration; postdraw updates per hour stay about the same, while predraw and draw (a fixed number of updates per iteration) get the full 3.5×. Not verified by node counts.
+- vs e70 32k (same iterations, 3.4× the time): −1.08 ± 0.14 head-to-head and worse on every metric.
