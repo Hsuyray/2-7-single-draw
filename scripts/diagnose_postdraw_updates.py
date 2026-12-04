@@ -45,6 +45,9 @@ from solver.strategy_checkpoint import load_strategy_checkpoint  # noqa: E402
 def parse_args(argv=None) -> argparse.Namespace:
     parser = argparse.ArgumentParser(description=__doc__.split("\n")[1])
     parser.add_argument("--draw-action-sampling", type=int, default=0)
+    parser.add_argument("--postdraw-action-sampling", type=int, default=0)
+    parser.add_argument("--save-checkpoint", default=None,
+                        help="Also save the trained checkpoint here.")
     parser.add_argument("--seconds", type=float, required=True,
                         help="Training wall-clock budget.")
     parser.add_argument("--chunk", type=int, default=100,
@@ -69,6 +72,7 @@ def main(argv=None) -> None:
         bet_sizing=args.bet_sizing, seed=args.seed,
         average_mode="simple", iteration_weighting="uniform",
         draw_action_sampling=args.draw_action_sampling,
+        postdraw_action_sampling=args.postdraw_action_sampling,
     ))
 
     # Postdraw regret updates by subtree weight (instrumentation only:
@@ -112,10 +116,15 @@ def main(argv=None) -> None:
         totals[phase]["regret_updates"] += node.regret_update_count
         totals[phase]["strategy_updates"] += node.strategy_update_count
 
-    with tempfile.TemporaryDirectory() as tmp:
-        path = Path(tmp) / "diag.chk.gz"
-        trainer.save_checkpoint(path)
-        loaded = load_strategy_checkpoint(path)
+    if args.save_checkpoint:
+        Path(args.save_checkpoint).parent.mkdir(parents=True, exist_ok=True)
+        trainer.save_checkpoint(Path(args.save_checkpoint))
+        loaded = load_strategy_checkpoint(Path(args.save_checkpoint))
+    else:
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "diag.chk.gz"
+            trainer.save_checkpoint(path)
+            loaded = load_strategy_checkpoint(path)
     setup = setup_from_metadata(loaded.metadata)
     _, visits = evaluate_coverage(
         loaded.strategy_index, setup, deals=args.deals, seed=2027, top=0,
@@ -130,6 +139,7 @@ def main(argv=None) -> None:
 
     report = {
         "draw_action_sampling": args.draw_action_sampling,
+        "postdraw_action_sampling": args.postdraw_action_sampling,
         "bet_sizing": args.bet_sizing,
         "iterations": iterations,
         "elapsed_s": round(elapsed, 1),

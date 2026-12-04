@@ -211,3 +211,113 @@ def test_library_entries_carry_draw_action_sampling() -> None:
     del entry["abstraction"]["draw_action_sampling"]
     argv = training_argv(entry)
     assert argv[argv.index("--draw-action-sampling") + 1] == "0"
+
+
+# Postdraw-action sampling (day78,
+# docs/proposals/CFR-postdraw-action-sampling.md): the same scheme at
+# the traverser's postdraw betting nodes.
+
+
+def test_postdraw_bad_settings_are_rejected() -> None:
+    assert CFRTrainer().postdraw_action_sampling == 0
+
+    with pytest.raises(ValueError, match="non-negative integer"):
+        CFRTrainer(
+            traversal_mode="external_sampling",
+            average_mode="simple",
+            postdraw_action_sampling=-1,
+        )
+
+    with pytest.raises(ValueError, match="simple averaging"):
+        CFRTrainer(
+            traversal_mode="external_sampling",
+            average_mode="reach",
+            postdraw_action_sampling=2,
+        )
+
+
+def test_postdraw_off_is_unchanged() -> None:
+    assert fingerprint_trainer(
+        variant(20, draw_action_sampling=4, postdraw_action_sampling=0)
+    ) == fingerprint_trainer(
+        variant(20, draw_action_sampling=4)
+    )
+
+
+def test_postdraw_sampling_trains_valid_reproducible_strategies() -> None:
+    first = variant(30, draw_action_sampling=4, postdraw_action_sampling=2)
+    second = variant(30, draw_action_sampling=4, postdraw_action_sampling=2)
+    assert fingerprint_trainer(first) == fingerprint_trainer(second)
+    assert fingerprint_trainer(first) != fingerprint_trainer(
+        variant(30, draw_action_sampling=4)
+    )
+
+    for node in first.node_store.nodes.values():
+        strategy = node.average_strategy()
+        assert sum(strategy.values()) == pytest.approx(1.0)
+        assert all(
+            math.isfinite(p) and p >= 0.0 for p in strategy.values()
+        )
+        assert all(math.isfinite(r) for r in node.regret_sum.values())
+        assert node.strategy_weight_sum >= 0.0
+
+
+def first_postdraw_game(config) -> SingleDrawGame:
+    game = SingleDrawGame(config=config, button_seat=0, deck_seed=7)
+    trainer, _ = build_trainer(settings())
+    # button calls, big blind checks, both stand pat (action 0 = keep).
+    while game.phase != GamePhase.POSTDRAW_BETTING:
+        actions = trainer._legal_actions(game)
+        index = 1 if game.phase == GamePhase.PREDRAW_BETTING else 0
+        game = trainer._apply_node_action(game=game, action=actions[index])
+    return game
+
+
+def test_postdraw_traversal_matches_full_exploration(monkeypatch) -> None:
+    trainer, config = build_trainer(settings())
+    train(trainer, config, 40)
+    game = first_postdraw_game(config)
+    seat = game.acting_seat
+    actions = trainer._legal_actions(game)
+    assert len(actions) > 1
+    postdraw_node = trainer._get_node(
+        game=game, acting_seat=seat, actions=actions,
+    )
+
+    recorded: list[dict] = []
+
+    def add_regrets(node, regrets):
+        if node is postdraw_node:
+            recorded.append(dict(regrets))
+
+    monkeypatch.setattr(CFRNode, "add_regrets", add_regrets)
+    monkeypatch.setattr(
+        CFRNode, "accumulate_strategy", lambda node, realization_weight: None
+    )
+
+    def run(sampling: int, runs: int):
+        trainer.postdraw_action_sampling = sampling
+        values = [
+            trainer._external_sampling_cfr(
+                game=game, traversing_seat=seat, traverser_reach=1.0,
+            )
+            for _ in range(runs)
+        ]
+        return values, recorded[-runs:]
+
+    full_values, full_regrets = run(0, 300)
+    sampled_values, sampled_regrets = run(1, 3000)
+
+    def check(full, sampled):
+        se = math.sqrt(
+            pstdev(full) ** 2 / len(full)
+            + pstdev(sampled) ** 2 / len(sampled)
+        )
+        assert abs(fmean(full) - fmean(sampled)) <= 4 * se + 1e-9
+
+    check(full_values, sampled_values)
+    for action in actions:
+        check(
+            [r[action] for r in full_regrets],
+            [r[action] for r in sampled_regrets],
+        )

@@ -133,6 +133,11 @@ ITERATION_WEIGHTINGS: tuple[str, ...] = (
 #     average-strategy increment unbiased.
 DRAW_SAMPLE_FLOOR = 0.05
 
+# Postdraw-action sampling (day78,
+# docs/proposals/CFR-postdraw-action-sampling.md): the same scheme
+# at the traverser's postdraw betting nodes, with its own target k
+# (0 = explore every betting action, the original behaviour).
+
 
 @dataclass
 class CFRTrainer:
@@ -171,6 +176,8 @@ class CFRTrainer:
     iteration_weighting: IterationWeighting = "uniform"
 
     draw_action_sampling: int = 0
+
+    postdraw_action_sampling: int = 0
 
     game_config: (
         GameConfig
@@ -278,6 +285,33 @@ class CFRTrainer:
         ):
             raise ValueError(
                 "Draw action sampling needs "
+                "external sampling with simple "
+                "averaging."
+            )
+
+        if (
+            not isinstance(
+                self.postdraw_action_sampling,
+                int,
+            )
+            or self.postdraw_action_sampling < 0
+        ):
+            raise ValueError(
+                "Postdraw action sampling must "
+                "be a non-negative integer."
+            )
+
+        if (
+            self.postdraw_action_sampling > 0
+            and (
+                self.traversal_mode
+                != "external_sampling"
+                or self.average_mode
+                != "simple"
+            )
+        ):
+            raise ValueError(
+                "Postdraw action sampling needs "
                 "external sampling with simple "
                 "averaging."
             )
@@ -626,12 +660,24 @@ class CFRTrainer:
                 )
             )
 
-        if (
-            self.draw_action_sampling > 0
-            and game.phase == GamePhase.DRAW
+        sampling_target = 0
+
+        if game.phase == GamePhase.DRAW:
+            sampling_target = (
+                self.draw_action_sampling
+            )
+        elif (
+            game.phase
+            == GamePhase.POSTDRAW_BETTING
         ):
+            sampling_target = (
+                self.postdraw_action_sampling
+            )
+
+        if sampling_target > 0:
             return self._sampled_draw_node(
                 game=game,
+                target=sampling_target,
                 node=node,
                 actions=actions,
                 strategy=strategy,
@@ -717,6 +763,7 @@ class CFRTrainer:
         self,
         *,
         game: SingleDrawGame,
+        target: int,
         node,
         actions: tuple[
             SolverAction,
@@ -731,7 +778,9 @@ class CFRTrainer:
         sample_weight: float,
     ) -> float:
         """
-        Traverser draw node with draw-action sampling: explore each
+        Traverser draw node with draw-action sampling (also used at
+        postdraw betting nodes with postdraw_action_sampling; target
+        is the k of that phase): explore each
         action independently with probability q(a) (draw_inclusion_
         probabilities) and return the importance-weighted estimates
         of sampled_draw_estimates. The subtree below a kept action
@@ -740,7 +789,7 @@ class CFRTrainer:
         inclusion = draw_inclusion_probabilities(
             actions=actions,
             strategy=strategy,
-            target=self.draw_action_sampling,
+            target=target,
         )
 
         sampled_utilities: dict[
