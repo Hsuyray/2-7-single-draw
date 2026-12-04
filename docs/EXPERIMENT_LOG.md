@@ -530,3 +530,24 @@ Equal iterations: worse (expected noise cost). Equal (less) wall-clock: draw nea
 - Hypothesis (not measured): the speed-up is small because postdraw subtrees are shallow and k·σ ≥ 1 for most actions while σ is still spread.
 - **Not adopted.** Code stays (default 0, fingerprints unchanged), not wired into the production entry points.
 
+
+## C1 draw-action sampling solution, 64k (day78, laptop)
+
+`hu_d5_full_bucket_s20_e70s_ds4` resumed from 32k to 64k: 27,661 s for this leg (0.86 s/iteration vs 0.73 in the first half), 51,180 s cumulative; 1,602,603 info sets; training RSS ~2.7 GB, peak 5.06 GB during the final save. A2 `standard`, seed 2027; head-to-head via `--sections previous` (`experiments/eval/ds4_64k_vs_e70_16k`, `ds4_64k_vs_ds4_32k`).
+
+| | ds4 32k | ds4 64k | e70 16k | e70 32k |
+|---|---|---|---|---|
+| cumulative time | 23,374 s | 51,180 s | 44,779 s | 80,143 s |
+| coverage (postdraw) | 97.03% (95.95%) | 98.53% (98.32%) | 95.65% (98.75%) | 97.71% (99.64%) |
+| near-uniform when played (pre / draw / post) | 5.2 / 13.5 / 22.9% | 3.1 / 7.9 / 11.8% | 13.7 / 31.3 / 18.2% | 8.1 / 21.2 / 10.4% |
+| SBR mean (seat 0 / 1) | 2.58 (2.99 / 2.17) | 3.54 (2.68 / 4.41) | 3.01 | 1.77 |
+| vs uniform / vs call_station | +2.11 / +0.48 | +2.52 / +0.56 | +1.97 / +0.72 | +2.66 / +1.09 |
+| head-to-head, ds4 64k vs | +0.29 ± 0.14 | | +0.10 ± 0.14 | |
+| gates | FAIL Q3, Q6 | FAIL Q3 (postdraw 11.8%), Q6 | | |
+
+- **Confirmed:** postdraw improved more than the day78 diagnosis predicted (near-uniform when played 22.9 → 11.8%, predicted ~18%); e70 needed 80,143 s to reach 10.4%. Hypothesis (not measured): sharper predraw/draw strategies concentrate the played postdraw states on frequently-updated public nodes.
+- vs e70 16k (~13% less time): head-to-head no difference (+0.10 ± 0.14), every coverage and near-uniform figure better except postdraw coverage (98.32 vs 98.75%).
+- vs ds4 32k: head-to-head +0.29 ± 0.14 (2.0 SE), vs uniform +0.41 (~2.3 SE).
+- **Confirmed:** SBR rose 2.58 → 3.54, almost all in seat 1 (2.17 → 4.41), ~2 SE on the mean, against the head-to-head direction. Unresolved: noise (32k seat-1 runs were 1.38 / 2.96) or a real seat-1 leak that grouped SBR finds more easily in a sharper strategy. A re-run of SBR with another seed on the same checkpoint would tell.
+- Stopping rule: continue (gates FAIL, too few evaluated milestones).
+
