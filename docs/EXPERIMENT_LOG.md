@@ -551,3 +551,19 @@ Equal iterations: worse (expected noise cost). Equal (less) wall-clock: draw nea
 - **Confirmed:** SBR rose 2.58 → 3.54, almost all in seat 1 (2.17 → 4.41), ~2 SE on the mean, against the head-to-head direction. Unresolved: noise (32k seat-1 runs were 1.38 / 2.96) or a real seat-1 leak that grouped SBR finds more easily in a sharper strategy. A re-run of SBR with another seed on the same checkpoint would tell.
 - Stopping rule: continue (gates FAIL, too few evaluated milestones).
 
+
+## SBR re-run with seed 2028: ds4 64k vs 32k (day79, laptop)
+
+`python -m scripts.evaluate_checkpoint <ckpt> --seed 2028 --sections sbr --out-dir experiments/eval/sbr_reseed`, standard preset otherwise (grouped SBR, 2 repeats per seat). 64k 13,323 s / 2.71 GB, 32k 13,153 s / 2.03 GB.
+
+| checkpoint | seed | seat 0 runs | seat 1 runs | mean over seats |
+|---|---|---|---|---|
+| ds4 32k | 2027 | 2.60, 3.38 | 1.38, 2.96 | 2.58 |
+| ds4 32k | 2028 | 2.36, 2.52 | 4.10, 4.68 | 3.41 |
+| ds4 64k | 2027 | 2.52, 2.84 | 4.11, 4.70 | 3.54 |
+| ds4 64k | 2028 | 1.61, 2.55 | 3.15, 2.96 | 2.57 |
+| pooled 32k / 64k | | 2.71 / 2.38 | 3.28 / 3.73 | 3.00 / 3.05 |
+
+- **Confirmed:** the day78 SBR rise (2.58 → 3.54, seat 1) was noise; with seed 2028 it reverses, and pooled over both seeds 64k and 32k are equal (3.05 vs 3.00; seat 1 +0.45, ~1 SE).
+- **Confirmed:** the same checkpoint moves ~1 chip/deal in mean SBR between seeds, while the report's "± se over repeats" (2 repeats per seat) is 0.19-0.23. That SE understates the uncertainty; compare checkpoints with the per-run validation SE (~0.65, ~0.33 for a 4-run mean). Differences under ~1 chip/deal are not detectable with one standard run.
+
