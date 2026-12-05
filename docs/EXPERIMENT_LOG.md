@@ -567,3 +567,15 @@ Equal iterations: worse (expected noise cost). Equal (less) wall-clock: draw nea
 - **Confirmed:** the day78 SBR rise (2.58 → 3.54, seat 1) was noise; with seed 2028 it reverses, and pooled over both seeds 64k and 32k are equal (3.05 vs 3.00; seat 1 +0.45, ~1 SE).
 - **Confirmed:** the same checkpoint moves ~1 chip/deal in mean SBR between seeds, while the report's "± se over repeats" (2 repeats per seat) is 0.19-0.23. That SE understates the uncertainty; compare checkpoints with the per-run validation SE (~0.65, ~0.33 for a 4-run mean). Differences under ~1 chip/deal are not detectable with one standard run.
 
+
+## Postdraw bucket analysis (B3, day79, cloud)
+
+`scripts/diagnose_postdraw_buckets.py` on `experiments/postdraw_sampling/ds4_pd0.chk.gz` (fast sizing, draw sampling k=4, 42,200 iterations): two disjoint self-play sets of 100,000 deals (seed 2027), 121,322 played postdraw decisions, 5,982 distinct hands. e = probability that the hand beats the opponent hands seen on the same postdraw line (position + postdraw betting sequence, sizes dropped). Output in `experiments/postdraw_buckets/`. Details: `docs/B3_POSTDRAW_BUCKETS.md`.
+
+- **Confirmed:** the 128 buckets each hold ~1% of played postdraw decisions; within-bucket RMS of e is 0.0024, the same as an equal-mass split on the played hands (0.0023). The universe-based allocation is not mismatched to play.
+- **Confirmed:** under this strategy bucket 0 (7-5 to 9-6, 0.99% of decisions) costs little: opponent ranges are weak on every line (median A-J-T-8-5 even on raise / re-raise), so e(7-5) − e(9-6) ≤ 0.018.
+- What-if: against the best 1 / 2 / 5% of opponent hands, e(7-5) vs e(9-6) is 0.97 vs 0.00 / 0.99 vs 0.44 / 0.99 vs 0.78. Bucket 0 matters only if equilibrium raise ranges are that tight.
+- **Confirmed, larger issue:** postdraw betting barely tracks hand strength. P(bet) when BB acts first: 0.76 with bucket 0, 0.70 with a pair or worse; folds do track strength (pair 0.51-0.60, bucket 0 0.08-0.12, still 12% folding to a re-raise). Strategies are not uniform (median L1 from uniform 0.75), so A2's near-uniform metric (Q3) cannot see this.
+- Likely cause (not verified): too few updates per postdraw info set (~9 regret updates median at this setting). A bug is not excluded. Next: the same diagnostic on ds4 64k and e70 32k (full sizing, laptop).
+- Recommendation: do not change the buckets now; finer buckets would split the already scarce postdraw updates.
+
