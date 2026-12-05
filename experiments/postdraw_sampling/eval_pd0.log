@@ -1,0 +1,75 @@
+Loading experiments/postdraw_sampling/ds4_pd0.chk.gz ...
+Static statistics ...
+Coverage (20,000 deals, button 0) ...
+Coverage diagnostic (2,000 deals, button 1) ...
+Sampled best response (2 repeats per seat) ...
+  SBR seat 0 repeat 0: gain +2.7334 (se 0.6699) in 707.0s
+  SBR seat 1 repeat 0: gain +3.9343 (se 0.6565) in 821.8s
+  SBR seat 0 repeat 1: gain +2.2327 (se 0.6822) in 703.2s
+  SBR seat 1 repeat 1: gain +4.0444 (se 0.6475) in 848.0s
+Baselines (5,000 deal pairs each) ...
+========================================================================
+CHECKPOINT EVALUATION
+========================================================================
+  checkpoint: ds4_pd0.chk.gz
+  sha256: 33bf8f518a1557f24a0e2140bd7c3ecfbb38e4bc59e4f4146ac9b3811f91516f
+  format v3, 42,200 iterations, 397,979 strategies
+  abstraction=bucket max_draw=5 draw_action_mode=full bet_sizing=policy [0.33, 0.66, 1.0]
+  preset=standard seed=2027 overridden=-
+
+STATIC
+  invalid strategies: 0
+  predraw_betting   states=   25,155 public=     20 near-uniform= 54.59% deterministic=  8.59%
+  draw              states=   89,096 public=    133 near-uniform= 69.85% deterministic=  0.49%
+  postdraw_betting  states=  283,728 public=  3,168 near-uniform= 57.90% deterministic= 11.96%
+
+COVERAGE (self-play, 20,000 deals, button 0)
+  overall: 98.52% (se 0.04%, 89,415/90,756)
+  predraw_betting    98.97% (47,789/48,284)  near-uniform when played: 2.40%
+  draw               97.69% (28,925/29,608)  near-uniform when played: 7.51%
+  postdraw_betting   98.73% (12,701/12,864)  near-uniform when played: 9.27%
+  deals with any miss: 4.75%; first miss by phase: predraw_betting=401, draw=433, postdraw_betting=116
+  action-space mismatches: 0
+  self-play seat 0: +0.6588 ± 0.1086 chips/deal; max zero-sum error 3.55e-15
+  top missing public nodes:
+       170  pot=4.5 bet=2  (root)
+        55  pot=23.5 bet=20  pre: s0 raise 20
+        46  pot=5.5 bet=2  pre: s0 call
+        39  pot=40 bet=20  pre: s0 raise 20, s1 call
+        35  pot=11 bet=7.5  pre: s0 raise 7.5
+        34  pot=38.5 bet=18.5  pre: s0 raise 7.5, s1 raise 18.5, s0 call
+        30  pot=16.5 bet=7.5  pre: s0 raise 7.5, s1 call
+        28  pot=5.5 bet=2  pre: s0 call, s1 check
+        24  pot=38.5 bet=18.5  pre: s0 call, s1 raise 18.5, s0 call
+        24  pot=9.1 bet=5.6  pre: s0 raise 5.6
+
+BUTTON 1 DIAGNOSTIC (2,000 deals): coverage 0.00%
+
+SBR PROXY (2 repeats/seat, 1,000 response deals, 1,000 validation deals, <= 3 sweeps, grouping coarse)
+  seat_0: mean gain +2.4831 sd 0.3540 [+2.2327, +2.7334]
+  seat_1: mean gain +3.9893 sd 0.0779 [+3.9343, +4.0444]
+  mean over seats: +3.2362 ± 0.0977 (se over repeats)
+  per-run gain se (validation noise): 0.6475..0.6822
+  responder validation decisions from fallback: 0.24%..0.47%
+  proxy only; NOT exploitability
+
+BASELINES (duplicate, 5,000 deal pairs)
+  vs uniform       +1.9438 ± 0.1249 chips/deal (profile coverage 98.51%)
+  vs call_station  +0.5946 ± 0.1496 chips/deal (profile coverage 95.61%)
+
+current-vs-average: unavailable (checkpoint has no regrets)
+
+GATES v2: FAIL
+  H1  PASS     No NaN, inf, negative or non-normalized stored strategy
+  H2  PASS     Stored action sets equal the rebuilt legal actions at every played state
+  H3  PASS     Every simulated deal is zero-sum
+  H4  EXTERNAL Same checkpoint and arguments give an identical report
+  Q1  PASS     Self-play coverage (button 0): overall >= 97%, every phase >= 95%
+  Q2  PASS     Deals with any missing decision <= 10%
+  Q3  PASS     Played decisions using a near-uniform stored strategy, every phase <= 10%
+  Q4  PASS     Does not lose to any fixed opponent (utility >= -2 SE). Necessary for equilibrium; the winning margin is information only
+  Q5  N/A      Does not lose to the previous compatible checkpoint (utility >= -2 SE)
+  Q6  FAIL     SBR exploitability lower bound: mean gain - 2 SE <= 0.2 chips/deal (can only reject)
+
+TIMING  load_s=6.4  static_s=1.4  coverage_s=64.9  button1_s=5.2  sbr_s=3080.1  baselines_s=73.5  peak_rss_gb=0.807
+Wrote experiments/postdraw_sampling/eval/ds4_pd0__33bf8f51__standard__s2027.json and experiments/postdraw_sampling/eval/ds4_pd0__33bf8f51__standard__s2027.txt

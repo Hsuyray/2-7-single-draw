@@ -484,3 +484,70 @@ Equal iterations: worse (expected noise cost). Equal (less) wall-clock: draw nea
 - vs e70s 8k (less time): draw near-uniform 33.4 → 13.5%, predraw 13.8 → 5.2%, coverage +4 points, SBR −0.9 (~2 SE), both baselines better; head-to-head +0.13 ± 0.14 (no difference). No falsification condition of `docs/proposals/CFR-draw-action-sampling.md` section 5 triggered; the cloud vs call_station concern did not replicate (+0.48 vs +0.19).
 - **Postdraw did not improve:** near-uniform when played 21.9% (e70s 8k) → 22.9%; postdraw coverage 95.95% (e70 32k 99.64%). Likely cause: training time is dominated by postdraw visits, so a 3.5× per-iteration speed-up means ~3.5× fewer postdraw visits per iteration; postdraw updates per hour stay about the same, while predraw and draw (a fixed number of updates per iteration) get the full 3.5×. Not verified by node counts.
 - vs e70 32k (same iterations, 3.4× the time): −1.08 ± 0.14 head-to-head and worse on every metric.
+
+
+## Why postdraw does not improve under draw-action sampling (day78, cloud)
+
+`scripts/diagnose_postdraw_updates.py`: one run per k, `max_draw=5`, bucket, `fast` sizing, simple + uniform, seed 42, 1,500 s training each (run concurrently), then 5,000 self-play deals (seed 2027) with the average strategy; each played decision is looked up in the training node to read its update counters. Output in `experiments/draw_sampling/postdraw_diag/`.
+
+| fast sizing, 25 min each | k = 0 | k = 4 |
+|---|---|---|
+| iterations | 3,500 | 18,900 (5.4×) |
+| traverser postdraw visits / iteration | 142 | 20 (7.1× fewer) |
+| regret updates / hour: predraw / draw / postdraw | 35.7k / 48.9k / **1,172k** | 200k / 296k / **903k** |
+| average-strategy updates / hour, postdraw | 1,869k | 1,443k |
+| played postdraw states: median regret / average updates | 5 / 10 | 4 / 7 |
+| played postdraw states: never regret-updated | 8.8% | 10.3% |
+| played near-uniform (exact): predraw / draw / postdraw | 14.2 / 38.6 / 28.4% | 4.0 / 12.8 / 20.6% |
+| k = 4 postdraw traverser visits below a draw action kept with q < 1 | – | 89% |
+
+- **Confirmed:** draw-action sampling does not raise the postdraw update rate; it lowers it by ~23% (regret and average-strategy updates per hour alike). Predraw gets 5.6× and draw 6.1× more regret updates per hour.
+- **Confirmed mechanism:** almost all postdraw work in an iteration comes from the traverser's draw fan-out: every expanded discard runs a whole postdraw subtree (k=0: 142 traverser postdraw visits per iteration). Sampling keeps ~4 of the 32 discards, so postdraw work per iteration falls ~7×, while iterations per hour rise only 5.4×. The time saved is exactly the postdraw work removed, so postdraw cannot gain.
+- Played postdraw states get slightly fewer updates per hour (median regret 5 → 4, average 7 vs 10). Exact near-uniform when played fell 28 → 21% here, within the noise of 2.5k played decisions; A2 at 8k / 32k fast showed no change (12.1 → 12.7%).
+- Hypothesis (not tested): 89% of k=4 postdraw traverser updates carry an importance weight > 1, which adds variance, so effective postdraw learning per hour is likely lower than the 23% drop in counts.
+- Consequence: postdraw now improves only with wall-clock time, at about the old rate. Prediction for the laptop 64k run (~42,000 s, ~e70 16k time): postdraw near-uniform when played near e70 16k (18%), not lower.
+
+
+## Postdraw-action sampling (day78, cloud)
+
+`--postdraw-action-sampling k` (`docs/proposals/CFR-postdraw-action-sampling.md`): the draw-sampling estimator applied at the traverser's postdraw betting nodes. Three concurrent runs via `scripts/diagnose_postdraw_updates.py`, `max_draw=5`, bucket, `fast` sizing, simple + uniform, draw sampling k=4, seed 42, 3,600 s each; A2 `standard` (seed 2027), k=1 and k=2 head-to-head vs k=0. Output in `experiments/postdraw_sampling/`.
+
+| postdraw k | 0 (baseline) | 2 | 1 |
+|---|---|---|---|
+| iterations / info sets | 42,200 / 397,979 | 56,300 / 371,265 | 59,300 / 355,314 |
+| regret updates / hour: predraw / draw / postdraw | 188k / 286k / 907k | 250k / 371k / 909k | 264k / 397k / 939k |
+| average updates / hour, postdraw | 1,425k | 1,134k | 1,019k |
+| played postdraw median regret / average updates | 9 / 17 | 11 / 14 | 12 / 12 |
+| coverage | 98.52% | 98.81% | 98.75% |
+| near-uniform when played (pre / draw / post) | 2.40 / 7.51 / 9.27% | 1.97 / 5.75 / 8.59% | 1.85 / 5.73 / 11.77% |
+| SBR mean | 3.24 | 2.74 | 3.18 |
+| vs uniform / vs call_station | +1.94 / +0.59 | +2.18 / +0.69 | +1.93 / +0.82 |
+| head-to-head vs k=0 | | +0.32 ± 0.14 | −0.08 ± 0.14 |
+
+- **Confirmed (falsification condition 1):** postdraw regret updates per hour do not rise (+0.2% / +3.5%). Iterations are only 1.33-1.41× faster and the saving is shared by all phases. The proposal's mechanism is wrong.
+- Confirmed: opponent average accumulation at postdraw falls 20-29% (opponent nodes are reached only below kept traverser actions).
+- k=1 makes postdraw near-uniform worse (Q3 FAIL). k=2: postdraw near-uniform −0.7 points and head-to-head +0.32 ± 0.14 (2.2 SE), single run, best of two settings; hypothesis: from the extra predraw/draw updates, not postdraw.
+- Hypothesis (not measured): the speed-up is small because postdraw subtrees are shallow and k·σ ≥ 1 for most actions while σ is still spread.
+- **Not adopted.** Code stays (default 0, fingerprints unchanged), not wired into the production entry points.
+
+
+## C1 draw-action sampling solution, 64k (day78, laptop)
+
+`hu_d5_full_bucket_s20_e70s_ds4` resumed from 32k to 64k: 27,661 s for this leg (0.86 s/iteration vs 0.73 in the first half), 51,180 s cumulative; 1,602,603 info sets; training RSS ~2.7 GB, peak 5.06 GB during the final save. A2 `standard`, seed 2027; head-to-head via `--sections previous` (`experiments/eval/ds4_64k_vs_e70_16k`, `ds4_64k_vs_ds4_32k`).
+
+| | ds4 32k | ds4 64k | e70 16k | e70 32k |
+|---|---|---|---|---|
+| cumulative time | 23,374 s | 51,180 s | 44,779 s | 80,143 s |
+| coverage (postdraw) | 97.03% (95.95%) | 98.53% (98.32%) | 95.65% (98.75%) | 97.71% (99.64%) |
+| near-uniform when played (pre / draw / post) | 5.2 / 13.5 / 22.9% | 3.1 / 7.9 / 11.8% | 13.7 / 31.3 / 18.2% | 8.1 / 21.2 / 10.4% |
+| SBR mean (seat 0 / 1) | 2.58 (2.99 / 2.17) | 3.54 (2.68 / 4.41) | 3.01 | 1.77 |
+| vs uniform / vs call_station | +2.11 / +0.48 | +2.52 / +0.56 | +1.97 / +0.72 | +2.66 / +1.09 |
+| head-to-head, ds4 64k vs | +0.29 ± 0.14 | | +0.10 ± 0.14 | |
+| gates | FAIL Q3, Q6 | FAIL Q3 (postdraw 11.8%), Q6 | | |
+
+- **Confirmed:** postdraw improved more than the day78 diagnosis predicted (near-uniform when played 22.9 → 11.8%, predicted ~18%); e70 needed 80,143 s to reach 10.4%. Hypothesis (not measured): sharper predraw/draw strategies concentrate the played postdraw states on frequently-updated public nodes.
+- vs e70 16k (~13% less time): head-to-head no difference (+0.10 ± 0.14), every coverage and near-uniform figure better except postdraw coverage (98.32 vs 98.75%).
+- vs ds4 32k: head-to-head +0.29 ± 0.14 (2.0 SE), vs uniform +0.41 (~2.3 SE).
+- **Confirmed:** SBR rose 2.58 → 3.54, almost all in seat 1 (2.17 → 4.41), ~2 SE on the mean, against the head-to-head direction. Unresolved: noise (32k seat-1 runs were 1.38 / 2.96) or a real seat-1 leak that grouped SBR finds more easily in a sharper strategy. A re-run of SBR with another seed on the same checkpoint would tell.
+- Stopping rule: continue (gates FAIL, too few evaluated milestones).
+

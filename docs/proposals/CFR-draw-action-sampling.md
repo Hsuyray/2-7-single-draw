@@ -129,3 +129,50 @@ fast sizing、`max_draw=5`、bucket、stack 20、seed 42、simple + uniform,和 
 - 同樣迭代數(對 e70 32k,它花 3.4 倍時間):對打 −1.08 ± 0.14,每一項都比較差。
 
 下一步：繼續訓練到 64k(累計約 42,000 s,和 e70 16k 的 44,779 s 差不多),再評估，看 postdraw 是否跟著時間改善(`docs/PENDING_RUNS.md`)。
+
+## 9. postdraw 為什麼沒變好(day78,雲端診斷)
+
+`scripts/diagnose_postdraw_updates.py`:k = 0 和 k = 4 各訓練 1,500 s(fast sizing、simple、seed 42,兩個同時跑),再用平均策略打 5,000 局(seed 2027),對每個實際打到的決策讀它在訓練中被更新幾次。結果在 `experiments/draw_sampling/postdraw_diag/`。
+
+| fast sizing, 25 min each | k = 0 | k = 4 |
+|---|---|---|
+| iterations | 3,500 | 18,900 (5.4×) |
+| traverser postdraw visits / iteration | 142 | 20 (7.1× fewer) |
+| regret updates / hour: predraw / draw / postdraw | 35.7k / 48.9k / **1,172k** | 200k / 296k / **903k** |
+| average-strategy updates / hour, postdraw | 1,869k | 1,443k |
+| played postdraw states: median regret / average updates | 5 / 10 | 4 / 7 |
+| played postdraw states: never regret-updated | 8.8% | 10.3% |
+| played near-uniform (exact): predraw / draw / postdraw | 14.2 / 38.6 / 28.4% | 4.0 / 12.8 / 20.6% |
+| k = 4 postdraw traverser visits below a draw action kept with q < 1 | – | 89% |
+
+- **[確認] 抽樣沒有讓 postdraw 更新變多，反而少了約 23%**(regret 和平均策略的更新都是)。predraw 每小時多 5.6 倍,draw 多 6.1 倍。
+- **[確認] 原因**:一次迭代裡 postdraw 的工作幾乎都來自 traverser 在 draw 節點的展開：每展開一個換牌，就要把整棵 postdraw 子樹走一遍(k = 0 每次迭代 142 次 traverser 的 postdraw 拜訪)。抽樣只留約 4 / 32 個換牌，每次迭代的 postdraw 工作少約 7 倍，但每小時迭代數只多 5.4 倍。省下來的時間就是砍掉的 postdraw 工作，所以 postdraw 不可能變快。
+- 實際打到的 postdraw 狀態，每小時拿到的更新略少(regret 中位數 5 → 4,平均策略 10 → 7)。
+- **[假設，未測]** k = 4 的 postdraw 更新有 89% 帶 > 1 的重要性權重，雜訊較大，有效學習量可能比次數少 23% 還差一點。
+- 結論:postdraw 現在只靠訓練時間進步，速度跟原本差不多。對筆電 64k(約 42,000 s,和 e70 16k 時間相近)的預測：postdraw 打到時的近均勻接近 e70 16k 的 18%,不會更低。
+- 要讓 postdraw 也變快，必須讓「每一次 postdraw 子樹」變便宜或變得更有用，draw 抽樣本身做不到。
+
+## 10. C1 筆電 64k(day78)
+
+`hu_d5_full_bucket_s20_e70s_ds4` 從 32k 接著訓練到 64k:這一段 27,661 s(每次迭代 0.86 s,前半段 0.73 s),累計 51,180 s;1,602,603 info sets;最後存檔時 peak RSS 5.06 GB(訓練中約 3.1 GB)。
+
+| | ds4 32k | **ds4 64k** | e70 16k | e70 32k |
+|---|---|---|---|---|
+| 累計時間 | 23,374 s | **51,180 s** | 44,779 s | 80,143 s |
+| coverage | 97.03% | **98.53%** | 95.65% | 97.71% |
+| postdraw coverage | 95.95% | **98.32%** | 98.75% | 99.64% |
+| 打到時近均勻(pre / draw / post) | 5.2 / 13.5 / 22.9% | **3.1 / 7.9 / 11.8%** | 13.7 / 31.3 / 18.2% | 8.1 / 21.2 / 10.4% |
+| SBR mean(座位 0 / 1) | 2.58(2.99 / 2.17) | **3.54(2.68 / 4.41)** | 3.01 | 1.77 |
+| SBR lower bound | 1.26 | **2.24** | | |
+| vs uniform / vs call_station | +2.11 / +0.48 | **+2.52 / +0.56** | +1.97 / +0.72 | +2.66 / +1.09 |
+| 對打(ds4 64k 對) | +0.29 ± 0.14 | | +0.10 ± 0.14 | |
+| Gates | FAIL Q3、Q6 | **FAIL Q3(postdraw 11.8%)、Q6** | | |
+
+- **[確認] postdraw 有變好，而且比第 9 節的預測好：** 打到時近均勻 22.9 → 11.8%(預測約 18%),postdraw coverage 95.95 → 98.32%。第 9 節「postdraw 只靠時間進步、速度和原本差不多」的預測方向對，但幅度錯：e70 花 44,779 s 只到 18.2%。
+- **[假設，未驗證]** 差別可能來自分布：predraw / draw 的策略變尖之後，實際打到的 postdraw 狀態集中在少數常見的公開節點上，這些節點拿到的更新比平均多。沒有用 `scripts/diagnose_postdraw_updates.py` 在 full sizing 上量過。
+- 和 e70 16k(時間少約 13%):對打 +0.10 ± 0.14,沒有差別;coverage、predraw / draw / postdraw 近均勻都比較好。
+- 和 ds4 32k:對打 +0.29 ± 0.14(2.0 SE,64k 較好),vs uniform +0.41(約 2.3 SE)。
+- **[確認] SBR 反而變高:** 2.58 → 3.54,幾乎都在座位 1(2.17 → 4.41)。單次 SE 約 0.65,四次平均的差約 2 SE。和對打的方向相反。
+  - **[推測]** grouped SBR 是下界，策略越不均勻、越確定，越容易被同一個粗分組的回應抓到;也可能只是雜訊(32k 座位 1 兩次是 1.38 / 2.96)。需要同一個 checkpoint 換 seed 重跑 SBR 才能分辨。
+- 停止規則：continue(gates FAIL,里程碑太少)。
+
