@@ -172,3 +172,7 @@ full sizing 有 8 個加注尺寸，均勻策略的 P(加注) = 8/9 = 0.89,和�
 
 三者都改 `InformationState` / `PublicNodeKey` 或 bucket(凍結介面),要版本號和重訓。
 
+## 7. 實驗：更新很少的 postdraw 節點輸出目前策略(day79,進行中)
+
+`docs/proposals/CFR-postdraw-current-strategy.md`。
+
