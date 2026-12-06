@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "receiptId": "26f0cc9d-9022-48f2-bc89-99af0745520c",
+  "status": "current",
+  "command": "deliver",
+  "type": "architecture",
+  "input": "C:\\Users\\hsuyr\\OneDrive\\桌面\\2-7-single-draw\\.archify\\architecture-cfr-solver-20261206-000932\\candidate.json",
+  "output": "C:\\Users\\hsuyr\\OneDrive\\桌面\\2-7-single-draw\\.archify\\architecture-cfr-solver-20261206-000932\\cfr-solver.html",
+  "specification": {
+    "sha256": "ad4a4a498ca79e48a744a633047f639df6010bec1cd7daafb7e01a874e313a99",
+    "bytes": 12429
+  },
+  "artifact": {
+    "sha256": "98b5e0667a8e484aa89df7298f4c7f836b465adda8e8846f12844b7ea5c6aa90",
+    "bytes": 970110
+  }
+}
