@@ -1,0 +1,1654 @@
+{
+  "checkpoint": "experiments/postdraw_current/postdraw_current.chk.gz",
+  "deals_per_set": 50000,
+  "seed": 2027,
+  "min_line_decisions": 200,
+  "played_postdraw_decisions": 60684,
+  "distinct_hands_played": 5573,
+  "lines": 8,
+  "decisions_on_measured_lines": 0.9973,
+  "within_bucket_rms_e": {
+    "exact_hand": 0.0,
+    "current_128_all": 0.0024,
+    "current_128_test": 0.0024,
+    "pooled_e_current_128": 0.0024,
+    "played_equal_mass_64_test": 0.0045,
+    "played_equal_mass_128_test": 0.0023,
+    "played_equal_mass_256_test": 0.0011
+  },
+  "buckets": [
+    {
+      "bucket": 7,
+      "share": 0.0108,
+      "distinct_hands": 21,
+      "best": "J-8-7-4-2",
+      "worst": "J-9-7-4-2",
+      "gap_mean": 0.01,
+      "gap_max": 0.014,
+      "share_gap_over_0.10": 0.0
+    },
+    {
+      "bucket": 0,
+      "share": 0.0103,
+      "distinct_hands": 21,
+      "best": "7-5-4-3-2",
+      "worst": "9-6-5-3-2",
+      "gap_mean": 0.01,
+      "gap_max": 0.023,
+      "share_gap_over_0.10": 0.0
+    },
+    {
+      "bucket": 4,
+      "share": 0.0101,
+      "distinct_hands": 21,
+      "best": "T-8-7-6-3",
+      "worst": "T-9-7-6-3",
+      "gap_mean": 0.01,
+      "gap_max": 0.016,
+      "share_gap_over_0.10": 0.0
+    },
+    {
+      "bucket": 1,
+      "share": 0.01,
+      "distinct_hands": 21,
+      "best": "9-6-5-4-2",
+      "worst": "9-8-6-5-3",
+      "gap_mean": 0.01,
+      "gap_max": 0.015,
+      "share_gap_over_0.10": 0.0
+    },
+    {
+      "bucket": 6,
+      "share": 0.0099,
+      "distinct_hands": 21,
+      "best": "J-7-4-3-2",
+      "worst": "J-8-7-3-2",
+      "gap_mean": 0.01,
+      "gap_max": 0.013,
+      "share_gap_over_0.10": 0.0
+    },
+    {
+      "bucket": 5,
+      "share": 0.0099,
+      "distinct_hands": 21,
+      "best": "T-9-7-6-4",
+      "worst": "J-6-5-4-3",
+      "gap_mean": 0.01,
+      "gap_max": 0.017,
+      "share_gap_over_0.10": 0.0
+    },
+    {
+      "bucket": 14,
+      "share": 0.0099,
+      "distinct_hands": 21,
+      "best": "Q-9-7-4-3",
+      "worst": "Q-9-8-7-4",
+      "gap_mean": 0.01,
+      "gap_max": 0.016,
+      "share_gap_over_0.10": 0.0
+    },
+    {
+      "bucket": 24,
+      "share": 0.0098,
+      "distinct_hands": 21,
+      "best": "K-9-7-5-2",
+      "worst": "K-9-8-7-5",
+      "gap_mean": 0.009,
+      "gap_max": 0.011,
+      "share_gap_over_0.10": 0.0
+    },
+    {
+      "bucket": 19,
+      "share": 0.0097,
+      "distinct_hands": 21,
+      "best": "Q-J-8-6-2",
+      "worst": "Q-J-9-7-3",
+      "gap_mean": 0.009,
+      "gap_max": 0.012,
+      "share_gap_over_0.10": 0.0
+    },
+    {
+      "bucket": 2,
+      "share": 0.0097,
+      "distinct_hands": 21,
+      "best": "9-8-6-5-4",
+      "worst": "T-7-6-4-2",
+      "gap_mean": 0.01,
+      "gap_max": 0.016,
+      "share_gap_over_0.10": 0.0
+    },
+    {
+      "bucket": 16,
+      "share": 0.0096,
+      "distinct_hands": 21,
+      "best": "Q-T-7-6-5",
+      "worst": "Q-T-9-5-3",
+      "gap_mean": 0.01,
+      "gap_max": 0.012,
+      "share_gap_over_0.10": 0.0
+    },
+    {
+      "bucket": 42,
+      "share": 0.0095,
+      "distinct_hands": 21,
+      "best": "A-T-8-6-2",
+      "worst": "A-T-9-7-3",
+      "gap_mean": 0.009,
+      "gap_max": 0.011,
+      "share_gap_over_0.10": 0.0
+    },
+    {
+      "bucket": 8,
+      "share": 0.0094,
+      "distinct_hands": 21,
+      "best": "J-9-7-4-3",
+      "worst": "J-9-8-7-4",
+      "gap_mean": 0.01,
+      "gap_max": 0.014,
+      "share_gap_over_0.10": 0.0
+    },
+    {
+      "bucket": 9,
+      "share": 0.0093,
+      "distinct_hands": 21,
+      "best": "J-9-8-7-5",
+      "worst": "J-T-7-6-4",
+      "gap_mean": 0.009,
+      "gap_max": 0.011,
+      "share_gap_over_0.10": 0.0
+    },
+    {
+      "bucket": 12,
+      "share": 0.0093,
+      "distinct_hands": 21,
+      "best": "Q-7-4-3-2",
+      "worst": "Q-8-7-3-2",
+      "gap_mean": 0.009,
+      "gap_max": 0.013,
+      "share_gap_over_0.10": 0.0
+    },
+    {
+      "bucket": 45,
+      "share": 0.0092,
+      "distinct_hands": 21,
+      "best": "A-J-8-7-5",
+      "worst": "A-J-9-8-5",
+      "gap_mean": 0.009,
+      "gap_max": 0.012,
+      "share_gap_over_0.10": 0.0
+    },
+    {
+      "bucket": 53,
+      "share": 0.0092,
+      "distinct_hands": 21,
+      "best": "A-Q-J-T-6",
+      "worst": "A-K-7-6-2",
+      "gap_mean": 0.009,
+      "gap_max": 0.014,
+      "share_gap_over_0.10": 0.0
+    },
+    {
+      "bucket": 11,
+      "share": 0.0091,
+      "distinct_hands": 21,
+      "best": "J-T-9-5-3",
+      "worst": "Q-6-5-4-3",
+      "gap_mean": 0.009,
+      "gap_max": 0.014,
+      "share_gap_over_0.10": 0.0
+    },
+    {
+      "bucket": 15,
+      "share": 0.0091,
+      "distinct_hands": 21,
+      "best": "Q-9-8-7-5",
+      "worst": "Q-T-7-6-4",
+      "gap_mean": 0.009,
+      "gap_max": 0.011,
+      "share_gap_over_0.10": 0.0
+    },
+    {
+      "bucket": 25,
+      "share": 0.009,
+      "distinct_hands": 21,
+      "best": "K-9-8-7-6",
+      "worst": "K-T-7-6-5",
+      "gap_mean": 0.009,
+      "gap_max": 0.013,
+      "share_gap_over_0.10": 0.0
+    },
+    {
+      "bucket": 40,
+      "share": 0.009,
+      "distinct_hands": 21,
+      "best": "A-9-7-6-5",
+      "worst": "A-T-6-3-2",
+      "gap_mean": 0.008,
+      "gap_max": 0.012,
+      "share_gap_over_0.10": 0.0
+    },
+    {
+      "bucket": 39,
+      "share": 0.009,
+      "distinct_hands": 21,
+      "best": "A-8-7-6-4",
+      "worst": "A-9-7-6-4",
+      "gap_mean": 0.008,
+      "gap_max": 0.01,
+      "share_gap_over_0.10": 0.0
+    },
+    {
+      "bucket": 3,
+      "share": 0.0089,
+      "distinct_hands": 21,
+      "best": "T-7-6-4-3",
+      "worst": "T-8-7-6-2",
+      "gap_mean": 0.009,
+      "gap_max": 0.015,
+      "share_gap_over_0.10": 0.0
+    },
+    {
+      "bucket": 26,
+      "share": 0.0089,
+      "distinct_hands": 21,
+      "best": "K-T-8-3-2",
+      "worst": "K-T-9-5-4",
+      "gap_mean": 0.009,
+      "gap_max": 0.01,
+      "share_gap_over_0.10": 0.0
+    },
+    {
+      "bucket": 37,
+      "share": 0.0089,
+      "distinct_hands": 21,
+      "best": "K-Q-J-9-7",
+      "worst": "A-7-6-4-3",
+      "gap_mean": 0.009,
+      "gap_max": 0.012,
+      "share_gap_over_0.10": 0.0
+    },
+    {
+      "bucket": 46,
+      "share": 0.0089,
+      "distinct_hands": 21,
+      "best": "A-J-9-8-6",
+      "worst": "A-J-T-8-5",
+      "gap_mean": 0.008,
+      "gap_max": 0.01,
+      "share_gap_over_0.10": 0.0
+    },
+    {
+      "bucket": 38,
+      "share": 0.0089,
+      "distinct_hands": 21,
+      "best": "A-7-6-5-2",
+      "worst": "A-8-7-6-3",
+      "gap_mean": 0.008,
+      "gap_max": 0.013,
+      "share_gap_over_0.10": 0.0
+    },
+    {
+      "bucket": 13,
+      "share": 0.0089,
+      "distinct_hands": 21,
+      "best": "Q-8-7-4-2",
+      "worst": "Q-9-7-4-2",
+      "gap_mean": 0.009,
+      "gap_max": 0.011,
+      "share_gap_over_0.10": 0.0
+    },
+    {
+      "bucket": 18,
+      "share": 0.0089,
+      "distinct_hands": 21,
+      "best": "Q-J-6-4-2",
+      "worst": "Q-J-8-5-4",
+      "gap_mean": 0.009,
+      "gap_max": 0.014,
+      "share_gap_over_0.10": 0.0
+    },
+    {
+      "bucket": 77,
+      "share": 0.0089,
+      "distinct_hands": 56,
+      "best": "pair 6-8-7-3",
+      "worst": "pair 6-J-9-3",
+      "gap_mean": 0.008,
+      "gap_max": 0.014,
+      "share_gap_over_0.10": 0.0
+    },
+    {
+      "bucket": 21,
+      "share": 0.0089,
+      "distinct_hands": 21,
+      "best": "Q-J-T-7-4",
+      "worst": "K-7-4-3-2",
+      "gap_mean": 0.009,
+      "gap_max": 0.013,
+      "share_gap_over_0.10": 0.0
+    },
+    {
+      "bucket": 41,
+      "share": 0.0088,
+      "distinct_hands": 21,
+      "best": "A-T-6-4-2",
+      "worst": "A-T-8-5-4",
+      "gap_mean": 0.008,
+      "gap_max": 0.01,
+      "share_gap_over_0.10": 0.0
+    },
+    {
+      "bucket": 81,
+      "share": 0.0088,
+      "distinct_hands": 56,
+      "best": "pair 7-9-4-3",
+      "worst": "pair 7-J-T-2",
+      "gap_mean": 0.008,
+      "gap_max": 0.011,
+      "share_gap_over_0.10": 0.0
+    },
+    {
+      "bucket": 47,
+      "share": 0.0088,
+      "distinct_hands": 21,
+      "best": "A-J-T-8-6",
+      "worst": "A-Q-7-4-2",
+      "gap_mean": 0.008,
+      "gap_max": 0.009,
+      "share_gap_over_0.10": 0.0
+    },
+    {
+      "bucket": 17,
+      "share": 0.0088,
+      "distinct_hands": 21,
+      "best": "Q-T-9-5-4",
+      "worst": "Q-J-6-3-2",
+      "gap_mean": 0.009,
+      "gap_max": 0.011,
+      "share_gap_over_0.10": 0.0
+    },
+    {
+      "bucket": 29,
+      "share": 0.0088,
+      "distinct_hands": 21,
+      "best": "K-J-8-6-3",
+      "worst": "K-J-9-7-4",
+      "gap_mean": 0.009,
+      "gap_max": 0.013,
+      "share_gap_over_0.10": 0.0
+    },
+    {
+      "bucket": 22,
+      "share": 0.0088,
+      "distinct_hands": 21,
+      "best": "K-7-5-3-2",
+      "worst": "K-8-7-4-2",
+      "gap_mean": 0.009,
+      "gap_max": 0.014,
+      "share_gap_over_0.10": 0.0
+    },
+    {
+      "bucket": 27,
+      "share": 0.0087,
+      "distinct_hands": 21,
+      "best": "K-T-9-6-2",
+      "worst": "K-J-6-4-2",
+      "gap_mean": 0.009,
+      "gap_max": 0.011,
+      "share_gap_over_0.10": 0.0
+    },
+    {
+      "bucket": 43,
+      "share": 0.0087,
+      "distinct_hands": 21,
+      "best": "A-T-9-7-4",
+      "worst": "A-J-7-4-2",
+      "gap_mean": 0.008,
+      "gap_max": 0.011,
+      "share_gap_over_0.10": 0.0
+    },
+    {
+      "bucket": 69,
+      "share": 0.0087,
+      "distinct_hands": 56,
+      "best": "pair 4-7-6-5",
+      "worst": "pair 4-J-7-5",
+      "gap_mean": 0.008,
+      "gap_max": 0.009,
+      "share_gap_over_0.10": 0.0
+    },
+    {
+      "bucket": 48,
+      "share": 0.0086,
+      "distinct_hands": 21,
+      "best": "A-Q-7-4-3",
+      "worst": "A-Q-8-7-4",
+      "gap_mean": 0.008,
+      "gap_max": 0.008,
+      "share_gap_over_0.10": 0.0
+    },
+    {
+      "bucket": 52,
+      "share": 0.0086,
+      "distinct_hands": 21,
+      "best": "A-Q-J-7-3",
+      "worst": "A-Q-J-T-5",
+      "gap_mean": 0.008,
+      "gap_max": 0.009,
+      "share_gap_over_0.10": 0.0
+    },
+    {
+      "bucket": 74,
+      "share": 0.0086,
+      "distinct_hands": 56,
+      "best": "pair 5-J-8-6",
+      "worst": "pair 5-K-6-3",
+      "gap_mean": 0.008,
+      "gap_max": 0.011,
+      "share_gap_over_0.10": 0.0
+    },
+    {
+      "bucket": 28,
+      "share": 0.0086,
+      "distinct_hands": 21,
+      "best": "K-J-6-4-3",
+      "worst": "K-J-8-6-2",
+      "gap_mean": 0.009,
+      "gap_max": 0.011,
+      "share_gap_over_0.10": 0.0
+    },
+    {
+      "bucket": 33,
+      "share": 0.0086,
+      "distinct_hands": 21,
+      "best": "K-Q-8-6-2",
+      "worst": "K-Q-9-7-3",
+      "gap_mean": 0.008,
+      "gap_max": 0.01,
+      "share_gap_over_0.10": 0.0
+    },
+    {
+      "bucket": 23,
+      "share": 0.0086,
+      "distinct_hands": 21,
+      "best": "K-8-7-4-3",
+      "worst": "K-9-7-4-3",
+      "gap_mean": 0.008,
+      "gap_max": 0.014,
+      "share_gap_over_0.10": 0.0
+    },
+    {
+      "bucket": 65,
+      "share": 0.0085,
+      "distinct_hands": 56,
+      "best": "pair 3-7-4-2",
+      "worst": "pair 3-J-6-2",
+      "gap_mean": 0.009,
+      "gap_max": 0.009,
+      "share_gap_over_0.10": 0.0
+    },
+    {
+      "bucket": 31,
+      "share": 0.0085,
+      "distinct_hands": 21,
+      "best": "K-J-T-7-4",
+      "worst": "K-Q-6-3-2",
+      "gap_mean": 0.008,
+      "gap_max": 0.01,
+      "share_gap_over_0.10": 0.0
+    },
+    {
+      "bucket": 86,
+      "share": 0.0085,
+      "distinct_hands": 56,
+      "best": "pair 8-J-T-7",
+      "worst": "pair 8-K-9-4",
+      "gap_mean": 0.008,
+      "gap_max": 0.009,
+      "share_gap_over_0.10": 0.0
+    },
+    {
+      "bucket": 49,
+      "share": 0.0085,
+      "distinct_hands": 21,
+      "best": "A-Q-8-7-5",
+      "worst": "A-Q-9-8-5",
+      "gap_mean": 0.008,
+      "gap_max": 0.016,
+      "share_gap_over_0.10": 0.0
+    },
+    {
+      "bucket": 34,
+      "share": 0.0085,
+      "distinct_hands": 21,
+      "best": "K-Q-9-7-4",
+      "worst": "K-Q-T-7-3",
+      "gap_mean": 0.008,
+      "gap_max": 0.008,
+      "share_gap_over_0.10": 0.0
+    },
+    {
+      "bucket": 84,
+      "share": 0.0084,
+      "distinct_hands": 56,
+      "best": "pair 7-A-T-6",
+      "worst": "pair 8-9-5-4",
+      "gap_mean": 0.008,
+      "gap_max": 0.009,
+      "share_gap_over_0.10": 0.0
+    },
+    {
+      "bucket": 73,
+      "share": 0.0084,
+      "distinct_hands": 56,
+      "best": "pair 5-8-6-2",
+      "worst": "pair 5-J-8-4",
+      "gap_mean": 0.008,
+      "gap_max": 0.009,
+      "share_gap_over_0.10": 0.0
+    },
+    {
+      "bucket": 82,
+      "share": 0.0084,
+      "distinct_hands": 56,
+      "best": "pair 7-J-T-3",
+      "worst": "pair 7-K-8-5",
+      "gap_mean": 0.008,
+      "gap_max": 0.01,
+      "share_gap_over_0.10": 0.0
+    },
+    {
+      "bucket": 61,
+      "share": 0.0084,
+      "distinct_hands": 56,
+      "best": "pair 2-5-4-3",
+      "worst": "pair 2-T-9-8",
+      "gap_mean": 0.008,
+      "gap_max": 0.011,
+      "share_gap_over_0.10": 0.0
+    },
+    {
+      "bucket": 20,
+      "share": 0.0084,
+      "distinct_hands": 21,
+      "best": "Q-J-9-7-4",
+      "worst": "Q-J-T-7-3",
+      "gap_mean": 0.008,
+      "gap_max": 0.011,
+      "share_gap_over_0.10": 0.0
+    },
+    {
+      "bucket": 70,
+      "share": 0.0084,
+      "distinct_hands": 56,
+      "best": "pair 4-J-7-6",
+      "worst": "pair 4-K-3-2",
+      "gap_mean": 0.008,
+      "gap_max": 0.009,
+      "share_gap_over_0.10": 0.0
+    },
+    {
+      "bucket": 54,
+      "share": 0.0084,
+      "distinct_hands": 21,
+      "best": "A-K-7-6-3",
+      "worst": "A-K-9-4-3",
+      "gap_mean": 0.008,
+      "gap_max": 0.009,
+      "share_gap_over_0.10": 0.0
+    },
+    {
+      "bucket": 35,
+      "share": 0.0083,
+      "distinct_hands": 21,
+      "best": "K-Q-T-7-4",
+      "worst": "K-Q-J-5-3",
+      "gap_mean": 0.008,
+      "gap_max": 0.009,
+      "share_gap_over_0.10": 0.0
+    },
+    {
+      "bucket": 44,
+      "share": 0.0083,
+      "distinct_hands": 21,
+      "best": "A-J-7-4-3",
+      "worst": "A-J-8-7-4",
+      "gap_mean": 0.008,
+      "gap_max": 0.009,
+      "share_gap_over_0.10": 0.0
+    },
+    {
+      "bucket": 36,
+      "share": 0.0083,
+      "distinct_hands": 21,
+      "best": "K-Q-J-5-4",
+      "worst": "K-Q-J-9-6",
+      "gap_mean": 0.008,
+      "gap_max": 0.008,
+      "share_gap_over_0.10": 0.0
+    },
+    {
+      "bucket": 75,
+      "share": 0.0083,
+      "distinct_hands": 56,
+      "best": "pair 5-K-6-4",
+      "worst": "pair 5-A-9-2",
+      "gap_mean": 0.008,
+      "gap_max": 0.01,
+      "share_gap_over_0.10": 0.0
+    },
+    {
+      "bucket": 80,
+      "share": 0.0083,
+      "distinct_hands": 57,
+      "best": "pair 6-A-9-8",
+      "worst": "pair 7-9-4-2",
+      "gap_mean": 0.008,
+      "gap_max": 0.012,
+      "share_gap_over_0.10": 0.0
+    },
+    {
+      "bucket": 93,
+      "share": 0.0083,
+      "distinct_hands": 56,
+      "best": "pair T-9-3-2",
+      "worst": "pair T-Q-6-2",
+      "gap_mean": 0.007,
+      "gap_max": 0.009,
+      "share_gap_over_0.10": 0.0
+    },
+    {
+      "bucket": 30,
+      "share": 0.0082,
+      "distinct_hands": 20,
+      "best": "K-J-9-7-5",
+      "worst": "K-J-T-7-3",
+      "gap_mean": 0.008,
+      "gap_max": 0.01,
+      "share_gap_over_0.10": 0.0
+    },
+    {
+      "bucket": 10,
+      "share": 0.0082,
+      "distinct_hands": 20,
+      "best": "J-T-7-6-5",
+      "worst": "J-T-9-5-2",
+      "gap_mean": 0.008,
+      "gap_max": 0.012,
+      "share_gap_over_0.10": 0.0
+    },
+    {
+      "bucket": 92,
+      "share": 0.0082,
+      "distinct_hands": 57,
+      "best": "pair 9-A-J-7",
+      "worst": "pair T-8-7-6",
+      "gap_mean": 0.008,
+      "gap_max": 0.011,
+      "share_gap_over_0.10": 0.0
+    },
+    {
+      "bucket": 55,
+      "share": 0.0082,
+      "distinct_hands": 21,
+      "best": "A-K-9-5-2",
+      "worst": "A-K-T-4-3",
+      "gap_mean": 0.007,
+      "gap_max": 0.01,
+      "share_gap_over_0.10": 0.0
+    },
+    {
+      "bucket": 66,
+      "share": 0.0081,
+      "distinct_hands": 56,
+      "best": "pair 3-J-6-4",
+      "worst": "pair 3-Q-J-6",
+      "gap_mean": 0.008,
+      "gap_max": 0.009,
+      "share_gap_over_0.10": 0.0
+    },
+    {
+      "bucket": 89,
+      "share": 0.008,
+      "distinct_hands": 56,
+      "best": "pair 9-8-7-2",
+      "worst": "pair 9-Q-4-2",
+      "gap_mean": 0.008,
+      "gap_max": 0.011,
+      "share_gap_over_0.10": 0.0
+    },
+    {
+      "bucket": 67,
+      "share": 0.008,
+      "distinct_hands": 57,
+      "best": "pair 3-Q-J-7",
+      "worst": "pair 3-A-7-4",
+      "gap_mean": 0.008,
+      "gap_max": 0.01,
+      "share_gap_over_0.10": 0.0
+    },
+    {
+      "bucket": 50,
+      "share": 0.008,
+      "distinct_hands": 20,
+      "best": "A-Q-9-8-6",
+      "worst": "A-Q-T-8-4",
+      "gap_mean": 0.007,
+      "gap_max": 0.008,
+      "share_gap_over_0.10": 0.0
+    },
+    {
+      "bucket": 68,
+      "share": 0.008,
+      "distinct_hands": 56,
+      "best": "pair 3-A-7-5",
+      "worst": "pair 4-7-6-3",
+      "gap_mean": 0.007,
+      "gap_max": 0.008,
+      "share_gap_over_0.10": 0.0
+    },
+    {
+      "bucket": 109,
+      "share": 0.008,
+      "distinct_hands": 56,
+      "best": "pair A-9-8-4",
+      "worst": "pair A-J-9-4",
+      "gap_mean": 0.008,
+      "gap_max": 0.011,
+      "share_gap_over_0.10": 0.0
+    },
+    {
+      "bucket": 59,
+      "share": 0.0079,
+      "distinct_hands": 21,
+      "best": "A-K-Q-4-3",
+      "worst": "A-K-Q-9-3",
+      "gap_mean": 0.007,
+      "gap_max": 0.008,
+      "share_gap_over_0.10": 0.0
+    },
+    {
+      "bucket": 57,
+      "share": 0.0079,
+      "distinct_hands": 21,
+      "best": "A-K-T-9-5",
+      "worst": "A-K-J-8-3",
+      "gap_mean": 0.007,
+      "gap_max": 0.009,
+      "share_gap_over_0.10": 0.0
+    },
+    {
+      "bucket": 76,
+      "share": 0.0079,
+      "distinct_hands": 56,
+      "best": "pair 5-A-9-3",
+      "worst": "pair 6-8-7-2",
+      "gap_mean": 0.007,
+      "gap_max": 0.009,
+      "share_gap_over_0.10": 0.0
+    },
+    {
+      "bucket": 98,
+      "share": 0.0079,
+      "distinct_hands": 56,
+      "best": "pair J-Q-7-3",
+      "worst": "pair J-K-T-4",
+      "gap_mean": 0.008,
+      "gap_max": 0.012,
+      "share_gap_over_0.10": 0.0
+    },
+    {
+      "bucket": 60,
+      "share": 0.0079,
+      "distinct_hands": 21,
+      "best": "A-K-Q-9-4",
+      "worst": "A-K-Q-J-9",
+      "gap_mean": 0.007,
+      "gap_max": 0.008,
+      "share_gap_over_0.10": 0.0
+    },
+    {
+      "bucket": 78,
+      "share": 0.0079,
+      "distinct_hands": 56,
+      "best": "pair 6-J-9-4",
+      "worst": "pair 6-K-7-4",
+      "gap_mean": 0.008,
+      "gap_max": 0.009,
+      "share_gap_over_0.10": 0.0
+    },
+    {
+      "bucket": 56,
+      "share": 0.0078,
+      "distinct_hands": 21,
+      "best": "A-K-T-5-2",
+      "worst": "A-K-T-9-4",
+      "gap_mean": 0.007,
+      "gap_max": 0.013,
+      "share_gap_over_0.10": 0.0
+    },
+    {
+      "bucket": 104,
+      "share": 0.0078,
+      "distinct_hands": 56,
+      "best": "pair Q-A-K-3",
+      "worst": "pair K-9-7-3",
+      "gap_mean": 0.007,
+      "gap_max": 0.01,
+      "share_gap_over_0.10": 0.0
+    },
+    {
+      "bucket": 51,
+      "share": 0.0078,
+      "distinct_hands": 21,
+      "best": "A-Q-T-8-5",
+      "worst": "A-Q-J-7-2",
+      "gap_mean": 0.007,
+      "gap_max": 0.01,
+      "share_gap_over_0.10": 0.0
+    },
+    {
+      "bucket": 97,
+      "share": 0.0078,
+      "distinct_hands": 56,
+      "best": "pair J-9-5-3",
+      "worst": "pair J-Q-7-2",
+      "gap_mean": 0.007,
+      "gap_max": 0.01,
+      "share_gap_over_0.10": 0.0
+    },
+    {
+      "bucket": 100,
+      "share": 0.0078,
+      "distinct_hands": 55,
+      "best": "pair J-A-Q-8",
+      "worst": "pair Q-9-6-3",
+      "gap_mean": 0.008,
+      "gap_max": 0.009,
+      "share_gap_over_0.10": 0.0
+    },
+    {
+      "bucket": 58,
+      "share": 0.0077,
+      "distinct_hands": 21,
+      "best": "A-K-J-8-4",
+      "worst": "A-K-Q-4-2",
+      "gap_mean": 0.007,
+      "gap_max": 0.008,
+      "share_gap_over_0.10": 0.0
+    },
+    {
+      "bucket": 62,
+      "share": 0.0077,
+      "distinct_hands": 56,
+      "best": "pair 2-J-4-3",
+      "worst": "pair 2-Q-T-9",
+      "gap_mean": 0.007,
+      "gap_max": 0.008,
+      "share_gap_over_0.10": 0.0
+    },
+    {
+      "bucket": 99,
+      "share": 0.0077,
+      "distinct_hands": 56,
+      "best": "pair J-K-T-5",
+      "worst": "pair J-A-Q-7",
+      "gap_mean": 0.007,
+      "gap_max": 0.01,
+      "share_gap_over_0.10": 0.0
+    },
+    {
+      "bucket": 32,
+      "share": 0.0077,
+      "distinct_hands": 21,
+      "best": "K-Q-6-4-2",
+      "worst": "K-Q-8-5-4",
+      "gap_mean": 0.008,
+      "gap_max": 0.009,
+      "share_gap_over_0.10": 0.0
+    },
+    {
+      "bucket": 101,
+      "share": 0.0077,
+      "distinct_hands": 56,
+      "best": "pair Q-9-6-4",
+      "worst": "pair Q-J-7-6",
+      "gap_mean": 0.007,
+      "gap_max": 0.01,
+      "share_gap_over_0.10": 0.0
+    },
+    {
+      "bucket": 72,
+      "share": 0.0076,
+      "distinct_hands": 56,
+      "best": "pair 4-A-8-5",
+      "worst": "pair 5-8-4-3",
+      "gap_mean": 0.007,
+      "gap_max": 0.008,
+      "share_gap_over_0.10": 0.0
+    },
+    {
+      "bucket": 108,
+      "share": 0.0076,
+      "distinct_hands": 56,
+      "best": "pair K-A-Q-8",
+      "worst": "pair A-9-8-3",
+      "gap_mean": 0.007,
+      "gap_max": 0.009,
+      "share_gap_over_0.10": 0.0
+    },
+    {
+      "bucket": 95,
+      "share": 0.0075,
+      "distinct_hands": 56,
+      "best": "pair T-K-9-8",
+      "worst": "pair T-A-Q-3",
+      "gap_mean": 0.007,
+      "gap_max": 0.01,
+      "share_gap_over_0.10": 0.0
+    },
+    {
+      "bucket": 79,
+      "share": 0.0075,
+      "distinct_hands": 56,
+      "best": "pair 6-K-7-5",
+      "worst": "pair 6-A-9-7",
+      "gap_mean": 0.007,
+      "gap_max": 0.008,
+      "share_gap_over_0.10": 0.0
+    },
+    {
+      "bucket": 83,
+      "share": 0.0075,
+      "distinct_hands": 56,
+      "best": "pair 7-K-8-6",
+      "worst": "pair 7-A-T-5",
+      "gap_mean": 0.007,
+      "gap_max": 0.009,
+      "share_gap_over_0.10": 0.0
+    },
+    {
+      "bucket": 110,
+      "share": 0.0075,
+      "distinct_hands": 56,
+      "best": "pair A-J-9-5",
+      "worst": "pair A-Q-J-9",
+      "gap_mean": 0.007,
+      "gap_max": 0.009,
+      "share_gap_over_0.10": 0.0
+    },
+    {
+      "bucket": 85,
+      "share": 0.0075,
+      "distinct_hands": 55,
+      "best": "pair 8-9-6-2",
+      "worst": "pair 8-J-T-6",
+      "gap_mean": 0.008,
+      "gap_max": 0.01,
+      "share_gap_over_0.10": 0.0
+    },
+    {
+      "bucket": 102,
+      "share": 0.0074,
+      "distinct_hands": 56,
+      "best": "pair Q-J-8-2",
+      "worst": "pair Q-K-T-8",
+      "gap_mean": 0.007,
+      "gap_max": 0.01,
+      "share_gap_over_0.10": 0.0
+    },
+    {
+      "bucket": 88,
+      "share": 0.0074,
+      "distinct_hands": 56,
+      "best": "pair 8-A-J-3",
+      "worst": "pair 9-8-6-5",
+      "gap_mean": 0.007,
+      "gap_max": 0.008,
+      "share_gap_over_0.10": 0.0
+    },
+    {
+      "bucket": 63,
+      "share": 0.0074,
+      "distinct_hands": 56,
+      "best": "pair 2-Q-J-3",
+      "worst": "pair 2-A-5-4",
+      "gap_mean": 0.007,
+      "gap_max": 0.009,
+      "share_gap_over_0.10": 0.0
+    },
+    {
+      "bucket": 71,
+      "share": 0.0073,
+      "distinct_hands": 56,
+      "best": "pair 4-K-5-2",
+      "worst": "pair 4-A-8-3",
+      "gap_mean": 0.007,
+      "gap_max": 0.008,
+      "share_gap_over_0.10": 0.0
+    },
+    {
+      "bucket": 96,
+      "share": 0.0073,
+      "distinct_hands": 56,
+      "best": "pair T-A-Q-4",
+      "worst": "pair J-9-5-2",
+      "gap_mean": 0.007,
+      "gap_max": 0.009,
+      "share_gap_over_0.10": 0.0
+    },
+    {
+      "bucket": 91,
+      "share": 0.0073,
+      "distinct_hands": 56,
+      "best": "pair 9-K-T-3",
+      "worst": "pair 9-A-J-6",
+      "gap_mean": 0.006,
+      "gap_max": 0.012,
+      "share_gap_over_0.10": 0.0
+    },
+    {
+      "bucket": 90,
+      "share": 0.0073,
+      "distinct_hands": 55,
+      "best": "pair 9-Q-4-3",
+      "worst": "pair 9-K-T-2",
+      "gap_mean": 0.007,
+      "gap_max": 0.009,
+      "share_gap_over_0.10": 0.0
+    },
+    {
+      "bucket": 105,
+      "share": 0.0072,
+      "distinct_hands": 56,
+      "best": "pair K-9-7-4",
+      "worst": "pair K-J-8-6",
+      "gap_mean": 0.007,
+      "gap_max": 0.007,
+      "share_gap_over_0.10": 0.0
+    },
+    {
+      "bucket": 107,
+      "share": 0.0071,
+      "distinct_hands": 56,
+      "best": "pair K-Q-J-6",
+      "worst": "pair K-A-Q-7",
+      "gap_mean": 0.006,
+      "gap_max": 0.008,
+      "share_gap_over_0.10": 0.0
+    },
+    {
+      "bucket": 64,
+      "share": 0.0071,
+      "distinct_hands": 56,
+      "best": "pair 2-A-6-3",
+      "worst": "pair 3-6-5-4",
+      "gap_mean": 0.007,
+      "gap_max": 0.011,
+      "share_gap_over_0.10": 0.0
+    },
+    {
+      "bucket": 106,
+      "share": 0.0071,
+      "distinct_hands": 56,
+      "best": "pair K-J-8-7",
+      "worst": "pair K-Q-J-5",
+      "gap_mean": 0.007,
+      "gap_max": 0.009,
+      "share_gap_over_0.10": 0.0
+    },
+    {
+      "bucket": 87,
+      "share": 0.0071,
+      "distinct_hands": 56,
+      "best": "pair 8-K-9-5",
+      "worst": "pair 8-A-J-2",
+      "gap_mean": 0.007,
+      "gap_max": 0.009,
+      "share_gap_over_0.10": 0.0
+    },
+    {
+      "bucket": 94,
+      "share": 0.0068,
+      "distinct_hands": 56,
+      "best": "pair T-Q-6-3",
+      "worst": "pair T-K-9-7",
+      "gap_mean": 0.007,
+      "gap_max": 0.007,
+      "share_gap_over_0.10": 0.0
+    },
+    {
+      "bucket": 111,
+      "share": 0.0065,
+      "distinct_hands": 56,
+      "best": "pair A-Q-J-T",
+      "worst": "pair A-K-Q-J",
+      "gap_mean": 0.006,
+      "gap_max": 0.01,
+      "share_gap_over_0.10": 0.0
+    },
+    {
+      "bucket": 103,
+      "share": 0.0065,
+      "distinct_hands": 56,
+      "best": "pair Q-K-T-9",
+      "worst": "pair Q-A-K-2",
+      "gap_mean": 0.007,
+      "gap_max": 0.01,
+      "share_gap_over_0.10": 0.0
+    },
+    {
+      "bucket": 112,
+      "share": 0.0059,
+      "distinct_hands": 116,
+      "best": "two pair 3-2-4",
+      "worst": "two pair 7-3-4",
+      "gap_mean": 0.006,
+      "gap_max": 0.006,
+      "share_gap_over_0.10": 0.0
+    },
+    {
+      "bucket": 115,
+      "share": 0.0059,
+      "distinct_hands": 112,
+      "best": "two pair T-7-8",
+      "worst": "two pair J-T-7",
+      "gap_mean": 0.005,
+      "gap_max": 0.009,
+      "share_gap_over_0.10": 0.0
+    },
+    {
+      "bucket": 113,
+      "share": 0.0058,
+      "distinct_hands": 110,
+      "best": "two pair 7-3-5",
+      "worst": "two pair 9-3-5",
+      "gap_mean": 0.006,
+      "gap_max": 0.006,
+      "share_gap_over_0.10": 0.0
+    },
+    {
+      "bucket": 114,
+      "share": 0.0056,
+      "distinct_hands": 101,
+      "best": "two pair 9-3-6",
+      "worst": "two pair T-7-5",
+      "gap_mean": 0.005,
+      "gap_max": 0.006,
+      "share_gap_over_0.10": 0.0
+    },
+    {
+      "bucket": 117,
+      "share": 0.0056,
+      "distinct_hands": 104,
+      "best": "two pair K-2-J",
+      "worst": "two pair A-2-J",
+      "gap_mean": 0.005,
+      "gap_max": 0.006,
+      "share_gap_over_0.10": 0.0
+    },
+    {
+      "bucket": 116,
+      "share": 0.0052,
+      "distinct_hands": 109,
+      "best": "two pair J-T-8",
+      "worst": "two pair K-2-T",
+      "gap_mean": 0.005,
+      "gap_max": 0.008,
+      "share_gap_over_0.10": 0.0
+    },
+    {
+      "bucket": 118,
+      "share": 0.0048,
+      "distinct_hands": 109,
+      "best": "two pair A-2-Q",
+      "worst": "two pair A-K-J",
+      "gap_mean": 0.005,
+      "gap_max": 0.005,
+      "share_gap_over_0.10": 0.0
+    },
+    {
+      "bucket": 119,
+      "share": 0.0045,
+      "distinct_hands": 146,
+      "best": "trips 2-4-3",
+      "worst": "trips 5-9-2",
+      "gap_mean": 0.004,
+      "gap_max": 0.006,
+      "share_gap_over_0.10": 0.0
+    },
+    {
+      "bucket": 120,
+      "share": 0.0043,
+      "distinct_hands": 130,
+      "best": "trips 5-9-4",
+      "worst": "trips 8-J-5",
+      "gap_mean": 0.004,
+      "gap_max": 0.004,
+      "share_gap_over_0.10": 0.0
+    },
+    {
+      "bucket": 122,
+      "share": 0.0042,
+      "distinct_hands": 132,
+      "best": "trips J-K-8",
+      "worst": "trips A-K-Q",
+      "gap_mean": 0.004,
+      "gap_max": 0.006,
+      "share_gap_over_0.10": 0.0
+    },
+    {
+      "bucket": 121,
+      "share": 0.004,
+      "distinct_hands": 128,
+      "best": "trips 8-J-9",
+      "worst": "trips J-K-5",
+      "gap_mean": 0.004,
+      "gap_max": 0.004,
+      "share_gap_over_0.10": 0.0
+    },
+    {
+      "bucket": 123,
+      "share": 0.0037,
+      "distinct_hands": 9,
+      "best": "straight 6",
+      "worst": "straight A",
+      "gap_mean": 0.003,
+      "gap_max": 0.004,
+      "share_gap_over_0.10": 0.0
+    },
+    {
+      "bucket": 124,
+      "share": 0.0018,
+      "distinct_hands": 89,
+      "best": "flush 8-6-5-4-2",
+      "worst": "flush A-K-Q-J-4",
+      "gap_mean": 0.002,
+      "gap_max": 0.002,
+      "share_gap_over_0.10": 0.0
+    },
+    {
+      "bucket": 125,
+      "share": 0.0009,
+      "distinct_hands": 41,
+      "best": "full house 2-5",
+      "worst": "full house A-8",
+      "gap_mean": 0.001,
+      "gap_max": 0.002,
+      "share_gap_over_0.10": 0.0
+    },
+    {
+      "bucket": 126,
+      "share": 0.0001,
+      "distinct_hands": 3,
+      "best": "quads 5-8",
+      "worst": "quads K-2",
+      "gap_mean": 0.0,
+      "gap_max": 0.0,
+      "share_gap_over_0.10": 0.0
+    }
+  ],
+  "bucket0_probes_by_line": [
+    {
+      "line": "BB | me raise, opp raise",
+      "decisions": 3724,
+      "bucket0_decisions": 31,
+      "opp_median": "A-J-4-3-2",
+      "opp_p25": "Q-J-7-6-3",
+      "7-5-4-3-2": 1.0,
+      "7-6-5-4-2": 0.998,
+      "8-5-4-3-2": 0.997,
+      "8-6-5-4-3": 0.995,
+      "8-7-6-5-3": 0.987,
+      "9-6-5-4-3": 0.984
+    },
+    {
+      "line": "BB | me check, opp raise",
+      "decisions": 5441,
+      "bucket0_decisions": 70,
+      "opp_median": "A-Q-8-7-6",
+      "opp_p25": "Q-J-T-9-2",
+      "7-5-4-3-2": 1.0,
+      "7-6-5-4-2": 0.999,
+      "8-5-4-3-2": 0.998,
+      "8-6-5-4-3": 0.994,
+      "8-7-6-5-3": 0.988,
+      "9-6-5-4-3": 0.986
+    },
+    {
+      "line": "BTN | opp check, me raise, opp raise",
+      "decisions": 850,
+      "bucket0_decisions": 11,
+      "opp_median": "A-Q-T-4-3",
+      "opp_p25": "K-8-7-5-2",
+      "7-5-4-3-2": 0.999,
+      "7-6-5-4-2": 0.992,
+      "8-5-4-3-2": 0.992,
+      "8-6-5-4-3": 0.985,
+      "8-7-6-5-3": 0.976,
+      "9-6-5-4-3": 0.974
+    },
+    {
+      "line": "BTN | opp raise",
+      "decisions": 17998,
+      "bucket0_decisions": 182,
+      "opp_median": "A-K-4-3-2",
+      "opp_p25": "K-T-7-4-2",
+      "7-5-4-3-2": 1.0,
+      "7-6-5-4-2": 0.999,
+      "8-5-4-3-2": 0.998,
+      "8-6-5-4-3": 0.997,
+      "8-7-6-5-3": 0.993,
+      "9-6-5-4-3": 0.99
+    },
+    {
+      "line": "BB | first",
+      "decisions": 25341,
+      "bucket0_decisions": 249,
+      "opp_median": "A-K-9-8-7",
+      "opp_p25": "K-T-8-6-2",
+      "7-5-4-3-2": 1.0,
+      "7-6-5-4-2": 0.999,
+      "8-5-4-3-2": 0.998,
+      "8-6-5-4-3": 0.996,
+      "8-7-6-5-3": 0.991,
+      "9-6-5-4-3": 0.989
+    },
+    {
+      "line": "BTN | opp check",
+      "decisions": 7166,
+      "bucket0_decisions": 78,
+      "opp_median": "pair 2-K-8-4",
+      "opp_p25": "K-Q-8-4-3",
+      "7-5-4-3-2": 1.0,
+      "7-6-5-4-2": 0.997,
+      "8-5-4-3-2": 0.997,
+      "8-6-5-4-3": 0.994,
+      "8-7-6-5-3": 0.99,
+      "9-6-5-4-3": 0.987
+    }
+  ],
+  "bucket0_probes_vs_tight_range": [
+    {
+      "top_fraction": 0.01,
+      "range_worst": "9-6-4-3-2",
+      "share_in_bucket0": 1.0,
+      "7-5-4-3-2": 0.974,
+      "7-6-5-4-2": 0.827,
+      "8-5-4-3-2": 0.777,
+      "8-6-5-4-3": 0.551,
+      "8-7-6-5-3": 0.087,
+      "9-6-5-4-3": 0.0
+    },
+    {
+      "top_fraction": 0.02,
+      "range_worst": "9-8-6-4-2",
+      "share_in_bucket0": 0.547,
+      "7-5-4-3-2": 0.987,
+      "7-6-5-4-2": 0.913,
+      "8-5-4-3-2": 0.889,
+      "8-6-5-4-3": 0.776,
+      "8-7-6-5-3": 0.544,
+      "9-6-5-4-3": 0.415
+    },
+    {
+      "top_fraction": 0.05,
+      "range_worst": "T-9-7-5-2",
+      "share_in_bucket0": 0.219,
+      "7-5-4-3-2": 0.995,
+      "7-6-5-4-2": 0.965,
+      "8-5-4-3-2": 0.956,
+      "8-6-5-4-3": 0.91,
+      "8-7-6-5-3": 0.818,
+      "9-6-5-4-3": 0.766
+    },
+    {
+      "top_fraction": 0.1,
+      "range_worst": "J-T-7-4-2",
+      "share_in_bucket0": 0.109,
+      "7-5-4-3-2": 0.997,
+      "7-6-5-4-2": 0.983,
+      "8-5-4-3-2": 0.978,
+      "8-6-5-4-3": 0.955,
+      "8-7-6-5-3": 0.909,
+      "9-6-5-4-3": 0.883
+    },
+    {
+      "top_fraction": 0.2,
+      "range_worst": "Q-J-9-7-6",
+      "share_in_bucket0": 0.055,
+      "7-5-4-3-2": 0.999,
+      "7-6-5-4-2": 0.991,
+      "8-5-4-3-2": 0.989,
+      "8-6-5-4-3": 0.978,
+      "8-7-6-5-3": 0.954,
+      "9-6-5-4-3": 0.942
+    }
+  ],
+  "strength_sensitivity": [
+    {
+      "line": "BB | first",
+      "decisions": 25341,
+      "b0": {
+        "n": 249,
+        "raise": 0.676,
+        "fold": 0.0
+      },
+      "b1-4": {
+        "n": 962,
+        "raise": 0.745,
+        "fold": 0.0
+      },
+      "b5-20": {
+        "n": 3742,
+        "raise": 0.777,
+        "fold": 0.0
+      },
+      "b21-60": {
+        "n": 8827,
+        "raise": 0.741,
+        "fold": 0.0
+      },
+      "pair+": {
+        "n": 11561,
+        "raise": 0.678,
+        "fold": 0.0
+      }
+    },
+    {
+      "line": "BTN | opp raise",
+      "decisions": 17998,
+      "b0": {
+        "n": 182,
+        "raise": 0.315,
+        "fold": 0.007
+      },
+      "b1-4": {
+        "n": 690,
+        "raise": 0.309,
+        "fold": 0.025
+      },
+      "b5-20": {
+        "n": 2738,
+        "raise": 0.292,
+        "fold": 0.037
+      },
+      "b21-60": {
+        "n": 6153,
+        "raise": 0.212,
+        "fold": 0.145
+      },
+      "pair+": {
+        "n": 8235,
+        "raise": 0.169,
+        "fold": 0.514
+      }
+    },
+    {
+      "line": "BTN | opp check",
+      "decisions": 7166,
+      "b0": {
+        "n": 78,
+        "raise": 0.985,
+        "fold": 0.0
+      },
+      "b1-4": {
+        "n": 303,
+        "raise": 0.961,
+        "fold": 0.0
+      },
+      "b5-20": {
+        "n": 1071,
+        "raise": 0.922,
+        "fold": 0.0
+      },
+      "b21-60": {
+        "n": 2376,
+        "raise": 0.783,
+        "fold": 0.0
+      },
+      "pair+": {
+        "n": 3338,
+        "raise": 0.69,
+        "fold": 0.0
+      }
+    },
+    {
+      "line": "BB | me check, opp raise",
+      "decisions": 5441,
+      "b0": {
+        "n": 70,
+        "raise": 0.28,
+        "fold": 0.006
+      },
+      "b1-4": {
+        "n": 189,
+        "raise": 0.313,
+        "fold": 0.018
+      },
+      "b5-20": {
+        "n": 648,
+        "raise": 0.19,
+        "fold": 0.075
+      },
+      "b21-60": {
+        "n": 1763,
+        "raise": 0.169,
+        "fold": 0.266
+      },
+      "pair+": {
+        "n": 2771,
+        "raise": 0.127,
+        "fold": 0.649
+      }
+    },
+    {
+      "line": "BB | me raise, opp raise",
+      "decisions": 3724,
+      "b0": {
+        "n": 31,
+        "raise": 0.091,
+        "fold": 0.048
+      },
+      "b1-4": {
+        "n": 143,
+        "raise": 0.032,
+        "fold": 0.007
+      },
+      "b5-20": {
+        "n": 628,
+        "raise": 0.048,
+        "fold": 0.039
+      },
+      "b21-60": {
+        "n": 1335,
+        "raise": 0.037,
+        "fold": 0.177
+      },
+      "pair+": {
+        "n": 1587,
+        "raise": 0.04,
+        "fold": 0.603
+      }
+    },
+    {
+      "line": "BTN | opp check, me raise, opp raise",
+      "decisions": 850,
+      "b0": {
+        "n": 11,
+        "raise": 0.045,
+        "fold": 0.023
+      },
+      "b1-4": {
+        "n": 53,
+        "raise": 0.019,
+        "fold": 0.066
+      },
+      "b5-20": {
+        "n": 196,
+        "raise": 0.036,
+        "fold": 0.065
+      },
+      "b21-60": {
+        "n": 305,
+        "raise": 0.036,
+        "fold": 0.199
+      },
+      "pair+": {
+        "n": 285,
+        "raise": 0.018,
+        "fold": 0.497
+      }
+    },
+    {
+      "line": "BTN | opp raise, me raise, opp raise",
+      "decisions": 141,
+      "b0": {
+        "n": 2,
+        "raise": 0.0,
+        "fold": 0.0
+      },
+      "b1-4": {
+        "n": 6,
+        "raise": 0.0,
+        "fold": 0.167
+      },
+      "b5-20": {
+        "n": 36,
+        "raise": 0.0,
+        "fold": 0.18
+      },
+      "b21-60": {
+        "n": 53,
+        "raise": 0.0,
+        "fold": 0.238
+      },
+      "pair+": {
+        "n": 44,
+        "raise": 0.0,
+        "fold": 0.497
+      }
+    },
+    {
+      "line": "BB | me check, opp raise, me raise, opp raise",
+      "decisions": 23,
+      "b0": null,
+      "b1-4": null,
+      "b5-20": {
+        "n": 2,
+        "raise": 0.0,
+        "fold": 0.0
+      },
+      "b21-60": {
+        "n": 9,
+        "raise": 0.0,
+        "fold": 0.278
+      },
+      "pair+": {
+        "n": 12,
+        "raise": 0.0,
+        "fold": 0.686
+      }
+    }
+  ]
+}

@@ -1,0 +1,11 @@
+{
+  "iterations": 40000,
+  "bet_sizing": "fast",
+  "draw_action_sampling": 4,
+  "seed": 42,
+  "threshold": Infinity,
+  "train_seconds": 4931.3,
+  "nodes": 391959,
+  "postdraw_nodes": 280004,
+  "postdraw_nodes_replaced": 280004
+}
