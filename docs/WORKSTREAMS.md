@@ -307,7 +307,7 @@
 | A2 | **完成**:單一評估入口 `scripts/evaluate_checkpoint.py`、門檻 gates v2(含 Q6)、分組 SBR(通過檢測力測試);v1 / v2 standard 報告(report v2)在 `experiments/eval/`,跨平台逐位重現 | day56 | `claude/lucid-ritchie-myhksz` | v1 下界 +1.57、v2 +2.47 chips/局，兩者都 FAIL;限制與用法見 `docs/A2_DESIGN.md` 第 13 節 |
 | B1 | 未開始 | | | |
 | B2 | **完成**(分析與提案):換牌對應與 `draw_count` 編碼正確;v1 / v2 換牌錯誤分析完成(v2:53% 的 draw 決策未訓練，已訓練的也接近均勻);提案 P1–P3 在 `docs/proposals/B2-draw-analysis.md`,等 C1 後再排;選項價值分析延後給 A2 的通用 LBR | day59 | `claude/lucid-ritchie-myhksz` | 擁有見 B2 節;對 A2 提了「離均勻距離」指標 |
-| B3 | 未開始 | | | |
+| B3 | **分析中**(day79):`scripts/diagnose_postdraw_buckets.py`;bucket 切法和實際打到的牌吻合,bucket 0 在目前策略下影響小;postdraw 下注幾乎不看牌力(full 32k / 64k 也一樣)。不是 regret bug:postdraw 節點只有 1–5 次更新，平均策略停在早期 | day79 | `claude/lucid-ritchie-myhksz` | `docs/B3_POSTDRAW_BUCKETS.md`;拆解完成:full 下最大乘數是下注尺寸(14 倍),其他約 2 倍;待決定方向 |
 | B4 | 未開始 | | | |
 | C1 | **第 1–3、5 步完成，第 4 步進行中**:可續跑訓練、解庫 `scripts/solve_library.py` + `solutions/manifest.json`;`hu_d5_full_bucket_s20` 8k(= v2)、16k 已訓練;第 5 步 `scripts/inspect_state_convergence.py` 從狀態檔量 current-vs-average(day65);889 tests 通過 | day65 | `claude/lucid-ritchie-myhksz`(已合併 `ws-c1-training`) | **day70:引擎 all-in 修正後從 0 重訓**,新解 `hu_d5_full_bucket_s20_e70`(舊的 `hu_d5_full_bucket_s20` 只留作對照)。day71–73:8k、16k、32k 完成並評估(SBR 下界 +2.38 → +1.76 → +0.45;32k 只剩 Q3、Q6 FAIL;換牌階段是瓶頸，見 `docs/EXPERIMENT_LOG.md`);停止規則在 32k 誤判平台期(提案 `docs/C1_DESIGN.md` 8.12);下一步 64k,指令見 `docs/PENDING_RUNS.md` 第 1 節 |
 | C2 | 未開始 | | | |

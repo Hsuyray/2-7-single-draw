@@ -551,3 +551,63 @@ Equal iterations: worse (expected noise cost). Equal (less) wall-clock: draw nea
 - **Confirmed:** SBR rose 2.58 → 3.54, almost all in seat 1 (2.17 → 4.41), ~2 SE on the mean, against the head-to-head direction. Unresolved: noise (32k seat-1 runs were 1.38 / 2.96) or a real seat-1 leak that grouped SBR finds more easily in a sharper strategy. A re-run of SBR with another seed on the same checkpoint would tell.
 - Stopping rule: continue (gates FAIL, too few evaluated milestones).
 
+
+## SBR re-run with seed 2028: ds4 64k vs 32k (day79, laptop)
+
+`python -m scripts.evaluate_checkpoint <ckpt> --seed 2028 --sections sbr --out-dir experiments/eval/sbr_reseed`, standard preset otherwise (grouped SBR, 2 repeats per seat). 64k 13,323 s / 2.71 GB, 32k 13,153 s / 2.03 GB.
+
+| checkpoint | seed | seat 0 runs | seat 1 runs | mean over seats |
+|---|---|---|---|---|
+| ds4 32k | 2027 | 2.60, 3.38 | 1.38, 2.96 | 2.58 |
+| ds4 32k | 2028 | 2.36, 2.52 | 4.10, 4.68 | 3.41 |
+| ds4 64k | 2027 | 2.52, 2.84 | 4.11, 4.70 | 3.54 |
+| ds4 64k | 2028 | 1.61, 2.55 | 3.15, 2.96 | 2.57 |
+| pooled 32k / 64k | | 2.71 / 2.38 | 3.28 / 3.73 | 3.00 / 3.05 |
+
+- **Confirmed:** the day78 SBR rise (2.58 → 3.54, seat 1) was noise; with seed 2028 it reverses, and pooled over both seeds 64k and 32k are equal (3.05 vs 3.00; seat 1 +0.45, ~1 SE).
+- **Confirmed:** the same checkpoint moves ~1 chip/deal in mean SBR between seeds, while the report's "± se over repeats" (2 repeats per seat) is 0.19-0.23. That SE understates the uncertainty; compare checkpoints with the per-run validation SE (~0.65, ~0.33 for a 4-run mean). Differences under ~1 chip/deal are not detectable with one standard run.
+
+
+## Postdraw bucket analysis (B3, day79, cloud)
+
+`scripts/diagnose_postdraw_buckets.py` on `experiments/postdraw_sampling/ds4_pd0.chk.gz` (fast sizing, draw sampling k=4, 42,200 iterations): two disjoint self-play sets of 100,000 deals (seed 2027), 121,322 played postdraw decisions, 5,982 distinct hands. e = probability that the hand beats the opponent hands seen on the same postdraw line (position + postdraw betting sequence, sizes dropped). Output in `experiments/postdraw_buckets/`. Details: `docs/B3_POSTDRAW_BUCKETS.md`.
+
+- **Confirmed:** the 128 buckets each hold ~1% of played postdraw decisions; within-bucket RMS of e is 0.0024, the same as an equal-mass split on the played hands (0.0023). The universe-based allocation is not mismatched to play.
+- **Confirmed:** under this strategy bucket 0 (7-5 to 9-6, 0.99% of decisions) costs little: opponent ranges are weak on every line (median A-J-T-8-5 even on raise / re-raise), so e(7-5) − e(9-6) ≤ 0.018.
+- What-if: against the best 1 / 2 / 5% of opponent hands, e(7-5) vs e(9-6) is 0.97 vs 0.00 / 0.99 vs 0.44 / 0.99 vs 0.78. Bucket 0 matters only if equilibrium raise ranges are that tight.
+- **Confirmed, larger issue:** postdraw betting barely tracks hand strength. P(bet) when BB acts first: 0.76 with bucket 0, 0.70 with a pair or worse; folds do track strength (pair 0.51-0.60, bucket 0 0.08-0.12, still 12% folding to a re-raise). Strategies are not uniform (median L1 from uniform 0.75), so A2's near-uniform metric (Q3) cannot see this.
+- Likely cause (not verified): too few updates per postdraw info set (~9 regret updates median at this setting). A bug is not excluded. Next: the same diagnostic on ds4 64k and e70 32k (full sizing, laptop).
+- Recommendation: do not change the buckets now; finer buckets would split the already scarce postdraw updates.
+
+
+## Postdraw betting vs hand strength: full checkpoints and cause (B3, day79)
+
+`scripts/diagnose_postdraw_buckets.py` on e70 32k and ds4 64k (laptop, 2 × 100,000 deals each): bucket shares (~1%), within-bucket RMS (0.0025 / 0.0024) and bucket 0 gaps (≤ 0.016) reproduce the fast result. Betting still ignores strength: BB lead probability 0.87 (bucket 0) vs 0.76 (pair+) at e70 32k, 0.90 vs 0.81 at ds4 64k (uniform over 9 actions gives 0.89). BTN folds to a bet 6-9% with bucket 0.
+
+Cause (cloud, fast sizing):
+- `scripts/diagnose_postdraw_action_values.py` (exact action values under the stored profile, both hands known, 6,000 deals): for BB acting first, betting beats checking for every hand group by 1.5-2.3 chips, so betting every hand is a sensible response to the current opponent. The opponent's folds are the error: facing a bet, bucket 0 folds 10% where calling is worth ~26 chips more, K/A-high folds 21% where calling is worth ~10 more.
+- `scripts/check_postdraw_fold_regrets.py` (fresh fast run, draw sampling 4, 3,000 iterations): at postdraw nodes where folding is legal, fold regret is strongly negative for strong hands (b0-4 −141) and the current strategy almost never folds (0.011), but the average strategy folds 0.39; almost all such nodes have 1-5 regret updates.
+- **Confirmed:** regrets are signed and attributed correctly; this is not a regret/utility bug. **Likely cause:** postdraw information sets are too fragmented, so each gets too few updates and the average strategy stays near its early, uniform-ish iterations. The A2 near-uniform metric cannot see this.
+- Next: decompose the postdraw public nodes (what multiplies them) before proposing an abstraction change. Details: `docs/B3_POSTDRAW_BUCKETS.md` sections 3-5.
+
+
+## Head-to-head: e70s 8k (simple) vs e70 8k (reach) (day79, laptop)
+
+`python -m scripts.evaluate_checkpoint solutions/hu_d5_full_bucket_s20_e70s/strategy_008000.chk.gz --previous solutions/hu_d5_full_bucket_s20_e70/strategy_008000.chk.gz --sections previous` (5,000 deal pairs, seed 2027; `experiments/eval/e70s_vs_e70/`): **+0.55 ± 0.14 chips/deal for e70s** (~4 SE); visit-weighted L1 0.21 (postdraw 0.27). Peak RSS 3.2 GB.
+
+- **Confirmed:** at `full` sizing and equal iterations, simple averaging beats reach averaging head-to-head. The day75 cloud (fast) run showed no head-to-head difference; this is the first significant direct evidence and supports the adoption.
+
+
+## Postdraw public-node decomposition, fast checkpoint (B3, day79, cloud)
+
+`scripts/decompose_postdraw_public_nodes.py experiments/postdraw_sampling/ds4_pd0.chk.gz --deals 50000` (`experiments/postdraw_buckets/public_nodes_ds4_pd0_fast.*`): 3,168 postdraw public nodes, 283,728 info sets (89.6 hand buckets per node); 11 predraw sequences, 36 draw-count pairs, 44 postdraw sequences. Dropping the predraw sequence merges 1.63×, grouping draw counts 0/1/2/3+ 2.25×, draw counts + postdraw action types + 5 pot bands 3.38×. Played decisions per info set: median 1-2 in 50,000 deals under every public-key coarsening.
+
+- **Confirmed (fast sizing):** the hand-bucket dimension (~90 per node) times the 36 draw-count pairs dominates; predraw history is not the main multiplier. Full sizing (18,716 public nodes, 8 sizes) still to be measured on the laptop.
+
+
+## Postdraw public-node decomposition, full sizing ds4 64k (B3, day79, laptop)
+
+`experiments/postdraw_buckets/public_nodes_ds4_64k.json`: 18,716 postdraw public nodes (5.9× fast), 1,244,848 info sets (66.5 per node); 47 predraw sequences, 36 draw-count pairs, 235 postdraw sequences with sizes. Merge factors: no sizes 1.06×, drop predraw sequence 1.83×, last predraw raiser only 1.09×, draw groups 2.25×, draw counts + postdraw action types + 5 pot bands 14.45×.
+
+- **Confirmed:** at `full` sizing, bet sizes (postdraw sequences and the pot values predraw sizes create) are the largest multiplier; every other single coarsening gives ~2×. Fast sizing alone is 5.9× fewer public nodes, yet fast 42k still bets regardless of strength, so fewer sizes alone is not enough at that budget.
+

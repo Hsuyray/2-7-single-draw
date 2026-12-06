@@ -1,0 +1,77 @@
+{
+  "checkpoint": "experiments/postdraw_sampling/ds4_pd0.chk.gz",
+  "deals": 50000,
+  "seed": 2027,
+  "stored_postdraw_public_nodes": 3168,
+  "stored_postdraw_info_sets": 283728,
+  "info_sets_per_public_node_mean": 89.6,
+  "played_postdraw_decisions": 31246,
+  "played_postdraw_public_nodes": 1936,
+  "components": {
+    "distinct_predraw_sequences": 11,
+    "distinct_draw_count_pairs": 36,
+    "distinct_postdraw_sequences_with_sizes": 44
+  },
+  "coarsenings": {
+    "full": {
+      "keys": 3168,
+      "merge_mean": 1.0,
+      "played_keys": 1936,
+      "played_share_at_keys_ge_20": 0.745,
+      "played_share_at_keys_ge_100": 0.3027,
+      "played_median_decisions_per_key": 52.0,
+      "played_info_sets": 23457,
+      "played_median_decisions_per_info_set": 1.0
+    },
+    "no_sizes": {
+      "keys": 3168,
+      "merge_mean": 1.0,
+      "played_keys": 1936,
+      "played_share_at_keys_ge_20": 0.745,
+      "played_share_at_keys_ge_100": 0.3027,
+      "played_median_decisions_per_key": 52.0,
+      "played_info_sets": 23457,
+      "played_median_decisions_per_info_set": 1.0
+    },
+    "pot_draws_post": {
+      "keys": 1944,
+      "merge_mean": 1.63,
+      "played_keys": 1351,
+      "played_share_at_keys_ge_20": 0.8248,
+      "played_share_at_keys_ge_100": 0.4397,
+      "played_median_decisions_per_key": 74.0,
+      "played_info_sets": 21765,
+      "played_median_decisions_per_info_set": 1.0
+    },
+    "pot_draws_post_aggr": {
+      "keys": 3168,
+      "merge_mean": 1.0,
+      "played_keys": 1936,
+      "played_share_at_keys_ge_20": 0.745,
+      "played_share_at_keys_ge_100": 0.3027,
+      "played_median_decisions_per_key": 52.0,
+      "played_info_sets": 23457,
+      "played_median_decisions_per_info_set": 1.0
+    },
+    "draws_post_types": {
+      "keys": 936,
+      "merge_mean": 3.38,
+      "played_keys": 782,
+      "played_share_at_keys_ge_20": 0.9114,
+      "played_share_at_keys_ge_100": 0.5777,
+      "played_median_decisions_per_key": 125.0,
+      "played_info_sets": 19681,
+      "played_median_decisions_per_info_set": 2.0
+    },
+    "draw_groups": {
+      "keys": 1408,
+      "merge_mean": 2.25,
+      "played_keys": 1016,
+      "played_share_at_keys_ge_20": 0.8664,
+      "played_share_at_keys_ge_100": 0.5237,
+      "played_median_decisions_per_key": 110.0,
+      "played_info_sets": 19216,
+      "played_median_decisions_per_info_set": 2.0
+    }
+  }
+}

@@ -176,3 +176,20 @@ fast sizing、`max_draw=5`、bucket、stack 20、seed 42、simple + uniform,和 
   - **[推測]** grouped SBR 是下界，策略越不均勻、越確定，越容易被同一個粗分組的回應抓到;也可能只是雜訊(32k 座位 1 兩次是 1.38 / 2.96)。需要同一個 checkpoint 換 seed 重跑 SBR 才能分辨。
 - 停止規則：continue(gates FAIL,里程碑太少)。
 
+### 10.1 SBR 換 seed 重跑(day79,筆電)
+
+同兩個 checkpoint,`--sections sbr --seed 2028`(`experiments/eval/sbr_reseed/`)。
+
+| SBR(grouped, standard) | seed | 座位 0 runs | 座位 1 runs | 座位 0 / 1 平均 | mean over seats |
+|---|---|---|---|---|---|
+| ds4 32k | 2027 | 2.60, 3.38 | 1.38, 2.96 | 2.99 / 2.17 | 2.58 |
+| ds4 32k | 2028 | 2.36, 2.52 | 4.10, 4.68 | 2.44 / 4.39 | 3.41 |
+| ds4 64k | 2027 | 2.52, 2.84 | 4.11, 4.70 | 2.68 / 4.41 | 3.54 |
+| ds4 64k | 2028 | 1.61, 2.55 | 3.15, 2.96 | 2.08 / 3.05 | 2.57 |
+| **ds4 32k,兩個 seed 合併** | | | | 2.71 / 3.28 | **3.00** |
+| **ds4 64k,兩個 seed 合併** | | | | 2.38 / 3.73 | **3.05** |
+
+- **[確認] seed 2027 的 SBR 差距是雜訊：** 換 seed 後方向反過來(座位 1:64k 3.05、32k 4.39)。兩個 seed 合併(每個 checkpoint 每座位 4 次):64k 3.05、32k 3.00,沒有差別;座位 1 差 0.45,約 1 SE(單次 SE 約 0.65,4 次平均約 0.33)。
+- **[確認] 同一個 checkpoint 換 seed,mean over seats 會差約 1 chip/deal**(64k:3.54 vs 2.57;32k:2.58 vs 3.41),但報告裡的「± se over repeats」只有 0.19–0.23。每座位只有 2 次 repeat,這個 SE 低估了真實的不確定性;比較兩個 checkpoint 的 SBR 應該用單次 validation SE(約 0.65)換算，差距小於約 1 chip/deal 都看不出來。
+- 結論:64k 沒有比 32k 更容易被 exploit;對打(+0.29 ± 0.14)和 vs uniform 都顯示 64k 較好。
+
