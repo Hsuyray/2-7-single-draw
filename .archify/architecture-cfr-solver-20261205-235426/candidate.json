@@ -1,0 +1,541 @@
+{
+  "schema_version": 1,
+  "diagram_type": "architecture",
+  "meta": {
+    "title": "2-7 Single Draw CFR Solver 架構",
+    "output": ".archify/architecture-cfr-solver-20261205-235426/cfr-solver.html",
+    "quality_profile": "showcase",
+    "locale": "zh-TW",
+    "repository": {
+      "url": "https://github.com/Hsuyray/2-7-single-draw.git",
+      "provider": "github",
+      "link_mode": "web",
+      "revision": "37da732f0309426abb34e846ac11406a4845727b"
+    }
+  },
+  "components": [
+    {
+      "id": "operator",
+      "type": "external",
+      "label": "使用者",
+      "sublabel": "筆電 PowerShell",
+      "explanation": "長時間訓練與標準評估由使用者在筆電上執行（單執行緒）。",
+      "sources": [
+        {
+          "path": "scripts/solve_library.py",
+          "line": 1,
+          "end_line": 20
+        }
+      ],
+      "pos": [
+        40,
+        200
+      ],
+      "size": [
+        140,
+        64
+      ]
+    },
+    {
+      "id": "solve_library",
+      "type": "backend",
+      "label": "解庫驅動",
+      "sublabel": "scripts/solve_library.py",
+      "explanation": "依 manifest 把一個 solution 訓練到各里程碑（例如 8k/16k/32k），每段呼叫訓練入口並可續跑；evaluate 子命令先比對 sha256，再以子行程執行 A2 評估。",
+      "sources": [
+        {
+          "path": "scripts/solve_library.py",
+          "line": 440,
+          "end_line": 458
+        },
+        {
+          "path": "scripts/solve_library.py",
+          "line": 293,
+          "end_line": 354
+        },
+        {
+          "path": "scripts/solve_library.py",
+          "line": 462,
+          "end_line": 509
+        }
+      ],
+      "pos": [
+        260,
+        200
+      ],
+      "size": [
+        160,
+        64
+      ]
+    },
+    {
+      "id": "train_entry",
+      "type": "backend",
+      "label": "訓練入口",
+      "sublabel": "save_training_checkpoint.py",
+      "explanation": "建立或續跑 CFRTrainer，分批呼叫 train()，每批後檢查 RSS 記憶體上限；結束時存訓練狀態與平均策略 checkpoint。",
+      "sources": [
+        {
+          "path": "scripts/save_training_checkpoint.py",
+          "line": 519,
+          "end_line": 580
+        },
+        {
+          "path": "scripts/save_training_checkpoint.py",
+          "line": 772,
+          "end_line": 860
+        },
+        {
+          "path": "scripts/save_training_checkpoint.py",
+          "line": 945,
+          "end_line": 990
+        }
+      ],
+      "pos": [
+        520,
+        200
+      ],
+      "size": [
+        160,
+        64
+      ]
+    },
+    {
+      "id": "trainer",
+      "type": "backend",
+      "label": "CFRTrainer",
+      "sublabel": "external sampling CFR",
+      "explanation": "每次迭代發一局牌，兩個座位輪流當 traverser 走遊戲樹（full 或 external sampling），在資訊集節點做 regret matching 並累積平均策略。",
+      "sources": [
+        {
+          "path": "solver/cfr_trainer.py",
+          "line": 393,
+          "end_line": 440
+        },
+        {
+          "path": "solver/cfr_trainer.py",
+          "line": 576,
+          "end_line": 600
+        },
+        {
+          "path": "solver/cfr_trainer.py",
+          "line": 1109,
+          "end_line": 1134
+        }
+      ],
+      "pos": [
+        760,
+        200
+      ],
+      "size": [
+        160,
+        64
+      ]
+    },
+    {
+      "id": "engine",
+      "type": "backend",
+      "label": "遊戲引擎",
+      "sublabel": "predraw → draw → postdraw",
+      "explanation": "SingleDrawGame / GameState：下注、換牌（0–5 張）、合法動作與下注尺寸、零和終局效用。",
+      "sources": [
+        {
+          "path": "solver/single_draw_game.py",
+          "line": 1,
+          "end_line": 40
+        },
+        {
+          "path": "solver/legal_actions.py",
+          "line": 58,
+          "end_line": 102
+        },
+        {
+          "path": "solver/terminal_utility.py",
+          "line": 1,
+          "end_line": 47
+        }
+      ],
+      "pos": [
+        1000,
+        200
+      ],
+      "size": [
+        160,
+        64
+      ]
+    },
+    {
+      "id": "infoset",
+      "type": "backend",
+      "label": "資訊集與抽象化",
+      "sublabel": "PublicNodeKey + bucket",
+      "explanation": "InformationState = 公開節點 key + 手牌 key；bucket 模式下 draw 用 draw_hand_bucket、postdraw 用 PostdrawStrengthBucket。",
+      "sources": [
+        {
+          "path": "solver/information_state.py",
+          "line": 44,
+          "end_line": 60
+        },
+        {
+          "path": "solver/information_state.py",
+          "line": 99,
+          "end_line": 192
+        },
+        {
+          "path": "solver/cfr_trainer.py",
+          "line": 955,
+          "end_line": 978
+        }
+      ],
+      "pos": [
+        760,
+        340
+      ],
+      "size": [
+        160,
+        64
+      ]
+    },
+    {
+      "id": "node_store",
+      "type": "database",
+      "label": "NodeStore",
+      "sublabel": "記憶體內 regret / 策略和",
+      "explanation": "以資訊集為 key 的 CFRNode 表（interning 去重），存 regret 與 strategy sum。",
+      "sources": [
+        {
+          "path": "solver/node_store.py",
+          "line": 9,
+          "end_line": 93
+        },
+        {
+          "path": "solver/cfr_node.py",
+          "line": 7,
+          "end_line": 131
+        }
+      ],
+      "pos": [
+        1000,
+        340
+      ],
+      "size": [
+        160,
+        64
+      ]
+    },
+    {
+      "id": "state_file",
+      "type": "database",
+      "label": "訓練狀態",
+      "sublabel": "training.state.gz（pickle）",
+      "explanation": "整個 trainer（含 regret 與 RNG）gzip pickle，用來 --resume；只保留最新一份。",
+      "sources": [
+        {
+          "path": "solver/training_run.py",
+          "line": 136,
+          "end_line": 190
+        },
+        {
+          "path": "solver/training_run.py",
+          "line": 303,
+          "end_line": 340
+        }
+      ],
+      "pos": [
+        520,
+        40
+      ],
+      "size": [
+        160,
+        64
+      ]
+    },
+    {
+      "id": "checkpoint",
+      "type": "database",
+      "label": "策略 checkpoint",
+      "sublabel": ".chk.gz（schema v3）",
+      "explanation": "只存平均策略（StrategyIndex）與 metadata，不含 regret。",
+      "sources": [
+        {
+          "path": "solver/strategy_checkpoint.py",
+          "line": 356,
+          "end_line": 450
+        }
+      ],
+      "pos": [
+        520,
+        500
+      ],
+      "size": [
+        160,
+        64
+      ]
+    },
+    {
+      "id": "manifest",
+      "type": "database",
+      "label": "解庫清單",
+      "sublabel": "solutions/manifest.json",
+      "explanation": "每個 solution 的設定、里程碑 checkpoint 路徑、sha256、節點數與評估結果；納入 git 版控。",
+      "sources": [
+        {
+          "path": "solver/solution_library.py",
+          "line": 1,
+          "end_line": 120
+        },
+        {
+          "path": "solutions/manifest.json",
+          "line": 1,
+          "end_line": 10
+        }
+      ],
+      "pos": [
+        260,
+        40
+      ],
+      "size": [
+        160,
+        64
+      ]
+    },
+    {
+      "id": "evaluator",
+      "type": "backend",
+      "label": "A2 評估",
+      "sublabel": "evaluate_checkpoint.py",
+      "explanation": "覆蓋率、grouped SBR 可剝削度下界、對固定 baseline 與 head-to-head，再判定 gates（H1–H4、Q1–Q6）。",
+      "sources": [
+        {
+          "path": "scripts/evaluate_checkpoint.py",
+          "line": 370,
+          "end_line": 560
+        },
+        {
+          "path": "solver/checkpoint_evaluation.py",
+          "line": 1307,
+          "end_line": 1370
+        },
+        {
+          "path": "solver/benchmark_gates.py",
+          "line": 1,
+          "end_line": 30
+        }
+      ],
+      "pos": [
+        260,
+        500
+      ],
+      "size": [
+        160,
+        64
+      ]
+    },
+    {
+      "id": "reports",
+      "type": "database",
+      "label": "評估報告",
+      "sublabel": "eval/*.json + *.txt",
+      "explanation": "可逐位重現的 JSON 與文字報告，含 gates 判定。",
+      "sources": [
+        {
+          "path": "scripts/evaluate_checkpoint.py",
+          "line": 1183,
+          "end_line": 1215
+        }
+      ],
+      "pos": [
+        260,
+        640
+      ],
+      "size": [
+        160,
+        64
+      ]
+    },
+    {
+      "id": "api",
+      "type": "backend",
+      "label": "查詢 API",
+      "sublabel": "FastAPI（product/api）",
+      "explanation": "啟動時載入一個 checkpoint；/node 回傳公開節點的動作頻率與 range，/hand 回傳特定手牌的策略。位置只以 BTN / BB 表示。未指定 --checkpoint 時，從 solutions/manifest.json 查 checkpoint 路徑。",
+      "sources": [
+        {
+          "path": "product/api/app.py",
+          "line": 26,
+          "end_line": 113
+        },
+        {
+          "path": "product/api/app.py",
+          "line": 116,
+          "end_line": 175
+        },
+        {
+          "path": "product/api/service.py",
+          "line": 152,
+          "end_line": 175
+        }
+      ],
+      "pos": [
+        520,
+        640
+      ],
+      "size": [
+        160,
+        64
+      ]
+    },
+    {
+      "id": "client",
+      "type": "external",
+      "label": "API 用戶端",
+      "sublabel": "Hand / Range 查詢",
+      "sources": [
+        {
+          "path": "product/api/app.py",
+          "line": 59,
+          "end_line": 99
+        }
+      ],
+      "pos": [
+        800,
+        640
+      ],
+      "size": [
+        160,
+        64
+      ]
+    }
+  ],
+  "boundaries": [
+    {
+      "kind": "region",
+      "label": "訓練行程（單執行緒）",
+      "wraps": [
+        "train_entry",
+        "trainer",
+        "engine",
+        "infoset",
+        "node_store"
+      ]
+    }
+  ],
+  "connections": [
+    {
+      "id": "op-solve",
+      "from": "operator",
+      "to": "solve_library",
+      "label": "solve",
+      "variant": "emphasis"
+    },
+    {
+      "id": "solve-train",
+      "from": "solve_library",
+      "to": "train_entry",
+      "label": "main(argv)",
+      "variant": "emphasis"
+    },
+    {
+      "id": "entry-trainer",
+      "from": "train_entry",
+      "to": "trainer",
+      "label": "train()",
+      "variant": "emphasis"
+    },
+    {
+      "id": "trainer-engine",
+      "from": "trainer",
+      "to": "engine",
+      "label": "合法動作"
+    },
+    {
+      "id": "trainer-infoset",
+      "from": "trainer",
+      "to": "infoset",
+      "label": "from_game"
+    },
+    {
+      "id": "trainer-nodes",
+      "from": "trainer",
+      "to": "node_store",
+      "label": "regret 更新"
+    },
+    {
+      "id": "entry-state",
+      "from": "train_entry",
+      "to": "state_file",
+      "label": "存 / --resume"
+    },
+    {
+      "id": "entry-chk",
+      "from": "train_entry",
+      "to": "checkpoint",
+      "label": "save_checkpoint()"
+    },
+    {
+      "id": "solve-manifest",
+      "from": "solve_library",
+      "to": "manifest",
+      "label": "記錄 sha256"
+    },
+    {
+      "id": "solve-eval",
+      "from": "solve_library",
+      "to": "evaluator",
+      "label": "子行程",
+      "variant": "dashed"
+    },
+    {
+      "id": "eval-chk",
+      "from": "evaluator",
+      "to": "checkpoint",
+      "label": "載入"
+    },
+    {
+      "id": "eval-report",
+      "from": "evaluator",
+      "to": "reports",
+      "label": "寫報告"
+    },
+    {
+      "id": "client-api",
+      "from": "client",
+      "to": "api",
+      "label": "GET /v0/...",
+      "variant": "emphasis"
+    },
+    {
+      "id": "api-chk",
+      "from": "api",
+      "to": "checkpoint",
+      "label": "啟動時載入"
+    }
+  ],
+  "cards": [
+    {
+      "dot": "emerald",
+      "title": "訓練",
+      "items": [
+        "單執行緒、只支援單挑",
+        "RSS 上限可中斷，從狀態檔續跑",
+        "draw-action sampling k=4 已採用"
+      ]
+    },
+    {
+      "dot": "cyan",
+      "title": "評估（A2）",
+      "items": [
+        "覆蓋率、grouped SBR 下界、baseline、h2h",
+        "gates v2：H1–H4 硬性、Q1–Q6 品質"
+      ]
+    },
+    {
+      "dot": "rose",
+      "title": "現況瓶頸",
+      "items": [
+        "訓練不足：大量節點仍近均勻",
+        "postdraw 資訊集過度碎片化"
+      ]
+    }
+  ]
+}
