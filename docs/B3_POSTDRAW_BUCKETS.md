@@ -126,3 +126,35 @@ full sizing 有 8 個加注尺寸，均勻策略的 P(加注) = 8/9 = 0.89,和�
   1. **postdraw 公開節點太碎：** key 含完整的 predraw 下注歷史、換牌張數、浮點 pot。先量 18,716 個 postdraw 公開節點裡，哪個成分讓它變多(B3 原本的問題)。
   2. **postdraw bucket 減少：** 64 格的牌力損失(RMS 0.0045)仍然很小，每個資訊集的更新會變約 2 倍。但 bucket 0 會更粗。
 - 建議下一步做 1 的分析(雲端，不改 solver)。
+
+## 6. postdraw 資訊集為什麼這麼多:拆解(day79)
+
+`scripts/decompose_postdraw_public_nodes.py`(只分析，不改 key):數 checkpoint 存的 postdraw 公開節點，以及拿掉 key 的一部分之後還剩多少個;再用自我對打 50,000 局看實際打到的決策會落在多大的格子裡。
+
+### 6.1 雲端,fast checkpoint(ds4_pd0;`experiments/postdraw_buckets/public_nodes_ds4_pd0_fast.{json,log}`)
+
+- postdraw 公開節點 3,168 個，資訊集 283,728 個(**每個公開節點平均 89.6 個手牌 bucket**)。
+- 組成:predraw 序列只有 11 種、雙方換牌張數組合 36 種、postdraw 序列(含尺寸)44 種。
+
+| 合併方式 | 公開節點 | 合併倍數 | 打到的節點 | 決策在 ≥ 100 次的節點 | 每節點決策中位數 | 每資訊集決策中位數 |
+|---|---|---|---|---|---|---|
+| full(現在) | 3,168 | 1.0 | 1,936 | 30.3% | 52 | 1 |
+| 拿掉 predraw 序列(保留 pot) | 1,944 | 1.63 | 1,351 | 44.0% | 74 | 1 |
+| 換牌張數分 0 / 1 / 2 / 3+ | 1,408 | 2.25 | 1,016 | 52.4% | 110 | 2 |
+| 換牌張數 + postdraw 動作類型 + pot 5 段 | 936 | 3.38 | 782 | 57.8% | 125 | 2 |
+
+「保留尺寸」和「只保留 predraw 最後加注者」在 fast 下和 full 一樣(尺寸由 pot 決定、11 種 predraw 序列各自唯一)。
+
+**[確認] 在 fast sizing 下，碎的主要來源是「手牌 bucket(約 90)× 換牌張數組合(36)」,不是 predraw 歷史。** 公開節點最多只能合併約 3 倍;手牌 bucket 這一維才是最大的乘數。
+
+**[推測] full sizing 會不一樣：** 18,716 個 postdraw 公開節點，predraw 和 postdraw 都有 7 種尺寸 + all-in,predraw 序列和 postdraw 序列應該多很多。要在筆電的 ds4 64k 上量(`docs/PENDING_RUNS.md`)。
+
+### 6.2 初步方向(等 full 的數字再提案)
+
+依「每個資訊集多拿幾倍更新」排:
+1. postdraw bucket 128 → 32:約 4 倍。牌力損失要用 1.1 的 RMS 量(64 格 0.0045,32 格未量)。bucket 0 會更粗(B3 原本的顧慮)。
+2. 換牌張數分組(0 / 1 / 2 / 3+):約 2.25 倍。換 3、4、5 張的範圍很不一樣(D3 的分類也這樣看),要量損失。
+3. full sizing 下 predraw / postdraw 尺寸合併:等 full 的數字;和 B4(下注抽象)重疊。
+
+三者都改 `InformationState` / `PublicNodeKey` 或 bucket(凍結介面),要版本號和重訓。
+

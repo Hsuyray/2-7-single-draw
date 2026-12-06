@@ -597,3 +597,10 @@ Cause (cloud, fast sizing):
 
 - **Confirmed:** at `full` sizing and equal iterations, simple averaging beats reach averaging head-to-head. The day75 cloud (fast) run showed no head-to-head difference; this is the first significant direct evidence and supports the adoption.
 
+
+## Postdraw public-node decomposition, fast checkpoint (B3, day79, cloud)
+
+`scripts/decompose_postdraw_public_nodes.py experiments/postdraw_sampling/ds4_pd0.chk.gz --deals 50000` (`experiments/postdraw_buckets/public_nodes_ds4_pd0_fast.*`): 3,168 postdraw public nodes, 283,728 info sets (89.6 hand buckets per node); 11 predraw sequences, 36 draw-count pairs, 44 postdraw sequences. Dropping the predraw sequence merges 1.63×, grouping draw counts 0/1/2/3+ 2.25×, draw counts + postdraw action types + 5 pot bands 3.38×. Played decisions per info set: median 1-2 in 50,000 deals under every public-key coarsening.
+
+- **Confirmed (fast sizing):** the hand-bucket dimension (~90 per node) times the 36 draw-count pairs dominates; predraw history is not the main multiplier. Full sizing (18,716 public nodes, 8 sizes) still to be measured on the laptop.
+
