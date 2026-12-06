@@ -604,3 +604,10 @@ Cause (cloud, fast sizing):
 
 - **Confirmed (fast sizing):** the hand-bucket dimension (~90 per node) times the 36 draw-count pairs dominates; predraw history is not the main multiplier. Full sizing (18,716 public nodes, 8 sizes) still to be measured on the laptop.
 
+
+## Postdraw public-node decomposition, full sizing ds4 64k (B3, day79, laptop)
+
+`experiments/postdraw_buckets/public_nodes_ds4_64k.json`: 18,716 postdraw public nodes (5.9× fast), 1,244,848 info sets (66.5 per node); 47 predraw sequences, 36 draw-count pairs, 235 postdraw sequences with sizes. Merge factors: no sizes 1.06×, drop predraw sequence 1.83×, last predraw raiser only 1.09×, draw groups 2.25×, draw counts + postdraw action types + 5 pot bands 14.45×.
+
+- **Confirmed:** at `full` sizing, bet sizes (postdraw sequences and the pot values predraw sizes create) are the largest multiplier; every other single coarsening gives ~2×. Fast sizing alone is 5.9× fewer public nodes, yet fast 42k still bets regardless of strength, so fewer sizes alone is not enough at that budget.
+
