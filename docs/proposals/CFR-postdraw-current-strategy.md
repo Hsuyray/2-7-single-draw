@@ -39,6 +39,35 @@
 - 強牌(b0–b20)面對下注的棄牌率沒有明顯下降 → 機制錯，不採用。
 - SBR 變差超過約 1 chip/deal(同 checkpoint 換 seed 就會差約 1,見 day79)或 baselines 顯著變差(> 2 SE)→ 不採用。
 
-## 6. 實驗結果
+## 6. 實驗結果(day80,雲端)
 
-(跑完後填。)
+訓練 40,000 次迭代,4,931 s,391,959 節點;postdraw 280,004 個節點全部換成目前策略(`experiments/postdraw_current/summary.json`)。兩個 checkpoint 的 predraw / draw 策略完全相同(L1 = 0),postdraw L1 加權 0.41。
+
+| 指標 | average | postdraw_current |
+|---|---|---|
+| 對打(current 對 average,5,000 對) | | **+0.389 ± 0.144**(2.7 SE) |
+| SBR 平均(seed 2027) | 2.88 ± 0.29 | 2.95 ± 0.16 |
+| vs uniform | +1.95 ± 0.12 | +2.13 ± 0.12 |
+| vs call_station | +0.55 ± 0.15 | +0.85 ± 0.15 |
+| postdraw 打到時近均勻 | 10.45% | 4.75% |
+| postdraw 純策略(stored) | 11.8% | 51.5% |
+| gates | FAIL Q3、Q6 | FAIL Q6 |
+
+強牌面對下注的棄牌率(`buckets_*.log`,50,000 deals × 2):
+
+| line | b0 | b1–4 | b5–20 | pair+ |
+|---|---|---|---|---|
+| BTN,對手下注 | 0.07 → 0.01 | 0.08 → 0.03 | 0.11 → 0.04 | 0.51 → 0.51 |
+| BB,我過牌、對手下注 | 0.10 → 0.01 | 0.17 → 0.02 | 0.20 → 0.07 | 0.60 → 0.65 |
+| BB,我下注、對手加注 | 0.11 → 0.05 | 0.12 → 0.01 | 0.15 → 0.04 | 0.59 → 0.60 |
+
+BTN 對手過牌時下注率 b0 0.98 對 pair+ 0.69(average:0.93 對 0.72)。BB 先手下注率仍不看牌力(約 0.7,兩者相同)。
+
+推翻條件對照:
+- 對打 +2.7 SE ≥ +2 SE:**通過**。
+- 強牌棄牌率明顯下降:**通過**。
+- SBR 差 +0.07(遠小於 1);baselines 都比基準好(未顯著):**通過**。
+
+**結論:** 四條都沒推翻。限制：單一次訓練、單一 seed、fast sizing、40k;Q3 由 FAIL 變 PASS 部分是機械性的(目前策略很少剛好均勻),不能當成收斂證據。目前策略在 51.5% 的 postdraw 節點是純策略，理論上比較好被針對,grouped SBR 沒看到，但它的解析度約 0.4 chip/deal。門檻 `--threshold` 沒調(全部替換)。
+
+下一步(待使用者決定):`full` sizing 在筆電上重複(同一 trainer 輸出兩個 checkpoint,對打 + SBR 兩個 seed);若通過，再把輸出選項接到正式入口(`scripts/save_training_checkpoint.py`、`solver/solution_library.py`),預設不變。

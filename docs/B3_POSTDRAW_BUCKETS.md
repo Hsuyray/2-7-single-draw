@@ -172,7 +172,7 @@ full sizing 有 8 個加注尺寸，均勻策略的 P(加注) = 8/9 = 0.89,和�
 
 三者都改 `InformationState` / `PublicNodeKey` 或 bucket(凍結介面),要版本號和重訓。
 
-## 7. 實驗：更新很少的 postdraw 節點輸出目前策略(day79,進行中)
+## 7. 實驗：更新很少的 postdraw 節點輸出目前策略(day79-80)
 
-`docs/proposals/CFR-postdraw-current-strategy.md`。
+`docs/proposals/CFR-postdraw-current-strategy.md` 第 6 節。fast 40k,postdraw 全部輸出目前策略：對打 +0.39 ± 0.14(2.7 SE),強牌面對下注棄牌率 0.07-0.20 → 0.01-0.07,SBR 與 baselines 不變差。四條推翻條件都沒觸發;單一 run、fast sizing,要在 `full` 重複。
 
