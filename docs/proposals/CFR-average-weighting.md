@@ -121,3 +121,10 @@ A2 評估:
 | vs call_station | +0.15 ± 0.14 | +0.19 ± 0.15 |
 
 和 day74 fast sizing 實驗同方向：近均勻每個階段都降 7–12 個百分點，vs uniform 好 0.44(約 2.6 SE),SBR 和 vs call_station 沒有可偵測的差別。對打(e70s vs e70)還沒跑。
+
+### 10.1 對打 e70s 8k vs e70 8k(day79,筆電)
+
+`--sections previous`(5,000 對局,seed 2027;`experiments/eval/e70s_vs_e70/`):**e70s(simple)+0.55 ± 0.14 chips/deal**(約 4 SE)。visit-weighted L1 0.21。
+
+- **[確認]** 在 full sizing、同樣 8k 次迭代下,simple averaging 對打明顯贏 reach averaging。雲端 fast 8k 的對打沒有測出差別;這次是 full sizing 的直接證據，支持 day75 的採用決定。
+

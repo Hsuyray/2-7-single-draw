@@ -590,3 +590,10 @@ Cause (cloud, fast sizing):
 - **Confirmed:** regrets are signed and attributed correctly; this is not a regret/utility bug. **Likely cause:** postdraw information sets are too fragmented, so each gets too few updates and the average strategy stays near its early, uniform-ish iterations. The A2 near-uniform metric cannot see this.
 - Next: decompose the postdraw public nodes (what multiplies them) before proposing an abstraction change. Details: `docs/B3_POSTDRAW_BUCKETS.md` sections 3-5.
 
+
+## Head-to-head: e70s 8k (simple) vs e70 8k (reach) (day79, laptop)
+
+`python -m scripts.evaluate_checkpoint solutions/hu_d5_full_bucket_s20_e70s/strategy_008000.chk.gz --previous solutions/hu_d5_full_bucket_s20_e70/strategy_008000.chk.gz --sections previous` (5,000 deal pairs, seed 2027; `experiments/eval/e70s_vs_e70/`): **+0.55 ± 0.14 chips/deal for e70s** (~4 SE); visit-weighted L1 0.21 (postdraw 0.27). Peak RSS 3.2 GB.
+
+- **Confirmed:** at `full` sizing and equal iterations, simple averaging beats reach averaging head-to-head. The day75 cloud (fast) run showed no head-to-head difference; this is the first significant direct evidence and supports the adoption.
+
