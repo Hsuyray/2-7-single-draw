@@ -6,6 +6,12 @@ This is a computational game-theory project on an imperfect-information, extensi
 
 Game flow: predraw betting -> draw -> postdraw betting. `max_draw` limits the number of cards a player may discard; full 2-7 Single Draw allows 0 to 5, so **`max_draw=5` is the only rules-complete setting**. The trainer (`solver/cfr_trainer.py`) currently supports heads-up games only.
 
+## Architecture
+
+![2-7 Single Draw CFR solver architecture](docs/architecture.svg)
+
+Offline pipeline: `scripts/solve_library.py` trains each milestone through `scripts/save_training_checkpoint.py`, which drives `CFRTrainer` (game engine, information-state keys and buckets, in-memory `NodeStore`). Training writes a resumable `training.state.gz` and an average-strategy checkpoint (`.chk.gz`); the A2 benchmark (`scripts/evaluate_checkpoint.py`) and the query API (`product/api/`) only read the checkpoint. Diagram generated with Archify from commit `9604212`; source: `.archify/architecture-cfr-solver-20261206-000932/candidate.json`.
+
 ## Setup (Windows PowerShell)
 
 The code was developed on Python 3.12 (`.venv/pyvenv.cfg` records 3.12.9).
