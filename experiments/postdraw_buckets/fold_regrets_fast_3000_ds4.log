@@ -1,0 +1,6 @@
+b0-4   updates 1-5: n=1107 mean fold regret_sum=-140.7  current P(fold)=0.011  average P(fold)=0.390
+b0-4   updates 5-20: n=2 mean fold regret_sum=-1164.6  current P(fold)=0.000  average P(fold)=0.250
+b5-60  updates 1-5: n=11847 mean fold regret_sum=-89.9  current P(fold)=0.221  average P(fold)=0.417
+b5-60  updates 5-20: n=20 mean fold regret_sum=-604.7  current P(fold)=0.000  average P(fold)=0.386
+pair+  updates 1-5: n=12789 mean fold regret_sum=-5.9  current P(fold)=0.633  average P(fold)=0.462
+pair+  updates 5-20: n=19 mean fold regret_sum=-117.1  current P(fold)=0.512  average P(fold)=0.563

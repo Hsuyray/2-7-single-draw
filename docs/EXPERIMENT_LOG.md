@@ -579,3 +579,14 @@ Equal iterations: worse (expected noise cost). Equal (less) wall-clock: draw nea
 - Likely cause (not verified): too few updates per postdraw info set (~9 regret updates median at this setting). A bug is not excluded. Next: the same diagnostic on ds4 64k and e70 32k (full sizing, laptop).
 - Recommendation: do not change the buckets now; finer buckets would split the already scarce postdraw updates.
 
+
+## Postdraw betting vs hand strength: full checkpoints and cause (B3, day79)
+
+`scripts/diagnose_postdraw_buckets.py` on e70 32k and ds4 64k (laptop, 2 × 100,000 deals each): bucket shares (~1%), within-bucket RMS (0.0025 / 0.0024) and bucket 0 gaps (≤ 0.016) reproduce the fast result. Betting still ignores strength: BB lead probability 0.87 (bucket 0) vs 0.76 (pair+) at e70 32k, 0.90 vs 0.81 at ds4 64k (uniform over 9 actions gives 0.89). BTN folds to a bet 6-9% with bucket 0.
+
+Cause (cloud, fast sizing):
+- `scripts/diagnose_postdraw_action_values.py` (exact action values under the stored profile, both hands known, 6,000 deals): for BB acting first, betting beats checking for every hand group by 1.5-2.3 chips, so betting every hand is a sensible response to the current opponent. The opponent's folds are the error: facing a bet, bucket 0 folds 10% where calling is worth ~26 chips more, K/A-high folds 21% where calling is worth ~10 more.
+- `scripts/check_postdraw_fold_regrets.py` (fresh fast run, draw sampling 4, 3,000 iterations): at postdraw nodes where folding is legal, fold regret is strongly negative for strong hands (b0-4 −141) and the current strategy almost never folds (0.011), but the average strategy folds 0.39; almost all such nodes have 1-5 regret updates.
+- **Confirmed:** regrets are signed and attributed correctly; this is not a regret/utility bug. **Likely cause:** postdraw information sets are too fragmented, so each gets too few updates and the average strategy stays near its early, uniform-ish iterations. The A2 near-uniform metric cannot see this.
+- Next: decompose the postdraw public nodes (what multiplies them) before proposing an abstraction change. Details: `docs/B3_POSTDRAW_BUCKETS.md` sections 3-5.
+

@@ -18,29 +18,16 @@ git push origin claude/lucid-ritchie-myhksz
 
 `--sections previous` 只跑對打，不跑 SBR,所以不是 benchmark 報告，也不會記進 manifest。
 
-## 2. B3:postdraw 下注看不看牌力(各約 45 分鐘，可同時跑)
+## 2. 推上 B3 診斷的結果檔(1 分鐘)
 
-雲端在 fast checkpoint 上發現 postdraw 的下注頻率幾乎不看牌力(`docs/B3_POSTDRAW_BUCKETS.md` 1.4)。在兩個訓練量多的 full checkpoint 上跑同一個診斷，分辨是訓練量不夠還是 bug。只讀 checkpoint,不訓練。
+兩個診斷都跑完了，結果已寫進 `docs/B3_POSTDRAW_BUCKETS.md` 第 3 節，報告檔還在筆電上:
 
-視窗 1:
 ```powershell
 git pull origin claude/lucid-ritchie-myhksz
-python -m scripts.diagnose_postdraw_buckets solutions/hu_d5_full_bucket_s20_e70s_ds4/strategy_064000.chk.gz --deals 100000 --out experiments/postdraw_buckets/ds4_64k.json
-```
-
-視窗 2(等視窗 1 的 `git pull` 完成再開始):
-```powershell
-python -m scripts.diagnose_postdraw_buckets solutions/hu_d5_full_bucket_s20_e70/strategy_032000.chk.gz --deals 100000 --out experiments/postdraw_buckets/e70_32k.json
-```
-
-兩個都跑完後:
-```powershell
 git add experiments/postdraw_buckets
 git commit -m "day79: B3 postdraw bucket diagnostic on ds4 64k and e70 32k"
 git push origin claude/lucid-ritchie-myhksz
 ```
-
-把兩個視窗最後印出的「strength sensitivity」表貼給我。判斷方式見 `docs/B3_POSTDRAW_BUCKETS.md` 第 3 節。
 
 ## 3. 可以跑(選擇性)
 
