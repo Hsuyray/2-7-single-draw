@@ -620,3 +620,7 @@ Cause (cloud, fast sizing):
 - Strong hands facing a bet fold much less (b0-b20: 0.07-0.20 → 0.01-0.07); pairs unchanged (~0.5-0.65). BB first-to-act still bets ~0.7 regardless of strength.
 - **Evidence:** none of the four falsification rules triggered. Single run, single seed, fast sizing; the Q3 change is partly mechanical. Next (user decision): repeat at `full` sizing on the laptop before wiring it into the production export.
 
+## Postdraw current-strategy export wired into the pipeline (B3, day80, cloud)
+
+`solver/strategy_export.py`, `scripts/save_training_checkpoint.py --strategy-export`, `scripts/export_checkpoint.py` (from a training state). Default path fixed-seed before/after (`--max-draw 5 --abstraction bucket --bet-sizing fast --average-mode simple --draw-action-sampling 4 --iterations 300 --seed 42`): 17,723 information sets, all strategies identical. `tests/test_strategy_export.py` (7) and the full suite (978) pass. The `full` repeat exports postdraw_current from the ds4 64k training state (no retraining) and compares it with `strategy_064000.chk.gz` (`docs/PENDING_RUNS.md`).
+

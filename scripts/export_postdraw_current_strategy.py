@@ -38,27 +38,13 @@ from solver.single_draw_game import SingleDrawGame  # noqa: E402
 from solver.strategy_checkpoint import save_strategy_checkpoint  # noqa: E402
 from solver.strategy_index import StrategyIndex  # noqa: E402
 
-POSTDRAW = "postdraw_betting"
+from solver.strategy_export import (  # noqa: E402
+    POSTDRAW_PHASE as POSTDRAW,
+    phase_of,
+    postdraw_current_strategies as hybrid_strategies,
+)
 
-
-def phase_of(state) -> str:
-    return getattr(state.phase, "value", str(state.phase))
-
-
-def hybrid_strategies(trainer, threshold: float) -> tuple[dict, int]:
-    """Average strategies, with low-update postdraw nodes replaced."""
-    strategies = trainer.average_strategies()
-    replaced = 0
-    for state, node in trainer.node_store.nodes.items():
-        if phase_of(state) != POSTDRAW:
-            continue
-        if node.regret_update_count >= threshold:
-            continue
-        if state not in strategies:
-            continue
-        strategies[state] = node.current_strategy()
-        replaced += 1
-    return strategies, replaced
+__all__ = ["hybrid_strategies", "phase_of"]
 
 
 def main(argv=None) -> None:

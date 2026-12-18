@@ -71,3 +71,17 @@ BTN 對手過牌時下注率 b0 0.98 對 pair+ 0.69(average:0.93 對 0.72)。BB 
 **結論:** 四條都沒推翻。限制：單一次訓練、單一 seed、fast sizing、40k;Q3 由 FAIL 變 PASS 部分是機械性的(目前策略很少剛好均勻),不能當成收斂證據。目前策略在 51.5% 的 postdraw 節點是純策略，理論上比較好被針對,grouped SBR 沒看到，但它的解析度約 0.4 chip/deal。門檻 `--threshold` 沒調(全部替換)。
 
 下一步(待使用者決定):`full` sizing 在筆電上重複(同一 trainer 輸出兩個 checkpoint,對打 + SBR 兩個 seed);若通過，再把輸出選項接到正式入口(`scripts/save_training_checkpoint.py`、`solver/solution_library.py`),預設不變。
+
+## 7. 接進 pipeline(day80)
+
+訓練不變，只改「checkpoint 存哪個策略」,所以它不是訓練設定(不進 `training_config`,resume 可以改)。
+
+- `solver/strategy_export.py`(新):`export_strategy_index(trainer, mode, threshold)`,mode = `average`(預設，就是 `trainer.strategy_index()`)或 `postdraw_current`。實驗腳本 `scripts/export_postdraw_current_strategy.py` 改用它。
+- `scripts/save_training_checkpoint.py --strategy-export {average,postdraw_current}`:預設 `average` 走原本的 `trainer.save_checkpoint`。
+- `scripts/export_checkpoint.py`(新):從訓練狀態(`training.state.gz`)輸出任一模式的 checkpoint,`--verify-average CKPT` 先確認狀態的平均策略和該 checkpoint 完全相同。另寫 `<output>.export.json` 記錄模式。
+- checkpoint schema(v3)沒有欄位記錄模式，刻意不改(凍結介面);模式記在 `.export.json`。
+
+測試:`tests/test_strategy_export.py`(7 個):`average` 就是 trainer 的 index;`postdraw_current` 只改 postdraw 節點、且等於目前策略;訓練旗標不改訓練狀態(fingerprint 相同),且和從狀態輸出的結果完全相同;`--verify-average` 對的接受、錯的拒絕。預設路徑固定 seed 前後比較(300 iterations,fast):17,723 個 information set,策略完全相同。全部 978 個測試通過。
+
+還沒做(等 `full` 結果):`solutions/manifest.json` / `scripts/solve_library.py` 的輸出模式欄位。`full` 重複不用重新訓練：從 ds4 64k 狀態輸出，和既有的 64k checkpoint 比(`docs/PENDING_RUNS.md` 第 1 節)。
+
