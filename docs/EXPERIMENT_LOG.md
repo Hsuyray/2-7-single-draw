@@ -624,3 +624,12 @@ Cause (cloud, fast sizing):
 
 `solver/strategy_export.py`, `scripts/save_training_checkpoint.py --strategy-export`, `scripts/export_checkpoint.py` (from a training state). Default path fixed-seed before/after (`--max-draw 5 --abstraction bucket --bet-sizing fast --average-mode simple --draw-action-sampling 4 --iterations 300 --seed 42`): 17,723 information sets, all strategies identical. `tests/test_strategy_export.py` (7) and the full suite (978) pass. The `full` repeat exports postdraw_current from the ds4 64k training state (no retraining) and compares it with `strategy_064000.chk.gz` (`docs/PENDING_RUNS.md`).
 
+
+## Postdraw current-strategy export, full sizing ds4 64k (B3, day80, laptop)
+
+`scripts/export_checkpoint.py` on `solutions/hu_d5_full_bucket_s20_e70s_ds4/training.state.gz` (64,000 iterations; `--verify-average strategy_064000.chk.gz` passed; 1,244,848 postdraw nodes replaced; 276.5 s), then A2 `standard` with `--previous strategy_064000.chk.gz`, SBR seed 2028, and `diagnose_postdraw_buckets`. Numbers in `experiments/postdraw_current_full/README.md`.
+
+- Head-to-head current vs average: **+0.177 ± 0.145** (1.2 SE). SBR pooled over seeds 2027/2028: 2.44 vs 3.05. vs uniform +2.48 vs +2.52; vs call_station +0.76 vs +0.56. Postdraw near-uniform when played 6.49% vs 11.81%; stored deterministic 45.1% vs 8.6%. Gates FAIL Q6 only (average: Q3, Q6). Eval peak RSS 4.75 GB.
+- Strong hands' fold to a bet: b0-b20 0.09-0.21 → 0.00-0.07; pairs unchanged.
+- **Confirmed:** the mechanism holds at `full` and nothing measured got worse. **Falsification rule triggered:** h2h < +2 SE, so not adopted as the default export (pre-registered rule; no post-hoc larger sample). `--strategy-export` stays (default `average`). Next: postdraw abstraction (bet sizes are the largest multiplier).
+

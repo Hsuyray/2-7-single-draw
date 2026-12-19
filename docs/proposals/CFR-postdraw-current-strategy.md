@@ -85,3 +85,22 @@ BTN 對手過牌時下注率 b0 0.98 對 pair+ 0.69(average:0.93 對 0.72)。BB 
 
 還沒做(等 `full` 結果):`solutions/manifest.json` / `scripts/solve_library.py` 的輸出模式欄位。`full` 重複不用重新訓練：從 ds4 64k 狀態輸出，和既有的 64k checkpoint 比(`docs/PENDING_RUNS.md` 第 1 節)。
 
+## 8. `full` 重複結果(day80,筆電)
+
+ds4 64k 訓練狀態 → `scripts/export_checkpoint.py`(`--verify-average` 通過，平均策略和 `strategy_064000.chk.gz` 完全相同),和 64k 平均策略 checkpoint 比。數字:`experiments/postdraw_current_full/README.md`。
+
+| 推翻條件 | 結果 | 判定 |
+|---|---|---|
+| 對打 ≥ +2 SE | +0.177 ± 0.145(1.2 SE) | **觸發(不通過)** |
+| 強牌面對下注棄牌率明顯下降 | b0–b20 0.09–0.21 → 0.00–0.07;pair+ 不變 | 通過 |
+| SBR 不變差超過約 1 | 兩個 seed 合併 2.44 vs 3.05 | 通過 |
+| baselines 不顯著變差 | uniform 2.48 vs 2.52;call_station 0.76 vs 0.56 | 通過 |
+
+**結論(依預先寫好的規則):不採用為預設。** 機制在 `full` 成立(強牌少棄牌,postdraw 近均勻 11.8% → 6.5%,其他都沒變差),但對打的好處沒有達到 2 SE。
+
+- **證據:** fast 40k +0.39 ± 0.14、full 64k +0.18 ± 0.15,兩次方向相同;設定不同，不合併成一個檢定。
+- **假說:** full 64k 的平均策略已經比 fast 40k 好(postdraw 強牌棄牌率本來就較低的線較多),目前策略能修的空間比較小;另外目前策略在 45% 的 postdraw 節點是純策略，可能抵掉部分好處。兩者都沒驗證。
+- 事後加大對打樣本來湊 2 SE 是改規則，不做。
+- `--strategy-export` 保留(預設 `average`,不影響任何既有結果);manifest 不加欄位。
+- 根本原因(postdraw 資訊集太碎、更新太少)沒變;下一步應該回到 abstraction(`docs/B3_POSTDRAW_BUCKETS.md` 6.2:下注尺寸是最大的乘數)。
+

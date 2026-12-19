@@ -176,3 +176,5 @@ full sizing 有 8 個加注尺寸，均勻策略的 P(加注) = 8/9 = 0.89,和�
 
 `docs/proposals/CFR-postdraw-current-strategy.md` 第 6 節。fast 40k,postdraw 全部輸出目前策略：對打 +0.39 ± 0.14(2.7 SE),強牌面對下注棄牌率 0.07-0.20 → 0.01-0.07,SBR 與 baselines 不變差。四條推翻條件都沒觸發;單一 run、fast sizing,要在 `full` 重複。
 
+`full` 重複(ds4 64k 狀態，day80):強牌棄牌率 0.09–0.21 → 0.00–0.07,SBR / baselines 不變差，但對打 +0.18 ± 0.15(1.2 SE)沒達到 +2 SE,依規則**不採用為預設**(提案第 8 節)。根本原因仍是 postdraw 碎片化。
+
