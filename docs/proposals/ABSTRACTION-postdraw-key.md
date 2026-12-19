@@ -1,0 +1,110 @@
+# 提案:postdraw 資訊集改用相對 key + 固定動作選單(B3,day80)
+
+狀態：提案，待使用者審核。動到凍結介面(`InformationState` / `PublicNodeKey` key 格式、checkpoint schema v3),核准後要升版本並重新訓練。
+
+## 1. 問題(failure mode)
+
+- **確認:** postdraw 下注不太看牌力(BB 先手下注 b0 0.87–0.90 vs 對子 0.76–0.81)。不是 regret bug,而是 postdraw 資訊集太碎：每個只拿到 1–5 次 regret 更新，平均策略停在早期接近均勻的樣子(`docs/B3_POSTDRAW_BUCKETS.md` 第 4 節)。
+- **確認:** ds4 64k(`full`)有 18,716 個 postdraw 公開節點、1,244,848 個 postdraw 資訊集。
+- **已試過、不夠:** 輸出目前策略(`CFR-postdraw-current-strategy.md`):強牌少棄牌，但 `full` 對打只 +0.18 ± 0.15,未達標。它只修「平均策略落後」,沒修「每個資訊集更新太少」。
+
+## 2. 主要邏輯
+
+**策略上幾乎一樣的 postdraw 局面，現在因為籌碼數字和下注尺寸不同，被當成不同的資訊集，各自從零學。改成用相對量描述局面、用固定的動作選單，讓它們共用同一份 regret 和平均策略，每份拿到的更新次數就會倍增。**
+
+三個部分:
+
+### 2.1 局面 key(只改 postdraw;predraw 和換牌不動)
+
+| 欄位 | 內容 | 取代 |
+|---|---|---|
+| 位置 | 行動者是 BTN 還是 BB | 絕對座位 |
+| SPR 分檔 | 有效籌碼(活著的玩家最小籌碼)/ 底池,5 檔:<0.5、0.5–1、1–2、2–4、≥4 | 原始浮點 pot、current_bet、每個玩家的 stack / committed |
+| 雙方換牌張數 | (我, 對手) | 不變 |
+| postdraw 序列 | 每步 (誰, 類型, 尺寸級別);級別 = 小(≤ 0.33 pot)/ 中(≤ 0.66)/ 大(> 0.66)/ all-in | 每步的絕對 raise_to |
+| 能否加注 | 對手是否已 all-in(all-in 後不能再加注) | (新增，決定選單) |
+| 手牌 | `PostdrawStrengthBucket`(128 檔) | 不變 |
+
+拿掉的:整個 predraw 下注序列(含每個尺寸)、精確的底池和籌碼數字、postdraw 每一注的精確尺寸。
+
+### 2.2 固定動作選單(最重要的一步)
+
+現在 CFR 節點的下注動作是絕對 `raise_to`(例如「加到 7.4」),而且每個局面的合法尺寸不一樣(籌碼不夠時大尺寸變 all-in、太小的低於最小加注)。只要合法動作集合不同，就不能放進同一個資訊集，所以 key 裡必須帶「這個節點有哪些尺寸」,這會再把資訊集切碎(第 8 節:有它最多只合併 4–7×,沒有它 7–21×)。
+
+改法:postdraw 每個節點都提供同一份選單：沒人下注時 check / 7 個底池比例 / all-in;面對下注時 fold / call / 7 個比例 / all-in(對手已 all-in 時只有 fold / call)。實際執行時，在真實局面把選到的比例算成籌碼，再**夾到合法範圍**:超過籌碼或達到 all-in 門檻 → all-in;低於最小加注 → 最小加注。
+
+- 好幾個比例在某個局面可能執行成同一個籌碼數(例如都變 all-in)。CFR 不受影響：它們的價值相同,regret 一樣，機率等於分給同一個實際動作。輸出給使用者時把執行結果相同的動作合併顯示。
+- 換牌已經用同樣的做法(`solver/bucket_action_codec.py`:節點存標準動作，執行時轉成實體動作)。下注照這個模式加一個 codec。
+- 輸贏籌碼仍在真實遊戲裡算，零和、籌碼守恆不受影響;抽象只決定「哪些局面共用策略」和「選單長什麼樣」。
+
+### 2.3 預期效果
+
+第 8 節實測(`full` 4k):公開節點合併 **7.1×**(用尺寸級別)或 **21.4×**(只記類型);資訊集合併目前 3.1× / 5.8×。現在每個節點只填了約 18 個手牌 bucket,訓練越久，資訊集的合併倍數越接近公開節點的倍數。每個資訊集的更新次數按比例增加，平均策略應該跟得上 regret,postdraw 開始看牌力。
+
+## 3. 為什麼應該有效
+
+- 下注尺寸本來就是用底池比例產生的;策略上重要的是「相對底池多大」和「後面還有多少籌碼(SPR)」,不是絕對籌碼數。
+- 拆解(第 8 節)顯示：真正的乘數是 postdraw 歷史裡每一注的精確尺寸，和每個節點不同的合法尺寸集合。predraw 的精確尺寸只靠底池數字帶進來，換成 SPR 分檔就消失。
+- 保留尺寸級別(小 / 中 / 大 / all-in):對手下大注和下小注的範圍差很多，完全丟掉風險較大。只記類型(21×)當作第二個變數，之後再試。
+- 不保留 predraw 最後加注者：它讓 key 多 1.5×;換牌張數已經帶了大部分範圍資訊。它也是之後可以加回來的單一變數。
+
+## 4. 風險與正確性
+
+- **不完美回憶(imperfect recall):** 合併後，玩家在 postdraw 忘了 predraw 細節和精確尺寸。CFR 在不完美回憶抽象上沒有收斂保證，但實務上常用且有效(Waugh et al. 2009 等)。我們用 A2 對打 / SBR 驗證，不靠理論保證。
+- **夾值改變了可選的尺寸:** 某些局面裡「0.2 pot」可能被夾成最小加注，和原本的選項略有不同。執行出來的一定是合法動作(用 `legal_actions` 的同一套規則檢查);若合法動作集合裡沒有夾出來的值，就是 bug,測試要抓。
+- **SPR 分檔太粗:** 同一檔內 SPR 1.0 和 1.9 可能需要不同策略。要用實驗驗證;若不好，加檔只改常數。
+- **凍結介面:** 加 key 版本(新欄位 `postdraw_key = "relative"`,checkpoint schema v4)。v3 checkpoint 照舊可讀(`postdraw_key = "exact"`),舊結果不受影響。
+- **查詢端(D1)與 range 工具:** `strategy_browser`、`range_view`、`public_node_navigator` 用公開節點導覽。第一階段只做訓練 + checkpoint + A2 評估;查詢端第二階段再接(查詢時由真實局面算出 key,比例動作轉回籌碼並合併重複)。
+- **評估(A2)也要用同一套:** 自我對打、SBR、對打都要用同一個 key 函式和 codec。H2(存的動作 = 重建的合法動作)改成比較選單。
+- **SBR 會怎樣不確定:** 抽象變粗，理論上可被利用的空間可能變大，所以 SBR 是推翻條件之一。
+
+## 5. 實作步驟(核准後)
+
+1. `solver/postdraw_abstraction.py`(新):相對 key 的資料結構、`postdraw_relative_node(game)`、選單 `postdraw_menu(game, policy)`、執行 `executable_menu_action(game, action, policy)`(夾值)。
+2. `InformationState.from_game(..., postdraw_key=...)`:postdraw 且 `postdraw_key == "relative"` 時用相對 key;其餘完全不變。
+3. `CFRTrainer(postdraw_key=...)`:`_legal_actions` / `_apply_node_action` 在 postdraw 用選單 codec。預設 `exact`,fingerprint 不變。
+4. checkpoint metadata 加 `postdraw_key`(v4);`checkpoint_evaluation` 依 metadata 建 key 和動作。
+5. `save_training_checkpoint.py --postdraw-key {exact,relative}`,進 `training_config`(會改變訓練結果，resume 必須一致);manifest 一個新的 solution id。
+6. `node_store` 的 interning 處理新 key 型別。
+
+## 6. 測試
+
+- 預設 `exact`:固定 seed 前後比較(node 數、策略完全相同);全部既有測試通過。
+- key 決定性：同一局面兩次得到同一 key;只差 predraw 尺寸、SPR 同檔、尺寸級別相同的兩個局面 → 同一 key;SPR 不同檔、級別不同、換牌數不同、能否加注不同 → 不同 key。
+- 選單與夾值：每個選單動作執行出來的籌碼都在 `legal_actions` 的合法集合裡(大量隨機局面);all-in / 最小加注邊界;對手 all-in 時只有 fold / call。
+- 同一資訊集的每個真實局面，選單完全相同。
+- 零和與籌碼守恆:`relative` 訓練的自我對打每局零和(H3)。
+- 存讀:v4 checkpoint 讀回策略完全相同;v3 照舊可讀。
+
+## 7. 實驗與推翻條件
+
+一個變數:`--postdraw-key relative` vs `exact`,其他同 ds4(`full`、bucket、simple、換牌抽樣 4、seed 42),同樣迭代數。先在雲端用小迭代數確認機制，再到筆電跑。
+
+- **機制(先看):** postdraw 每個資訊集 regret 更新次數的中位數要明顯上升(≥ 3×);否則合併沒有發生，停止。
+- **下注看牌力:** 強牌(b0–b20)面對下注的棄牌率下降;BB 先手下注率在 b0 和對子之間拉開。
+- **對打:** `relative` 對 `exact`(同迭代數)≥ +2 SE。
+- **不變差:** SBR(兩個 seed 合併)不變差超過約 1 chip/deal;baselines 不顯著變差(> 2 SE)。
+- 任一條不過 → 不採用。
+
+## 8. 第 0 步：用既有 checkpoint 量合併倍數(day80,雲端)
+
+不改 solver,只在已存的資訊集上算候選 key 的數量:`scripts/ablate_postdraw_key.py`(另外 `scripts/decompose_postdraw_public_nodes.py` 加了 `slot_spr` 列)。`full` 用一個新訓練的小 checkpoint(ds4 設定 4,000 次迭代，392,120 節點;`experiments/postdraw_key/`)。每個候選都保留位置、SPR 分檔、雙方換牌數。
+
+`full` 4k(16,719 個 postdraw 公開節點、302,029 個資訊集):
+
+| 候選 | 公開 key | 合併 | 資訊集 | 合併 | 需要固定選單 |
+|---|---|---|---|---|---|
+| 只記類型 | 781 | 21.41× | 51,854 | 5.82× | 是 |
+| 類型 + 合法尺寸集合 | 2,273 | 7.36× | 107,985 | 2.80× | 否 |
+| 類型 + 合法集合 + predraw 加注者 | 4,102 | 4.08× | 148,781 | 2.03× | 否 |
+| **尺寸級別(本提案)** | 2,356 | **7.10×** | 97,963 | **3.08×** | 是 |
+| 尺寸級別 + 合法集合 | 3,804 | 4.40× | 148,354 | 2.04× | 否 |
+| 尺寸級別 + 合法集合 + predraw 加注者 | 5,900 | 2.83× | 193,054 | 1.56× | 否 |
+| 精確比例 + 合法集合 | 5,842 | 2.86× | 179,363 | 1.68× | 否 |
+| 精確比例 + 合法集合 + predraw 加注者 | 9,003 | 1.86× | 224,873 | 1.34× | 否 |
+
+fast 40k(3,168 個公開節點):只記類型 4.40×、尺寸級別 2.38×、尺寸級別 + 合法集合 2.05×(fast 只有 3 個尺寸，本來就不碎)。
+
+- **確認:** 乘數主要來自 postdraw 歷史裡每一注的尺寸，以及每個節點不同的合法尺寸集合。只要合法集合留在 key 裡，最多合併約 4–7×;固定選單才能拿到 7–21×。
+- **確認:** 第一版構想(精確比例 + 合法集合 + predraw 加注者)在 `full` 只合併 1.86×,不夠，所以改成本提案。
+- 資訊集合併倍數低於公開節點的倍數，因為 4k 時每個公開節點平均只填了 18 個手牌 bucket(ds4 64k 是 66.5 個);訓練越久越接近公開節點的倍數。要用 ds4 64k 確認(`docs/PENDING_RUNS.md`)。

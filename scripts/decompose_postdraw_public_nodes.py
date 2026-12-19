@@ -26,6 +26,15 @@ Coarsenings (each keeps position = who acts and phase):
 - draws_post_types: both draw counts + postdraw action types + pot band
   (pot / starting stack in 5 bands); no exact sizes, no predraw sequence.
 - draw_groups: the full key, but each draw count grouped as 0 / 1 / 2 / 3+.
+- slot_spr (proposal, day80; docs/proposals/ABSTRACTION-postdraw-key.md):
+  position, stack-to-pot band, both draw counts, last predraw aggressor,
+  postdraw history as (who, type, size slot) where the slot is the policy pot
+  fraction (or all-in) the raise was built from, and the legal action slots
+  at this node. No chip amounts, no predraw sizes.
+- slot_spr_no_aggr: slot_spr without the last predraw aggressor.
+
+The slot_spr keys need the information-set actions, so they are measured on
+stored information sets (public node + its legal raise slots).
 
 Each coarsening is also measured at the information-set level (coarse key +
 own hand bucket): median self-play decisions per information set that a
@@ -95,6 +104,107 @@ def draw_group(count) -> object:
     if count is None:
         return None
     return min(count, 3)
+
+
+SPR_BANDS = (0.5, 1.0, 2.0, 4.0)
+
+
+def spr_band(node) -> int:
+    """Effective stack (smallest live stack) / pot, in 5 bands."""
+    live = [p.stack for p in node.players if not p.has_folded]
+    if not live or node.pot <= 0:
+        return 0
+    spr = min(live) / node.pot
+    return sum(spr >= edge for edge in SPR_BANDS)
+
+
+def nearest_slot(fraction: float, fractions) -> object:
+    best = min(fractions, key=lambda f: abs(f - fraction))
+    # Chip rounding (0.1) moves a fraction by well under 0.05 at the pots
+    # that occur; anything further away is a capped / all-in size.
+    return best if abs(best - fraction) <= 0.05 else "other"
+
+
+def postdraw_slots(node, fractions) -> tuple:
+    """
+    Postdraw history as (who, type, slot): replays the postdraw round from
+    the pot at its start to recover the pot fraction each raise used.
+    """
+    post = [a for a in node.action_history if a.phase == POSTDRAW]
+    committed = defaultdict(float)
+    current_bet = 0.0
+    added = 0.0
+    for a in post:
+        if a.action_type == "call":
+            added += current_bet - committed[a.seat]
+            committed[a.seat] = current_bet
+        elif a.action_type == "raise":
+            added += a.amount - committed[a.seat]
+            committed[a.seat] = a.amount
+            current_bet = a.amount
+    pot = node.pot - added
+    committed = defaultdict(float)
+    current_bet = 0.0
+    all_in = {p.seat for p in node.players if p.is_all_in}
+    out = []
+    for a in post:
+        who = "me" if a.seat == node.acting_seat else "opp"
+        if a.action_type == "raise":
+            to_call = current_bet - committed[a.seat]
+            fraction = ((a.amount - committed[a.seat] - to_call)
+                        / max(1e-9, pot + to_call))
+            slot = nearest_slot(fraction, fractions)
+            if a.seat in all_in and a.amount == max(
+                    b.amount for b in post
+                    if b.seat == a.seat and b.action_type == "raise"):
+                slot = "all_in"
+            pot += a.amount - committed[a.seat]
+            committed[a.seat] = a.amount
+            current_bet = a.amount
+            out.append((who, "raise", slot))
+        else:
+            if a.action_type == "call":
+                pot += current_bet - committed[a.seat]
+                committed[a.seat] = current_bet
+            out.append((who, a.action_type))
+    return tuple(out)
+
+
+def legal_slots(node, actions, fractions) -> tuple:
+    """The information set's actions as types / raise slots."""
+    me = next(p for p in node.players if p.seat == node.acting_seat)
+    to_call = node.current_bet - me.committed_this_round
+    max_raise_to = me.committed_this_round + me.stack
+    out = []
+    for action in actions:
+        kind = getattr(getattr(action, "action_type", None), "value",
+                       str(getattr(action, "action_type", action)))
+        raise_to = getattr(action, "raise_to", None)
+        if raise_to is None:
+            out.append(kind)
+        elif abs(raise_to - max_raise_to) < 1e-6:
+            out.append("all_in")
+        else:
+            out.append(nearest_slot(
+                (raise_to - me.committed_this_round - to_call)
+                / max(1e-9, node.pot + to_call), fractions))
+    return tuple(sorted(map(str, out)))
+
+
+def make_slot_keys(fractions):
+    def slot_spr(state, actions):
+        n = state.public_node
+        return (position(n), spr_band(n), draws(n), last_predraw_raiser(n),
+                postdraw_slots(n, fractions),
+                legal_slots(n, actions, fractions))
+
+    def slot_spr_no_aggr(state, actions):
+        n = state.public_node
+        return (position(n), spr_band(n), draws(n),
+                postdraw_slots(n, fractions),
+                legal_slots(n, actions, fractions))
+
+    return {"slot_spr": slot_spr, "slot_spr_no_aggr": slot_spr_no_aggr}
 
 
 def make_coarsenings(stack: float):
@@ -182,6 +292,51 @@ def main(argv=None) -> None:
         results[name] = {
             "keys": len(keys),
             "merge_mean": round(len(stored) / max(1, len(keys)), 2),
+            "played_keys": len(played_by_key),
+            "played_share_at_keys_ge_20": round(sum(
+                c for c in played_by_key.values() if c >= 20)
+                / max(1, total_played), 4),
+            "played_share_at_keys_ge_100": round(sum(
+                c for c in played_by_key.values() if c >= 100)
+                / max(1, total_played), 4),
+            "played_median_decisions_per_key": (
+                statistics.median(per_decision) if per_decision else None),
+            "played_info_sets": len(by_info_set),
+            "played_median_decisions_per_info_set": (
+                statistics.median(per_info_set) if per_info_set else None),
+        }
+
+    # Proposal keys: measured on stored information sets, since they include
+    # the legal raise slots.
+    fractions = tuple(loaded.metadata.bet_pot_fractions or ())
+    stored_states = {
+        state: tuple(strategy)
+        for state, strategy in index.strategies().items()
+        if state.public_node.phase == POSTDRAW
+    }
+    for name, key in make_slot_keys(fractions).items():
+        coarse_of = {state: key(state, actions)
+                     for state, actions in stored_states.items()}
+        public_keys = {k[:-1] for k in coarse_of.values()}
+        played_by_key = Counter()
+        by_info_set = Counter()
+        for state, c in played_states.items():
+            k = coarse_of.get(state)
+            if k is None:
+                continue
+            played_by_key[k] += c
+            by_info_set[(k, state.own_hand_key)] += c
+        per_decision = sorted(
+            c for c in played_by_key.values() for _ in range(c))
+        per_info_set = sorted(
+            c for c in by_info_set.values() for _ in range(c))
+        results[name] = {
+            "keys": len(set(coarse_of.values())),
+            "public_keys_without_action_set": len(public_keys),
+            "merge_mean": round(len(stored) / max(1, len(set(
+                coarse_of.values()))), 2),
+            "info_sets": len({(k, s.own_hand_key)
+                              for s, k in coarse_of.items()}),
             "played_keys": len(played_by_key),
             "played_share_at_keys_ge_20": round(sum(
                 c for c in played_by_key.values() if c >= 20)

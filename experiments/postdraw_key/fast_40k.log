@@ -1,0 +1,12 @@
+stored postdraw public nodes: 3,168  info sets: 280,004 (88.4 per node)
+played postdraw decisions: 31,314 at 1,945 public nodes
+components among stored nodes: distinct_predraw_sequences 11, distinct_draw_count_pairs 36, distinct_postdraw_sequences_with_sizes 44
+coarsening                 keys   merge  played keys    >=20   >=100  median/key  median/info set
+full                      3,168     1.0        1,945   74.3%   30.4%        51.0              1.0
+no_sizes                  3,168     1.0        1,945   74.3%   30.4%        51.0              1.0
+pot_draws_post            1,944    1.63        1,362   82.4%   41.4%        76.0              1.0
+pot_draws_post_aggr       3,168     1.0        1,945   74.3%   30.4%        51.0              1.0
+draws_post_types            936    3.38          785   91.0%   56.0%       124.0              2.0
+draw_groups               1,408    2.25        1,018   86.8%   51.4%       108.0              2.0
+slot_spr                  2,520    1.26        1,641   78.2%   37.1%        64.0              1.0
+slot_spr_no_aggr          1,548    2.05        1,103   86.7%   52.0%       114.0              2.0

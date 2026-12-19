@@ -1,0 +1,63 @@
+{
+  "checkpoint": "experiments/postdraw_current/average.chk.gz",
+  "stored_postdraw_public_nodes": 3168,
+  "stored_postdraw_info_sets": 280004,
+  "variants": {
+    "types": {
+      "public_keys": 720,
+      "public_merge": 4.4,
+      "info_sets": 77583,
+      "info_set_merge": 3.61,
+      "needs_action_translation": true
+    },
+    "types_legal": {
+      "public_keys": 1008,
+      "public_merge": 3.14,
+      "info_sets": 107114,
+      "info_set_merge": 2.61,
+      "needs_action_translation": false
+    },
+    "types_legal_aggr": {
+      "public_keys": 1800,
+      "public_merge": 1.76,
+      "info_sets": 177313,
+      "info_set_merge": 1.58,
+      "needs_action_translation": false
+    },
+    "classes": {
+      "public_keys": 1332,
+      "public_merge": 2.38,
+      "info_sets": 132828,
+      "info_set_merge": 2.11,
+      "needs_action_translation": true
+    },
+    "classes_legal": {
+      "public_keys": 1548,
+      "public_merge": 2.05,
+      "info_sets": 153762,
+      "info_set_merge": 1.82,
+      "needs_action_translation": false
+    },
+    "classes_legal_aggr": {
+      "public_keys": 2520,
+      "public_merge": 1.26,
+      "info_sets": 231973,
+      "info_set_merge": 1.21,
+      "needs_action_translation": false
+    },
+    "slots_legal": {
+      "public_keys": 1548,
+      "public_merge": 2.05,
+      "info_sets": 153762,
+      "info_set_merge": 1.82,
+      "needs_action_translation": false
+    },
+    "slots_legal_aggr": {
+      "public_keys": 2520,
+      "public_merge": 1.26,
+      "info_sets": 231973,
+      "info_set_merge": 1.21,
+      "needs_action_translation": false
+    }
+  }
+}

@@ -1,0 +1,10 @@
+stored postdraw public nodes 16,719, info sets 302,029
+variant                public keys   merge   info sets   merge  translation
+types                          781   21.41      51,854    5.82  needed
+types_legal                  2,273    7.36     107,985     2.8  -
+types_legal_aggr             4,102    4.08     148,781    2.03  -
+classes                      2,356     7.1      97,963    3.08  needed
+classes_legal                3,804     4.4     148,354    2.04  -
+classes_legal_aggr           5,900    2.83     193,054    1.56  -
+slots_legal                  5,842    2.86     179,363    1.68  -
+slots_legal_aggr             9,003    1.86     224,873    1.34  -

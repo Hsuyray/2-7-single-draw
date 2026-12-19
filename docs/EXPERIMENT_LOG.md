@@ -633,3 +633,11 @@ Cause (cloud, fast sizing):
 - Strong hands' fold to a bet: b0-b20 0.09-0.21 → 0.00-0.07; pairs unchanged.
 - **Confirmed:** the mechanism holds at `full` and nothing measured got worse. **Falsification rule triggered:** h2h < +2 SE, so not adopted as the default export (pre-registered rule; no post-hoc larger sample). `--strategy-export` stays (default `average`). Next: postdraw abstraction (bet sizes are the largest multiplier).
 
+
+## Postdraw abstract-key ablation (B3, day80, cloud)
+
+Proposal `docs/proposals/ABSTRACTION-postdraw-key.md`. `scripts/ablate_postdraw_key.py` counts distinct candidate keys over the stored postdraw information sets (static, no solver change). `full` checkpoint trained for this (`save_training_checkpoint --max-draw 5 --abstraction bucket --bet-sizing full --average-mode simple --draw-action-sampling 4 --iterations 4000 --seed 42`: 392,120 nodes; 16,719 postdraw public nodes, 302,029 info sets; `experiments/postdraw_key/`).
+
+- All candidates keep position, stack-to-pot band (5) and both draw counts. Public-node / info-set merge: types only 21.4× / 5.8×; size classes (small / medium / large / all-in) 7.1× / 3.1×; size classes + legal action set 4.4× / 2.0×; exact pot-fraction slots + legal set + last predraw aggressor 1.86× / 1.34×. Fast 40k: 4.4× / 2.4× / 2.05× for the first three.
+- **Confirmed:** the multiplier is the size of each earlier postdraw bet and the per-node legal size set; any key that must carry the legal set merges at most ~4-7×. A fixed action menu with clamping (too large → all-in, too small → minimum raise) removes the legal set from the key. Info-set merge is below public-node merge because 4k nodes hold ~18 hand buckets each (ds4 64k: 66.5); ds4 64k ablation queued for the laptop.
+

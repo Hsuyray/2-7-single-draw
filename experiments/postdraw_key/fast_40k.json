@@ -1,0 +1,101 @@
+{
+  "checkpoint": "experiments/postdraw_current/average.chk.gz",
+  "deals": 50000,
+  "seed": 2027,
+  "stored_postdraw_public_nodes": 3168,
+  "stored_postdraw_info_sets": 280004,
+  "info_sets_per_public_node_mean": 88.4,
+  "played_postdraw_decisions": 31314,
+  "played_postdraw_public_nodes": 1945,
+  "components": {
+    "distinct_predraw_sequences": 11,
+    "distinct_draw_count_pairs": 36,
+    "distinct_postdraw_sequences_with_sizes": 44
+  },
+  "coarsenings": {
+    "full": {
+      "keys": 3168,
+      "merge_mean": 1.0,
+      "played_keys": 1945,
+      "played_share_at_keys_ge_20": 0.7427,
+      "played_share_at_keys_ge_100": 0.3044,
+      "played_median_decisions_per_key": 51.0,
+      "played_info_sets": 23593,
+      "played_median_decisions_per_info_set": 1.0
+    },
+    "no_sizes": {
+      "keys": 3168,
+      "merge_mean": 1.0,
+      "played_keys": 1945,
+      "played_share_at_keys_ge_20": 0.7427,
+      "played_share_at_keys_ge_100": 0.3044,
+      "played_median_decisions_per_key": 51.0,
+      "played_info_sets": 23593,
+      "played_median_decisions_per_info_set": 1.0
+    },
+    "pot_draws_post": {
+      "keys": 1944,
+      "merge_mean": 1.63,
+      "played_keys": 1362,
+      "played_share_at_keys_ge_20": 0.8243,
+      "played_share_at_keys_ge_100": 0.4145,
+      "played_median_decisions_per_key": 76.0,
+      "played_info_sets": 21864,
+      "played_median_decisions_per_info_set": 1.0
+    },
+    "pot_draws_post_aggr": {
+      "keys": 3168,
+      "merge_mean": 1.0,
+      "played_keys": 1945,
+      "played_share_at_keys_ge_20": 0.7427,
+      "played_share_at_keys_ge_100": 0.3044,
+      "played_median_decisions_per_key": 51.0,
+      "played_info_sets": 23593,
+      "played_median_decisions_per_info_set": 1.0
+    },
+    "draws_post_types": {
+      "keys": 936,
+      "merge_mean": 3.38,
+      "played_keys": 785,
+      "played_share_at_keys_ge_20": 0.9103,
+      "played_share_at_keys_ge_100": 0.5598,
+      "played_median_decisions_per_key": 124.0,
+      "played_info_sets": 19764,
+      "played_median_decisions_per_info_set": 2.0
+    },
+    "draw_groups": {
+      "keys": 1408,
+      "merge_mean": 2.25,
+      "played_keys": 1018,
+      "played_share_at_keys_ge_20": 0.8684,
+      "played_share_at_keys_ge_100": 0.5144,
+      "played_median_decisions_per_key": 108.0,
+      "played_info_sets": 19273,
+      "played_median_decisions_per_info_set": 2.0
+    },
+    "slot_spr": {
+      "keys": 2520,
+      "public_keys_without_action_set": 2088,
+      "merge_mean": 1.26,
+      "info_sets": 231973,
+      "played_keys": 1641,
+      "played_share_at_keys_ge_20": 0.7818,
+      "played_share_at_keys_ge_100": 0.3708,
+      "played_median_decisions_per_key": 64.0,
+      "played_info_sets": 22733,
+      "played_median_decisions_per_info_set": 1.0
+    },
+    "slot_spr_no_aggr": {
+      "keys": 1548,
+      "public_keys_without_action_set": 1332,
+      "merge_mean": 2.05,
+      "info_sets": 153762,
+      "played_keys": 1103,
+      "played_share_at_keys_ge_20": 0.8667,
+      "played_share_at_keys_ge_100": 0.5204,
+      "played_median_decisions_per_key": 114.0,
+      "played_info_sets": 19943,
+      "played_median_decisions_per_info_set": 2.0
+    }
+  }
+}

@@ -1,0 +1,47 @@
+Training started:
+  iterations: 4,000
+  stack: 20.0
+  abstraction: bucket
+  traversal: external_sampling
+  average mode: simple
+  iteration weighting: uniform
+  draw action sampling: 4
+  strategy export: average
+  bet sizing: full
+  pot fractions: (0.2, 0.33, 0.5, 0.66, 0.9, 1.0, 1.25)
+  include all-in: True
+  draw action setting: auto
+  resolved draw actions: full
+  max draw: 5
+  seed: 42
+  seed mode: sequential
+  batch size: 500
+  min free memory (GB): 2.0
+  checkpoint every N batches: 1
+  max RSS (GB): disabled
+
+  starting free memory: 15.32 GB
+
+Batch 1: completed_iterations=500, CFR_nodes=69,214, batch_seconds=72.7, elapsed_total=72.7s, free_memory=14.50GB
+  Saved checkpoint (500 iterations) to /home/user/2-7-single-draw/experiments/postdraw_key/full_4k.chk.gz
+Batch 2: completed_iterations=1,000, CFR_nodes=126,518, batch_seconds=70.1, elapsed_total=144.6s, free_memory=14.38GB
+  Saved checkpoint (1,000 iterations) to /home/user/2-7-single-draw/experiments/postdraw_key/full_4k.chk.gz
+Batch 3: completed_iterations=1,500, CFR_nodes=178,224, batch_seconds=70.5, elapsed_total=218.8s, free_memory=15.08GB
+  Saved checkpoint (1,500 iterations) to /home/user/2-7-single-draw/experiments/postdraw_key/full_4k.chk.gz
+Batch 4: completed_iterations=2,000, CFR_nodes=227,528, batch_seconds=72.9, elapsed_total=297.2s, free_memory=15.02GB
+  Saved checkpoint (2,000 iterations) to /home/user/2-7-single-draw/experiments/postdraw_key/full_4k.chk.gz
+Batch 5: completed_iterations=2,500, CFR_nodes=273,021, batch_seconds=72.9, elapsed_total=377.3s, free_memory=14.96GB
+  Saved checkpoint (2,500 iterations) to /home/user/2-7-single-draw/experiments/postdraw_key/full_4k.chk.gz
+Batch 6: completed_iterations=3,000, CFR_nodes=315,503, batch_seconds=73.5, elapsed_total=459.5s, free_memory=14.90GB
+  Saved checkpoint (3,000 iterations) to /home/user/2-7-single-draw/experiments/postdraw_key/full_4k.chk.gz
+Batch 7: completed_iterations=3,500, CFR_nodes=353,397, batch_seconds=70.7, elapsed_total=540.5s, free_memory=14.74GB
+  Saved checkpoint (3,500 iterations) to /home/user/2-7-single-draw/experiments/postdraw_key/full_4k.chk.gz
+Batch 8: completed_iterations=4,000, CFR_nodes=392,120, batch_seconds=75.5, elapsed_total=627.5s, free_memory=14.72GB
+  Saved checkpoint (4,000 iterations) to /home/user/2-7-single-draw/experiments/postdraw_key/full_4k.chk.gz
+
+Training completed
+:
+  iterations: 4,000
+  CFR nodes: 392,120
+  final free memory: 14.70 GB
+  checkpoint: /home/user/2-7-single-draw/experiments/postdraw_key/full_4k.chk.gz
