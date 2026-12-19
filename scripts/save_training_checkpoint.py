@@ -40,6 +40,14 @@ from solver.memory_guard import (  # noqa: E402
     iteration_chunks,
     peak_rss_bytes,
 )
+from solver.strategy_checkpoint import (  # noqa: E402
+    save_strategy_checkpoint,
+)
+from solver.strategy_export import (  # noqa: E402
+    DEFAULT_STRATEGY_EXPORT,
+    STRATEGY_EXPORTS,
+    export_strategy_index,
+)
 from solver.training_run import (  # noqa: E402
     TrainingRunInfo,
     TrainingState,
@@ -158,6 +166,23 @@ def parse_args(
             "importance weighted; needs "
             "--average-mode simple (docs/proposals/"
             "CFR-draw-action-sampling.md)."
+        ),
+    )
+
+    parser.add_argument(
+        "--strategy-export",
+        choices=STRATEGY_EXPORTS,
+        default=DEFAULT_STRATEGY_EXPORT,
+        help=(
+            "Which strategy the checkpoint "
+            "stores. average (default): the "
+            "average strategy everywhere. "
+            "postdraw_current: postdraw betting "
+            "nodes store the current regret-"
+            "matching strategy (solver/"
+            "strategy_export.py). Does not "
+            "change training or the training "
+            "state."
         ),
     )
 
@@ -465,6 +490,38 @@ def resolve_bet_sizing(
     )
 
 
+def save_checkpoint(
+    trainer: CFRTrainer,
+    args: argparse.Namespace,
+) -> Path:
+    """
+    Write the checkpoint under --strategy-export. The default
+    is exactly trainer.save_checkpoint.
+    """
+    if (
+        args.strategy_export
+        == DEFAULT_STRATEGY_EXPORT
+    ):
+        return trainer.save_checkpoint(
+            args.output
+        )
+
+    strategy_index, _ = (
+        export_strategy_index(
+            trainer,
+            args.strategy_export,
+        )
+    )
+
+    return save_strategy_checkpoint(
+        args.output,
+        strategy_index=strategy_index,
+        metadata=(
+            trainer.checkpoint_metadata()
+        ),
+    )
+
+
 def available_memory_gb() -> float:
     return (
         psutil.virtual_memory().available
@@ -714,6 +771,11 @@ def main(
     )
 
     print(
+        f"  strategy export: "
+        f"{args.strategy_export}"
+    )
+
+    print(
         f"  bet sizing: "
         f"{args.bet_sizing}"
     )
@@ -950,8 +1012,9 @@ def main(
 
         if should_checkpoint or low_memory:
             checkpoint_path = (
-                trainer.save_checkpoint(
-                    args.output
+                save_checkpoint(
+                    trainer,
+                    args,
                 )
             )
 
@@ -984,8 +1047,9 @@ def main(
             break
 
     final_checkpoint_path = (
-        trainer.save_checkpoint(
-            args.output
+        save_checkpoint(
+            trainer,
+            args,
         )
     )
 

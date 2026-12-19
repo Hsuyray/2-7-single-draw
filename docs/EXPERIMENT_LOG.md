@@ -611,3 +611,16 @@ Cause (cloud, fast sizing):
 
 - **Confirmed:** at `full` sizing, bet sizes (postdraw sequences and the pot values predraw sizes create) are the largest multiplier; every other single coarsening gives ~2×. Fast sizing alone is 5.9× fewer public nodes, yet fast 42k still bets regardless of strength, so fewer sizes alone is not enough at that budget.
 
+
+## Postdraw current-strategy export, fast 40k (B3, day80, cloud)
+
+`python -m scripts.export_postdraw_current_strategy --iterations 40000 --out experiments/postdraw_current` (fast, `max_draw=5`, bucket, stack 20, seed 42, simple + uniform, draw sampling 4; 4,931 s, 391,959 nodes). One trainer, two checkpoints: `average` and `postdraw_current` (all 280,004 postdraw nodes use the current regret-matching strategy; predraw / draw identical). A2 `standard`, seed 2027:
+
+- Head-to-head current vs average: **+0.389 ± 0.144** (2.7 SE). SBR mean 2.95 ± 0.16 vs 2.88 ± 0.29. vs uniform +2.13 vs +1.95; vs call_station +0.85 vs +0.55 (± 0.12-0.15). Postdraw near-uniform when played 4.75% vs 10.45%; stored postdraw deterministic 51.5% vs 11.8%. Gates: FAIL Q6 only vs FAIL Q3, Q6. Peak RSS 1.3 / 0.8 GB.
+- Strong hands facing a bet fold much less (b0-b20: 0.07-0.20 → 0.01-0.07); pairs unchanged (~0.5-0.65). BB first-to-act still bets ~0.7 regardless of strength.
+- **Evidence:** none of the four falsification rules triggered. Single run, single seed, fast sizing; the Q3 change is partly mechanical. Next (user decision): repeat at `full` sizing on the laptop before wiring it into the production export.
+
+## Postdraw current-strategy export wired into the pipeline (B3, day80, cloud)
+
+`solver/strategy_export.py`, `scripts/save_training_checkpoint.py --strategy-export`, `scripts/export_checkpoint.py` (from a training state). Default path fixed-seed before/after (`--max-draw 5 --abstraction bucket --bet-sizing fast --average-mode simple --draw-action-sampling 4 --iterations 300 --seed 42`): 17,723 information sets, all strategies identical. `tests/test_strategy_export.py` (7) and the full suite (978) pass. The `full` repeat exports postdraw_current from the ds4 64k training state (no retraining) and compares it with `strategy_064000.chk.gz` (`docs/PENDING_RUNS.md`).
+

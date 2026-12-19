@@ -1,0 +1,30 @@
+BB | first b0 n=18 EV policy=+12.05
+   check: EV +10.18 p 0.22  raise0: EV +10.84 p 0.32  raise1: EV +11.91 p 0.37  raise2: EV +8.67 p 0.41
+BB | first b1-4 n=63 EV policy=+11.76
+   check: EV +7.44 p 0.23  raise0: EV +9.70 p 0.30  raise1: EV +10.38 p 0.36  raise2: EV +11.75 p 0.32
+BB | first b21-60 n=538 EV policy=+1.51
+   check: EV -0.42 p 0.25  raise0: EV +0.96 p 0.32  raise1: EV +1.43 p 0.39  raise2: EV +1.12 p 0.25
+BB | first b5-20 n=250 EV policy=+9.85
+   check: EV +6.13 p 0.22  raise0: EV +8.49 p 0.36  raise1: EV +9.17 p 0.30  raise2: EV +8.27 p 0.38
+BB | first pair+ n=678 EV policy=-6.72
+   check: EV -7.65 p 0.30  raise0: EV -6.57 p 0.33  raise1: EV -5.87 p 0.34  raise2: EV -6.33 p 0.24
+BTN | opp check b0 n=7 EV policy=+10.80
+   check: EV +8.36 p 0.04  raise0: EV +11.11 p 0.38  raise1: EV +8.22 p 0.35  raise2: EV +10.23 p 0.34
+BTN | opp check b1-4 n=13 EV policy=+12.09
+   check: EV +7.49 p 0.10  raise0: EV +10.55 p 0.30  raise1: EV +12.28 p 0.40  raise2: EV +11.92 p 0.33  raise3: EV +18.11 p 0.36
+BTN | opp check b21-60 n=140 EV policy=+3.02
+   check: EV +2.25 p 0.23  raise0: EV +2.15 p 0.26  raise1: EV +3.81 p 0.28  raise2: EV +4.09 p 0.31  raise3: EV +5.11 p 0.19
+BTN | opp check b5-20 n=61 EV policy=+9.01
+   check: EV +7.00 p 0.12  raise0: EV +8.76 p 0.44  raise1: EV +6.44 p 0.25  raise2: EV +5.68 p 0.31  raise3: EV +3.86 p 0.32
+BTN | opp check pair+ n=200 EV policy=-1.49
+   check: EV -2.49 p 0.30  raise0: EV -2.64 p 0.28  raise1: EV -2.54 p 0.26  raise2: EV -3.88 p 0.24  raise3: EV -5.16 p 0.22
+BTN | opp raise b0 n=14 EV policy=+17.37
+   call: EV +17.48 p 0.61  fold: EV -7.86 p 0.05  raise0: EV +17.80 p 0.78
+BTN | opp raise b1-4 n=31 EV policy=+16.36
+   call: EV +16.23 p 0.67  fold: EV -6.89 p 0.09  raise0: EV +16.77 p 0.57  raise1: EV +16.73 p 0.47  raise2: EV +20.00 p 0.85
+BTN | opp raise b21-60 n=385 EV policy=+0.98
+   call: EV +3.03 p 0.58  fold: EV -7.05 p 0.24  raise0: EV +2.47 p 0.40  raise1: EV +4.31 p 0.30  raise2: EV +3.07 p 0.30
+BTN | opp raise b5-20 n=166 EV policy=+11.07
+   call: EV +12.38 p 0.68  fold: EV -7.05 p 0.09  raise0: EV +8.93 p 0.60  raise1: EV +9.34 p 0.25  raise2: EV +9.37 p 0.40
+BTN | opp raise pair+ n=513 EV policy=-6.59
+   call: EV -8.25 p 0.33  fold: EV -7.24 p 0.50  raise0: EV -4.43 p 0.38  raise1: EV -3.83 p 0.26  raise2: EV -6.15 p 0.22
