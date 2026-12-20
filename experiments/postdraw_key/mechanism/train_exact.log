@@ -1,0 +1,57 @@
+Training started:
+  iterations: 3,000
+  training state: experiments/postdraw_key/mechanism/exact.state.gz
+  stack: 20.0
+  abstraction: bucket
+  traversal: external_sampling
+  average mode: simple
+  iteration weighting: uniform
+  draw action sampling: 4
+  strategy export: average
+  postdraw key: exact
+  bet sizing: full
+  pot fractions: (0.2, 0.33, 0.5, 0.66, 0.9, 1.0, 1.25)
+  include all-in: True
+  draw action setting: auto
+  resolved draw actions: full
+  max draw: 5
+  seed: 42
+  seed mode: sequential
+  batch size: 500
+  min free memory (GB): 2.0
+  checkpoint every N batches: 1
+  max RSS (GB): disabled
+
+  starting free memory: 15.33 GB
+
+Batch 1: completed_iterations=500, CFR_nodes=69,214, batch_seconds=72.1, elapsed_total=72.1s, free_memory=15.18GB
+  Saved checkpoint (500 iterations) to /home/user/2-7-single-draw/experiments/postdraw_key/mechanism/exact.chk.gz
+  Saved training state (500 iterations) to /home/user/2-7-single-draw/experiments/postdraw_key/mechanism/exact.state.gz
+  peak RSS including this save: 0.23GB
+Batch 2: completed_iterations=1,000, CFR_nodes=126,518, batch_seconds=73.3, elapsed_total=149.7s, free_memory=15.01GB
+  Saved checkpoint (1,000 iterations) to /home/user/2-7-single-draw/experiments/postdraw_key/mechanism/exact.chk.gz
+  Saved training state (1,000 iterations) to /home/user/2-7-single-draw/experiments/postdraw_key/mechanism/exact.state.gz
+  peak RSS including this save: 0.41GB
+Batch 3: completed_iterations=1,500, CFR_nodes=178,224, batch_seconds=74.1, elapsed_total=232.8s, free_memory=14.91GB
+  Saved checkpoint (1,500 iterations) to /home/user/2-7-single-draw/experiments/postdraw_key/mechanism/exact.chk.gz
+  Saved training state (1,500 iterations) to /home/user/2-7-single-draw/experiments/postdraw_key/mechanism/exact.state.gz
+  peak RSS including this save: 0.57GB
+Batch 4: completed_iterations=2,000, CFR_nodes=227,528, batch_seconds=75.6, elapsed_total=321.7s, free_memory=14.80GB
+  Saved checkpoint (2,000 iterations) to /home/user/2-7-single-draw/experiments/postdraw_key/mechanism/exact.chk.gz
+  Saved training state (2,000 iterations) to /home/user/2-7-single-draw/experiments/postdraw_key/mechanism/exact.state.gz
+  peak RSS including this save: 0.72GB
+Batch 5: completed_iterations=2,500, CFR_nodes=273,021, batch_seconds=74.6, elapsed_total=412.4s, free_memory=14.69GB
+  Saved checkpoint (2,500 iterations) to /home/user/2-7-single-draw/experiments/postdraw_key/mechanism/exact.chk.gz
+  Saved training state (2,500 iterations) to /home/user/2-7-single-draw/experiments/postdraw_key/mechanism/exact.state.gz
+  peak RSS including this save: 0.85GB
+Batch 6: completed_iterations=3,000, CFR_nodes=315,503, batch_seconds=75.9, elapsed_total=508.5s, free_memory=14.30GB
+  Saved checkpoint (3,000 iterations) to /home/user/2-7-single-draw/experiments/postdraw_key/mechanism/exact.chk.gz
+  Saved training state (3,000 iterations) to /home/user/2-7-single-draw/experiments/postdraw_key/mechanism/exact.state.gz
+  peak RSS including this save: 0.96GB
+
+Training completed
+:
+  iterations: 3,000
+  CFR nodes: 315,503
+  final free memory: 14.30 GB
+  checkpoint: /home/user/2-7-single-draw/experiments/postdraw_key/mechanism/exact.chk.gz

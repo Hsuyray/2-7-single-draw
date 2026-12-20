@@ -40,6 +40,9 @@ from solver.memory_guard import (  # noqa: E402
     iteration_chunks,
     peak_rss_bytes,
 )
+from solver.postdraw_abstraction import (  # noqa: E402
+    POSTDRAW_KEY_MODES,
+)
 from solver.strategy_checkpoint import (  # noqa: E402
     save_strategy_checkpoint,
 )
@@ -166,6 +169,24 @@ def parse_args(
             "importance weighted; needs "
             "--average-mode simple (docs/proposals/"
             "CFR-draw-action-sampling.md)."
+        ),
+    )
+
+    parser.add_argument(
+        "--postdraw-key",
+        choices=POSTDRAW_KEY_MODES,
+        default="exact",
+        help=(
+            "exact (default): postdraw "
+            "information sets use the full "
+            "public node and legal raise "
+            "amounts. relative: stack-to-pot "
+            "band, draw counts, postdraw size "
+            "classes and a fixed action menu "
+            "(docs/proposals/ABSTRACTION-"
+            "postdraw-key.md). Changes "
+            "training; needs --bet-sizing "
+            "fast or full."
         ),
     )
 
@@ -458,6 +479,11 @@ def training_config(
             if args.draw_action_sampling != 0
             else {}
         ),
+        **(
+            {"postdraw_key": args.postdraw_key}
+            if args.postdraw_key != "exact"
+            else {}
+        ),
     }
 
 
@@ -632,6 +658,7 @@ def main(
             draw_action_sampling=(
                 args.draw_action_sampling
             ),
+            postdraw_key=args.postdraw_key,
             game_config=shared_game_config,
         )
 
@@ -773,6 +800,11 @@ def main(
     print(
         f"  strategy export: "
         f"{args.strategy_export}"
+    )
+
+    print(
+        f"  postdraw key: "
+        f"{args.postdraw_key}"
     )
 
     print(

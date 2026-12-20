@@ -1,0 +1,57 @@
+Training started:
+  iterations: 3,000
+  training state: experiments/postdraw_key/mechanism/relative.state.gz
+  stack: 20.0
+  abstraction: bucket
+  traversal: external_sampling
+  average mode: simple
+  iteration weighting: uniform
+  draw action sampling: 4
+  strategy export: average
+  postdraw key: relative
+  bet sizing: full
+  pot fractions: (0.2, 0.33, 0.5, 0.66, 0.9, 1.0, 1.25)
+  include all-in: True
+  draw action setting: auto
+  resolved draw actions: full
+  max draw: 5
+  seed: 42
+  seed mode: sequential
+  batch size: 500
+  min free memory (GB): 2.0
+  checkpoint every N batches: 1
+  max RSS (GB): disabled
+
+  starting free memory: 15.33 GB
+
+Batch 1: completed_iterations=500, CFR_nodes=51,124, batch_seconds=126.1, elapsed_total=126.1s, free_memory=15.03GB
+  Saved checkpoint (500 iterations) to /home/user/2-7-single-draw/experiments/postdraw_key/mechanism/relative.chk.gz
+  Saved training state (500 iterations) to /home/user/2-7-single-draw/experiments/postdraw_key/mechanism/relative.state.gz
+  peak RSS including this save: 0.21GB
+Batch 2: completed_iterations=1,000, CFR_nodes=85,519, batch_seconds=137.1, elapsed_total=267.0s, free_memory=14.87GB
+  Saved checkpoint (1,000 iterations) to /home/user/2-7-single-draw/experiments/postdraw_key/mechanism/relative.chk.gz
+  Saved training state (1,000 iterations) to /home/user/2-7-single-draw/experiments/postdraw_key/mechanism/relative.state.gz
+  peak RSS including this save: 0.34GB
+Batch 3: completed_iterations=1,500, CFR_nodes=113,616, batch_seconds=137.8, elapsed_total=412.3s, free_memory=14.71GB
+  Saved checkpoint (1,500 iterations) to /home/user/2-7-single-draw/experiments/postdraw_key/mechanism/relative.chk.gz
+  Saved training state (1,500 iterations) to /home/user/2-7-single-draw/experiments/postdraw_key/mechanism/relative.state.gz
+  peak RSS including this save: 0.47GB
+Batch 4: completed_iterations=2,000, CFR_nodes=137,999, batch_seconds=142.9, elapsed_total=566.3s, free_memory=14.91GB
+  Saved checkpoint (2,000 iterations) to /home/user/2-7-single-draw/experiments/postdraw_key/mechanism/relative.chk.gz
+  Saved training state (2,000 iterations) to /home/user/2-7-single-draw/experiments/postdraw_key/mechanism/relative.state.gz
+  peak RSS including this save: 0.57GB
+Batch 5: completed_iterations=2,500, CFR_nodes=159,392, batch_seconds=137.3, elapsed_total=717.1s, free_memory=14.87GB
+  Saved checkpoint (2,500 iterations) to /home/user/2-7-single-draw/experiments/postdraw_key/mechanism/relative.chk.gz
+  Saved training state (2,500 iterations) to /home/user/2-7-single-draw/experiments/postdraw_key/mechanism/relative.state.gz
+  peak RSS including this save: 0.65GB
+Batch 6: completed_iterations=3,000, CFR_nodes=176,981, batch_seconds=129.7, elapsed_total=863.0s, free_memory=14.86GB
+  Saved checkpoint (3,000 iterations) to /home/user/2-7-single-draw/experiments/postdraw_key/mechanism/relative.chk.gz
+  Saved training state (3,000 iterations) to /home/user/2-7-single-draw/experiments/postdraw_key/mechanism/relative.state.gz
+  peak RSS including this save: 0.74GB
+
+Training completed
+:
+  iterations: 3,000
+  CFR nodes: 176,981
+  final free memory: 14.84 GB
+  checkpoint: /home/user/2-7-single-draw/experiments/postdraw_key/mechanism/relative.chk.gz

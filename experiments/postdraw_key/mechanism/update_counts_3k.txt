@@ -1,0 +1,10 @@
+experiments/postdraw_key/mechanism/exact.state.gz  iterations=3,000  postdraw_key=exact
+  phase               info sets  median    mean      <3  visit-wtd med
+  draw                   50,672     1.0    0.67   97.4%            1.0
+  postdraw_betting      241,132     0.0    0.50   98.8%            0.0
+  predraw_betting        23,699     1.0    0.93   92.2%            1.0
+experiments/postdraw_key/mechanism/relative.state.gz  iterations=3,000  postdraw_key=relative
+  phase               info sets  median    mean      <3  visit-wtd med
+  draw                   49,195     1.0    0.67   97.4%            1.0
+  postdraw_betting      104,457     1.0    1.74   82.1%            4.0
+  predraw_betting        23,329     1.0    0.93   92.0%            1.0

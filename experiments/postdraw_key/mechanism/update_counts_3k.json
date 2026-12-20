@@ -1,0 +1,62 @@
+{
+  "experiments/postdraw_key/mechanism/exact.state.gz": {
+    "iterations": 3000,
+    "postdraw_key": "exact",
+    "phases": {
+      "draw": {
+        "info_sets": 50672,
+        "regret_updates_median": 1.0,
+        "regret_updates_mean": 0.6704688980107357,
+        "share_below_3": 0.9742263972213451,
+        "regret_updates_visit_weighted_median": 1.0,
+        "visits_total": 97671
+      },
+      "postdraw_betting": {
+        "info_sets": 241132,
+        "regret_updates_median": 0.0,
+        "regret_updates_mean": 0.5018454622364514,
+        "share_below_3": 0.9879526566361992,
+        "regret_updates_visit_weighted_median": 0.0,
+        "visits_total": 340725
+      },
+      "predraw_betting": {
+        "info_sets": 23699,
+        "regret_updates_median": 1,
+        "regret_updates_mean": 0.9341322418667455,
+        "share_below_3": 0.9221908097388075,
+        "regret_updates_visit_weighted_median": 1.0,
+        "visits_total": 66811
+      }
+    }
+  },
+  "experiments/postdraw_key/mechanism/relative.state.gz": {
+    "iterations": 3000,
+    "postdraw_key": "relative",
+    "phases": {
+      "draw": {
+        "info_sets": 49195,
+        "regret_updates_median": 1,
+        "regret_updates_mean": 0.6738489683910966,
+        "share_below_3": 0.9735948775282041,
+        "regret_updates_visit_weighted_median": 1.0,
+        "visits_total": 94561
+      },
+      "postdraw_betting": {
+        "info_sets": 104457,
+        "regret_updates_median": 1,
+        "regret_updates_mean": 1.7445073092277206,
+        "share_below_3": 0.8213427534775075,
+        "regret_updates_visit_weighted_median": 4.0,
+        "visits_total": 758147
+      },
+      "predraw_betting": {
+        "info_sets": 23329,
+        "regret_updates_median": 1,
+        "regret_updates_mean": 0.9281580865017789,
+        "share_below_3": 0.9204423678683185,
+        "regret_updates_visit_weighted_median": 1.0,
+        "visits_total": 65831
+      }
+    }
+  }
+}

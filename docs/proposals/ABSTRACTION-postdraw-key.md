@@ -108,3 +108,56 @@ fast 40k(3,168 個公開節點):只記類型 4.40×、尺寸級別 2.38×、尺�
 - **確認:** 乘數主要來自 postdraw 歷史裡每一注的尺寸，以及每個節點不同的合法尺寸集合。只要合法集合留在 key 裡，最多合併約 4–7×;固定選單才能拿到 7–21×。
 - **確認:** 第一版構想(精確比例 + 合法集合 + predraw 加注者)在 `full` 只合併 1.86×,不夠，所以改成本提案。
 - 資訊集合併倍數低於公開節點的倍數，因為 4k 時每個公開節點平均只填了 18 個手牌 bucket(ds4 64k 是 66.5 個);訓練越久越接近公開節點的倍數。要用 ds4 64k 確認(`docs/PENDING_RUNS.md`)。
+
+## 9. 第一階段實作(day80,核准後)
+
+範圍：訓練 + checkpoint v4 + A2 評估。查詢端(D1)和 range 工具是第二階段，還沒接。
+
+| 檔案 | 內容 |
+|---|---|
+| `solver/postdraw_abstraction.py`(新) | `RelativePostdrawNode`、`MenuRaise`、`spr_band`、`size_class`、`postdraw_history`、`relative_postdraw_node`、`postdraw_menu`、`menu_raise_to`(夾值)、`executable_menu_action` |
+| `solver/information_state.py` | `from_game(..., postdraw_key="exact")`;relative 且在 postdraw 時用相對 key |
+| `solver/cfr_trainer.py` | `postdraw_key` 欄位(預設 `exact`);relative 需要 `bet_sizing_policy`;`_legal_actions` / `_apply_node_action` 在 postdraw 用選單 |
+| `solver/strategy_checkpoint.py` | v4 = relative(只有 relative 寫 v4,exact 照舊寫 v3);metadata `postdraw_key`,版本和 key 不一致就拒絕 |
+| `solver/strategy_profile_evaluator.py`、`best_response.py`、`checkpoint_evaluation.py`、`exploitability_power.py`、`scripts/evaluate_checkpoint.py` | A2 依 metadata 用同一套 key 和選單;SBR 的回應者用精確 key,被評估的一方用相對 key;對打雙方 key 不同時各用自己的 helper(共用同一個 RNG);baselines 用精確動作 |
+| `solver/node_store.py` | interning 支援新 key 型別 |
+| `scripts/save_training_checkpoint.py` | `--postdraw-key {exact,relative}`(非 exact 時寫進 `training_config`) |
+| `scripts/count_node_updates.py`(新) | 從 training state 算各階段 regret 更新次數(第 7 節的機制條件) |
+| `scripts/diagnose_postdraw_buckets.py` | 讀得懂相對 key 的歷史，選單加注算作加注 |
+
+測試:`tests/test_postdraw_abstraction.py`(11)、`tests/test_count_node_updates.py`(2);全部測試通過。
+
+- **預設路徑不變(確認):** `full`、200 次迭代、seed 42,和改動前的 HEAD 比:29,334 個資訊集，策略完全相同,trainer fingerprint 相同,checkpoint 格式 3。
+- **選單執行(確認，測試):** 隨機局面下每個選單加注執行出來都是合法加注;每局零和;同一個相對 key 的局面選單完全相同;沒被夾值的加注，歷史裡的尺寸級別和實際比例一致。
+- **A2(確認，測試):** relative checkpoint 的自我對打覆蓋率找得到 postdraw 狀態，動作集合不一致 0 個;relative 對 exact 對打可跑且零和。
+
+已知限制:
+
+- 籌碼很淺時，選單可能提供 all-in,而精確樹在同一點沒有加注(選單只看引擎是否允許加注)。
+- `uniform` 等 baselines 用精確動作，不用選單。
+- 每次迭代較慢(`full` 300 次迭代：精確 47 s,相對 78 s,約 1.66×):每個 postdraw 節點要重算歷史和選單。之後可以快取，但要先證明有效再做。
+
+## 10. 雲端機制實驗(day80,3k)
+
+兩個訓練只差 `--postdraw-key`:`save_training_checkpoint --max-draw 5 --abstraction bucket --bet-sizing full --average-mode simple --draw-action-sampling 4 --iterations 3000 --seed 42`(`experiments/postdraw_key/mechanism/`)。
+
+| | exact | relative |
+|---|---|---|
+| 訓練時間 | 約 490 s | 863 s(約 1.8×) |
+| 節點數 | 315,503 | 176,981 |
+| postdraw 資訊集 | 241,132 | 104,457(2.31× 合併) |
+| postdraw regret 更新：平均 / 中位數 / 訪問加權中位數 | 0.50 / 0 / 0 | 1.74 / 1 / 4 |
+| postdraw 更新 < 3 次的資訊集 | 98.8% | 82.1% |
+| postdraw 覆蓋率(自我對打) | 53.1% | 91.5% |
+| postdraw 打到時接近均勻 | 82.0% | 23.2% |
+| 強牌(b0–b60)面對下注棄牌率(BTN \| opp raise) | 0.26–0.37 | 0.03–0.10(對子 0.38) |
+| vs uniform | +0.98 ± 0.12 | +2.10 ± 0.12 |
+| vs call_station | −0.11 ± 0.14 | +0.03 ± 0.15 |
+| 對打(relative 對 exact) | | **+1.11 ± 0.13** |
+
+predraw / 換牌的覆蓋率和接近均勻比例兩邊一樣(差異只在 postdraw)。
+
+- **確認(機制條件通過):** postdraw 每個資訊集的 regret 更新次數平均 3.5×、訪問加權中位數 0 → 4。更新總數也變多(12.0 萬 → 18.2 萬):每個 postdraw 節點選單有 8 個加注，探索到的子節點比精確樹多。
+- **證據:** 對打 +1.11(約 8 SE),強牌棄牌率下降。
+- **要小心:** 3k 時精確 key 的 postdraw 有 47% 查不到(查不到就用均勻策略),所以對打的優勢有一部分是覆蓋率造成的，訓練越久差距可能越小。相對 key 每次迭代慢約 1.8×,也要比同樣訓練時間的結果。SBR 沒在雲端跑。
+- **下一步:** 筆電 16k(`docs/PENDING_RUNS.md`):同迭代數和 ds4 16k 對打(推翻條件 ≥ +2 SE)、兩個 seed 的 SBR、baselines、bucket 診斷;另外和 ds4 32k(約同樣訓練時間)對打當參考。

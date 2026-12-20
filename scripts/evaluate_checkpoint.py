@@ -639,6 +639,11 @@ def build_report(
                     deal_pairs=parameters[
                         "match_deal_pairs"
                     ],
+                    previous_postdraw_key=getattr(
+                        previous.metadata,
+                        "postdraw_key",
+                        "exact",
+                    ),
                 )
             )
 
@@ -821,6 +826,18 @@ def render_summary(
             for node in coverage[
                 "top_missing_public_nodes"
             ][:10]:
+                if "relative" in node:
+                    relative = node["relative"]
+                    add(
+                        f"    {node['count']:>6,}  "
+                        f"post (relative) "
+                        f"seat={node['acting_seat']} "
+                        f"spr_band={relative['spr_band']} "
+                        f"draws={relative['draw_counts']} "
+                        f"history={relative['history']}"
+                    )
+                    continue
+
                 add(
                     f"    {node['count']:>6,}  "
                     f"pot={node['pot']:g} "

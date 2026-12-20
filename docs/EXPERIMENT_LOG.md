@@ -641,3 +641,15 @@ Proposal `docs/proposals/ABSTRACTION-postdraw-key.md`. `scripts/ablate_postdraw_
 - All candidates keep position, stack-to-pot band (5) and both draw counts. Public-node / info-set merge: types only 21.4× / 5.8×; size classes (small / medium / large / all-in) 7.1× / 3.1×; size classes + legal action set 4.4× / 2.0×; exact pot-fraction slots + legal set + last predraw aggressor 1.86× / 1.34×. Fast 40k: 4.4× / 2.4× / 2.05× for the first three.
 - **Confirmed:** the multiplier is the size of each earlier postdraw bet and the per-node legal size set; any key that must carry the legal set merges at most ~4-7×. A fixed action menu with clamping (too large → all-in, too small → minimum raise) removes the legal set from the key. Info-set merge is below public-node merge because 4k nodes hold ~18 hand buckets each (ds4 64k: 66.5); ds4 64k ablation queued for the laptop.
 
+
+## Relative postdraw key + fixed menu, phase 1 (B3, day80, cloud)
+
+`docs/proposals/ABSTRACTION-postdraw-key.md` sections 9-10. `--postdraw-key relative` (trainer, checkpoint v4, A2 evaluation; default `exact`). Default path fixed-seed before/after (`full`, 200 iterations, seed 42): 29,334 information sets, strategies and trainer fingerprint identical, format 3. Full suite passes.
+
+Mechanism run, two trainers differing only in the key (`max_draw=5`, bucket, `full`, simple, draw sampling 4, seed 42, 3,000 iterations; `experiments/postdraw_key/mechanism/`):
+
+- Exact: ~490 s, 315,503 nodes, 241,132 postdraw info sets. Relative: 863 s (~1.8×), 176,981 nodes, 104,457 postdraw info sets (2.31× merge). Peak RSS 0.85 / 0.74 GB.
+- Postdraw regret updates per info set: mean 0.50 → 1.74, median 0 → 1, visit-weighted median 0 → 4, share below 3: 98.8% → 82.1% (`scripts/count_node_updates.py`).
+- A2 (`--sections static,coverage,baselines,previous`, seed 2027): postdraw coverage 53.1% → 91.5%, near-uniform when played 82.0% → 23.2% (predraw / draw unchanged); vs uniform +0.98 → +2.10, vs call_station −0.11 → +0.03 (± 0.12-0.15); head-to-head relative vs exact **+1.11 ± 0.13**. Strong hands' fold to a bet (BTN facing a raise, b0-b60) 0.26-0.37 → 0.03-0.10; pairs 0.38.
+- **Confirmed:** the mechanism rule (≥ 3× regret updates) passes. **Evidence:** head-to-head and strength sensitivity favour relative at 3k. **Caveat:** at 3k the exact key misses 47% of postdraw decisions (uniform fallback), so part of the h2h gain is coverage and may shrink with training; relative costs ~1.8× per iteration; SBR not measured. Laptop 16k vs ds4 16k (and vs ds4 32k at equal time) queued in `docs/PENDING_RUNS.md`.
+

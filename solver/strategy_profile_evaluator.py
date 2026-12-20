@@ -206,6 +206,7 @@ class StrategyProfileEvaluator:
         ) = None,
         draw_action_mode: DrawActionMode = "full",
         random_seed: int | None = None,
+        postdraw_key: str = "exact",
     ) -> None:
         if not (
             0
@@ -224,6 +225,7 @@ class StrategyProfileEvaluator:
         self.abstraction = abstraction
         self.max_draw = max_draw
         self.raise_sizes = raise_sizes
+        self.postdraw_key = postdraw_key
 
         self.bet_sizing_policy = (
             bet_sizing_policy
@@ -258,6 +260,7 @@ class StrategyProfileEvaluator:
                 draw_action_mode
             ),
             random_seed=random_seed,
+            postdraw_key=postdraw_key,
         )
 
     def evaluate(
@@ -425,6 +428,9 @@ class StrategyProfileEvaluator:
                     ),
                     abstraction=(
                         self.abstraction
+                    ),
+                    postdraw_key=(
+                        self.postdraw_key
                     ),
                 )
             )
@@ -835,6 +841,8 @@ class HeadToHeadEvaluator:
         ) = None,
         draw_action_mode: DrawActionMode = "full",
         random_seed: int | None = None,
+        postdraw_key: str = "exact",
+        second_postdraw_key: str | None = None,
     ) -> None:
         self.abstraction = abstraction
 
@@ -853,7 +861,42 @@ class HeadToHeadEvaluator:
                 draw_action_mode
             ),
             random_seed=random_seed,
+            postdraw_key=postdraw_key,
         )
+
+        # The second policy may use another postdraw key
+        # (docs/proposals/ABSTRACTION-postdraw-key.md): it then
+        # gets its own action space and keys, sharing the first
+        # helper's RNG so a match stays one random stream. With
+        # equal keys both sides use the same helper, as before.
+        if second_postdraw_key is None:
+            second_postdraw_key = postdraw_key
+
+        if second_postdraw_key == postdraw_key:
+            second_helper = self._helper
+        else:
+            second_helper = StrategyProfileEvaluator(
+                strategy_index=StrategyIndex(),
+                abstraction=abstraction,
+                max_draw=max_draw,
+                raise_sizes=raise_sizes,
+                bet_sizing_policy=(
+                    bet_sizing_policy
+                ),
+                draw_action_mode=(
+                    draw_action_mode
+                ),
+                random_seed=random_seed,
+                postdraw_key=second_postdraw_key,
+            )
+            second_helper._random = (
+                self._helper._random
+            )
+
+        self._helpers = {
+            "first": self._helper,
+            "second": second_helper,
+        }
 
     def evaluate(
         self,
@@ -975,8 +1018,6 @@ class HeadToHeadEvaluator:
         float,
         float,
     ]:
-        helper = self._helper
-
         while (
             game.phase
             != GamePhase.COMPLETE
@@ -990,6 +1031,15 @@ class HeadToHeadEvaluator:
                     "Non-terminal game has "
                     "no acting player."
                 )
+
+            (
+                name,
+                policy,
+            ) = seat_policies[
+                acting_seat
+            ]
+
+            helper = self._helpers[name]
 
             actions = helper._solver_actions(
                 game
@@ -1010,15 +1060,11 @@ class HeadToHeadEvaluator:
                     abstraction=(
                         self.abstraction
                     ),
+                    postdraw_key=(
+                        helper.postdraw_key
+                    ),
                 )
             )
-
-            (
-                name,
-                policy,
-            ) = seat_policies[
-                acting_seat
-            ]
 
             strategy = policy.strategy(
                 information_state=(

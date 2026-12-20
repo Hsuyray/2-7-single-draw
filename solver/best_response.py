@@ -230,6 +230,7 @@ class SampledBestResponse:
             ResponseGrouping
             | None
         ) = None,
+        postdraw_key: str = "exact",
     ) -> None:
         if responder_seat not in {
             0,
@@ -294,6 +295,40 @@ class SampledBestResponse:
                 random_seed=random_seed,
             )
         )
+
+        # The evaluated strategy may use the relative postdraw key
+        # (docs/proposals/ABSTRACTION-postdraw-key.md). Its seat then
+        # gets that key and action menu; the responder keeps the
+        # exact key and legal actions, so a coarser checkpoint does
+        # not also get a coarser (weaker) responder. With the exact
+        # key both seats use the same helper, as before.
+        self.postdraw_key = postdraw_key
+
+        if postdraw_key == "exact":
+            self._opponent_action_helper = (
+                self._action_helper
+            )
+        else:
+            self._opponent_action_helper = (
+                StrategyProfileEvaluator(
+                    strategy_index=(
+                        strategy_index
+                    ),
+                    abstraction=(
+                        abstraction
+                    ),
+                    max_draw=max_draw,
+                    raise_sizes=raise_sizes,
+                    bet_sizing_policy=(
+                        bet_sizing_policy
+                    ),
+                    draw_action_mode=(
+                        draw_action_mode
+                    ),
+                    random_seed=random_seed,
+                    postdraw_key=postdraw_key,
+                )
+            )
 
         self._opponent_hits = 0
         self._opponent_misses = 0
@@ -708,6 +743,11 @@ class SampledBestResponse:
                 abstraction=(
                     self.abstraction
                 ),
+                postdraw_key=(
+                    self._postdraw_key_for(
+                        acting_seat
+                    )
+                ),
             )
         )
 
@@ -918,6 +958,11 @@ class SampledBestResponse:
                     abstraction=(
                         self.abstraction
                     ),
+                    postdraw_key=(
+                        self._postdraw_key_for(
+                            acting_seat
+                        )
+                    ),
                 )
             )
 
@@ -988,6 +1033,11 @@ class SampledBestResponse:
                     ),
                     abstraction=(
                         self.abstraction
+                    ),
+                    postdraw_key=(
+                        self._postdraw_key_for(
+                            acting_seat
+                        )
                     ),
                 )
             )
@@ -1275,6 +1325,25 @@ class SampledBestResponse:
 
         return actions[-1]
 
+    def _postdraw_key_for(
+        self,
+        seat: int,
+    ) -> str:
+        if seat == self.responder_seat:
+            return "exact"
+        return self.postdraw_key
+
+    def _helper_for(
+        self,
+        game: SingleDrawGame,
+    ):
+        if (
+            game.acting_seat
+            == self.responder_seat
+        ):
+            return self._action_helper
+        return self._opponent_action_helper
+
     def _solver_actions(
         self,
         game: SingleDrawGame,
@@ -1283,7 +1352,7 @@ class SampledBestResponse:
         ...,
     ]:
         return (
-            self._action_helper
+            self._helper_for(game)
             ._solver_actions(
                 game
             )
@@ -1296,7 +1365,7 @@ class SampledBestResponse:
         action: SolverAction,
     ) -> SingleDrawGame:
         return (
-            self._action_helper
+            self._helper_for(game)
             ._apply_action(
                 game=game,
                 action=action,

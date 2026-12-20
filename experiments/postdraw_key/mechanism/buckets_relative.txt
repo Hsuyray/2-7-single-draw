@@ -1,0 +1,48 @@
+played postdraw decisions: 6,575  distinct hands: 3,112  lines: 10  on lines >= 200: 97.8%
+within-bucket RMS of e:
+  exact_hand: 0.0
+  current_128_all: 0.0024
+  current_128_test: 0.0023
+  pooled_e_current_128: 0.0024
+  played_equal_mass_64_test: 0.0045
+  played_equal_mass_128_test: 0.0023
+  played_equal_mass_256_test: 0.0011
+bucket   share  hands  best           worst           gap mean gap max  >0.10
+    80   1.17%     36  pair 6-A-9-8   pair 7-8-6-5       0.010   0.016   0.0%
+    28   1.17%     19  K-J-6-4-3      K-J-8-6-2          0.009   0.012   0.0%
+   109   1.17%     40  pair A-9-8-4   pair A-J-9-4       0.009   0.022   0.0%
+    29   1.12%     18  K-J-8-6-3      K-J-9-7-4          0.010   0.013   0.0%
+    96   1.09%     40  pair T-A-Q-5   pair J-9-4-3       0.010   0.024   0.0%
+     3   1.07%     21  T-7-6-4-3      T-8-7-6-2          0.011   0.011   0.0%
+    46   1.04%     21  A-J-9-8-6      A-J-T-8-5          0.009   0.011   0.0%
+    13   1.03%     18  Q-8-7-4-2      Q-9-7-4-2          0.011   0.021   0.0%
+    82   1.03%     39  pair 7-J-T-3   pair 7-K-8-4       0.010   0.013   0.0%
+    83   1.01%     35  pair 7-K-8-6   pair 7-A-T-5       0.008   0.018   0.0%
+    43   1.01%     21  A-T-9-7-4      A-J-7-4-2          0.010   0.012   0.0%
+    67   1.01%     39  pair 3-Q-J-8   pair 3-A-7-4       0.008   0.018   0.0%
+bucket 0: share 0.78%, gap mean 0.008, max 0.008
+bucket 0 probe hands, e by line (strongest opponent range first):
+  decisions    b0 opp p25       opp median        7-5    7-6    8-5    8-6    8-7    9-6  line
+        548     3 K-9-6-5-3     A-K-6-5-4       1.000  1.000  1.000  1.000  0.999  0.998  BB | me raise, opp raise
+       2377    21 K-J-7-5-4     A-K-J-9-2       1.000  0.999  0.998  0.997  0.993  0.991  BTN | opp raise
+       2782    21 K-T-9-8-5     A-K-Q-5-4       1.000  0.998  0.998  0.997  0.992  0.991  BB | first
+        339     2 K-T-9-8-2     A-K-Q-J-4       0.999  0.997  0.997  0.996  0.991  0.988  BB | me check, opp raise
+        384     3 A-T-8-6-3     pair 5-T-8-7    1.000  1.000  1.000  1.000  0.997  0.995  BTN | opp check
+bucket 0 probe hands vs a tight range (best X% of opponent hands):
+  top   1% (worst 9-7-5-4-2    in bucket 0: 86%)  0.985  0.869  0.838  0.738  0.292  0.100
+  top   2% (worst 9-8-7-6-2    in bucket 0: 43%)  0.992  0.935  0.920  0.870  0.649  0.553
+  top   5% (worst T-9-8-6-4    in bucket 0: 17%)  0.997  0.974  0.968  0.948  0.860  0.822
+  top  10% (worst J-T-9-6-4    in bucket 0: 8%)  0.998  0.987  0.984  0.974  0.930  0.911
+  top  20% (worst K-8-6-3-2    in bucket 0: 4%)  0.999  0.994  0.992  0.987  0.965  0.956
+strength sensitivity: mean P(raise) / P(fold) of the stored strategy by hand group (b = PostdrawStrengthBucket id)
+  decisions             b0         b1-4        b5-20       b21-60        pair+  line
+       2782     0.90/0.00    0.92/0.00    0.91/0.00    0.88/0.00    0.82/0.00   BB | first
+       2377     0.12/0.03    0.23/0.06    0.28/0.06    0.23/0.10    0.20/0.38   BTN | opp raise
+        548     0.00/0.33    0.27/0.10    0.10/0.24    0.14/0.27    0.12/0.49   BB | me raise, opp raise
+        384     0.98/0.00    0.93/0.00    0.92/0.00    0.89/0.00    0.90/0.00   BTN | opp check
+        339     0.40/0.05    0.59/0.11    0.25/0.25    0.18/0.35    0.18/0.62   BB | me check, opp raise
+         75     0.00/0.50    0.20/0.28    0.00/0.23    0.11/0.34    0.02/0.51   BTN | opp raise, me raise, opp raise
+         61     0.00/0.50    0.00/0.20    0.08/0.24    0.00/0.31    0.06/0.47   BTN | opp check, me raise, opp raise
+          4              -            -            -   0.00/0.50    0.00/0.50   BB | me raise, opp raise, me raise, opp raise
+          4              -            -            -   0.80/0.10    0.00/0.50   BB | me check, opp raise, me raise, opp raise
+          1              -            -            -            -   0.00/0.50   BTN | opp check, me raise, opp raise, me raise, opp raise

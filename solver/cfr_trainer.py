@@ -28,6 +28,14 @@ from solver.legal_actions import (
     SolverAction,
     legal_actions,
 )
+from solver.postdraw_abstraction import (
+    MenuRaise,
+    PostdrawKeyMode,
+    executable_menu_action,
+    postdraw_menu,
+    uses_relative_key,
+    validate_postdraw_key,
+)
 from solver.node_store import (
     NodeStore,
 )
@@ -179,6 +187,13 @@ class CFRTrainer:
 
     postdraw_action_sampling: int = 0
 
+    # "exact" (default): postdraw information sets use the full public
+    # node and the legal raise_to amounts. "relative": postdraw nodes use
+    # RelativePostdrawNode and the fixed menu (solver/postdraw_abstraction.py,
+    # docs/proposals/ABSTRACTION-postdraw-key.md). Training states saved
+    # before the option existed unpickle with the class default "exact".
+    postdraw_key: PostdrawKeyMode = "exact"
+
     game_config: (
         GameConfig
         | None
@@ -314,6 +329,24 @@ class CFRTrainer:
                 "Postdraw action sampling needs "
                 "external sampling with simple "
                 "averaging."
+            )
+
+        validate_postdraw_key(
+            self.postdraw_key
+        )
+
+        if (
+            self.postdraw_key == "relative"
+            and (
+                self.raise_sizes is not None
+                or self.bet_sizing_policy
+                is None
+            )
+        ):
+            raise ValueError(
+                "The relative postdraw key "
+                "needs a bet sizing policy "
+                "(raise_sizes=None)."
             )
 
         if self.max_draw < 0:
@@ -878,6 +911,15 @@ class CFRTrainer:
         SolverAction,
         ...,
     ]:
+        if uses_relative_key(
+            game,
+            self.postdraw_key,
+        ):
+            return postdraw_menu(
+                game,
+                self.bet_sizing_policy,
+            )
+
         actual_actions = legal_actions(
             game,
             max_draw=self.max_draw,
@@ -920,7 +962,16 @@ class CFRTrainer:
     ) -> SingleDrawGame:
         executable_action = action
 
-        if self.abstraction == "exact":
+        if isinstance(action, MenuRaise):
+            executable_action = (
+                executable_menu_action(
+                    game,
+                    action,
+                    self.bet_sizing_policy,
+                )
+            )
+
+        elif self.abstraction == "exact":
             executable_action = (
                 executable_solver_action_for_game(
                     game=game,
@@ -962,6 +1013,9 @@ class CFRTrainer:
                 observer_seat=acting_seat,
                 abstraction=(
                     self.abstraction
+                ),
+                postdraw_key=(
+                    self.postdraw_key
                 ),
             )
         )
@@ -1104,6 +1158,7 @@ class CFRTrainer:
             postdraw_bucket_count=(
                 postdraw_bucket_count
             ),
+            postdraw_key=self.postdraw_key,
         )
 
     def save_checkpoint(

@@ -58,6 +58,9 @@ from solver.single_draw_game import (
 from solver.strategy_checkpoint import (
     StrategyCheckpointMetadata,
 )
+from solver.postdraw_abstraction import (
+    RelativePostdrawNode,
+)
 from solver.strategy_index import (
     Strategy,
     StrategyIndex,
@@ -228,6 +231,9 @@ class EvaluationSetup:
     # rather than read from the metadata.
     assumed_fields: tuple[str, ...] = ()
 
+    # "exact" or "relative" (solver/postdraw_abstraction.py).
+    postdraw_key: str = "exact"
+
     def to_dict(self) -> dict:
         config = self.game_config
 
@@ -280,6 +286,13 @@ class EvaluationSetup:
             },
             "assumed_fields": list(
                 self.assumed_fields
+            ),
+            # Only recorded when not the default, so reports of
+            # exact-key checkpoints stay bit-identical.
+            **(
+                {"postdraw_key": self.postdraw_key}
+                if self.postdraw_key != "exact"
+                else {}
             ),
         }
 
@@ -452,6 +465,11 @@ def setup_from_metadata(
         assumed_fields=tuple(
             assumed_fields
         ),
+        postdraw_key=getattr(
+            metadata,
+            "postdraw_key",
+            "exact",
+        ),
     )
 
 
@@ -548,6 +566,7 @@ def make_profile_evaluator(
             setup.draw_action_mode
         ),
         random_seed=random_seed,
+        postdraw_key=setup.postdraw_key,
     )
 
 
@@ -1022,6 +1041,21 @@ def evaluate_coverage(
 def describe_public_node(
     node: PublicNodeKey,
 ) -> dict:
+    if isinstance(node, RelativePostdrawNode):
+        return {
+            "phase": node.phase,
+            "acting_seat": node.acting_seat,
+            "button_seat": node.button_seat,
+            "relative": {
+                "spr_band": node.spr_band,
+                "draw_counts": list(node.draw_counts),
+                "history": [
+                    list(step) for step in node.history
+                ],
+                "can_raise": node.can_raise,
+            },
+        }
+
     return {
         "phase": node.phase,
         "acting_seat": node.acting_seat,
@@ -1381,6 +1415,7 @@ def evaluate_sampled_best_response(
                 response_grouping=(
                     SBR_GROUPINGS[grouping]
                 ),
+                postdraw_key=setup.postdraw_key,
             )
 
             started = perf_counter()
@@ -1541,7 +1576,12 @@ def make_head_to_head_evaluator(
     setup: EvaluationSetup,
     *,
     random_seed: int,
+    opponent_postdraw_key: str | None = None,
 ) -> HeadToHeadEvaluator:
+    """
+    opponent_postdraw_key: the second policy's postdraw key (default:
+    the same as the evaluated checkpoint's).
+    """
     return HeadToHeadEvaluator(
         abstraction=setup.abstraction,
         max_draw=setup.max_draw,
@@ -1553,6 +1593,10 @@ def make_head_to_head_evaluator(
             setup.draw_action_mode
         ),
         random_seed=random_seed,
+        postdraw_key=setup.postdraw_key,
+        second_postdraw_key=(
+            opponent_postdraw_key
+        ),
     )
 
 
@@ -1594,6 +1638,9 @@ def evaluate_baselines(
                     name,
                 ),
                 deal_pairs=deal_pairs,
+                # Fixed opponents always play the exact action
+                # space, so baselines compare across postdraw keys.
+                opponent_postdraw_key="exact",
             )
         )
 
@@ -1607,7 +1654,13 @@ def evaluate_head_to_head(
     *,
     seed: int,
     deal_pairs: int,
+    previous_postdraw_key: str | None = None,
 ) -> dict:
+    """
+    previous_postdraw_key: the previous checkpoint's postdraw key when it
+    differs from the current one (each side then plays its own key and
+    action menu).
+    """
     return _match(
         current,
         StrategyIndexPolicy(previous),
@@ -1615,6 +1668,9 @@ def evaluate_head_to_head(
         seed=seed,
         label=("head_to_head",),
         deal_pairs=deal_pairs,
+        opponent_postdraw_key=(
+            previous_postdraw_key
+        ),
     )
 
 
@@ -1626,6 +1682,7 @@ def _match(
     seed: int,
     label: tuple[str, ...],
     deal_pairs: int,
+    opponent_postdraw_key: str | None = None,
 ) -> dict:
     first_deck_seed = deck_seed_base(
         seed,
@@ -1641,6 +1698,9 @@ def _match(
     result = make_head_to_head_evaluator(
         setup,
         random_seed=policy_seed,
+        opponent_postdraw_key=(
+            opponent_postdraw_key
+        ),
     ).evaluate(
         make_deal_factory(
             setup.game_config,

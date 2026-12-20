@@ -17,6 +17,12 @@ from solver.postdraw_strength_bucket import (
     PostdrawStrengthBucket,
     postdraw_strength_bucket,
 )
+from solver.postdraw_abstraction import (
+    RelativePostdrawNode,
+    relative_postdraw_node,
+    uses_relative_key,
+    validate_postdraw_key,
+)
 from solver.public_state import (
     PublicNodeKey,
 )
@@ -43,7 +49,9 @@ PrivateHandKey: TypeAlias = (
 @dataclass(frozen=True)
 class InformationState:
     observer_seat: int
-    public_node: PublicNodeKey
+    # RelativePostdrawNode at postdraw nodes when the relative postdraw
+    # key is used (solver/postdraw_abstraction.py); PublicNodeKey otherwise.
+    public_node: PublicNodeKey | RelativePostdrawNode
     own_hand_key: PrivateHandKey
 
     @property
@@ -102,6 +110,7 @@ class InformationState:
         *,
         observer_seat: int,
         abstraction: AbstractionMode = "exact",
+        postdraw_key: str = "exact",
     ) -> "InformationState":
         if not (
             0
@@ -135,11 +144,25 @@ class InformationState:
             )
         )
 
-        public_node = (
-            PublicNodeKey.from_game(
-                game
-            )
+        validate_postdraw_key(
+            postdraw_key
         )
+
+        if uses_relative_key(
+            game,
+            postdraw_key,
+        ):
+            public_node = (
+                relative_postdraw_node(
+                    game
+                )
+            )
+        else:
+            public_node = (
+                PublicNodeKey.from_game(
+                    game
+                )
+            )
 
         return cls(
             observer_seat=(

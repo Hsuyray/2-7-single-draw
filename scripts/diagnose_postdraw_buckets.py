@@ -51,6 +51,10 @@ from solver.checkpoint_evaluation import (  # noqa: E402
     make_profile_evaluator,
     setup_from_metadata,
 )
+from solver.postdraw_abstraction import (  # noqa: E402
+    MenuRaise,
+    RelativePostdrawNode,
+)
 from solver.postdraw_strength_bucket import (  # noqa: E402
     POSTDRAW_BUCKET_COUNT,
     _score_to_bucket,
@@ -90,15 +94,21 @@ class PostdrawRecorder:
             return
         actor = game.acting_seat
         node = information_state.public_node
-        tokens = [("me " if a.seat == actor else "opp ") + a.action_type
-                  for a in node.action_history
-                  if a.phase == GamePhase.POSTDRAW_BETTING.value]
+        if isinstance(node, RelativePostdrawNode):
+            # Relative key (day80): entries are (seat, type[, size class]).
+            tokens = [("me " if entry[0] == actor else "opp ") + entry[1]
+                      for entry in node.history]
+        else:
+            tokens = [("me " if a.seat == actor else "opp ") + a.action_type
+                      for a in node.action_history
+                      if a.phase == GamePhase.POSTDRAW_BETTING.value]
         position = "BTN" if actor == node.button_seat else "BB"
         line = f"{position} | " + (", ".join(tokens) or "first")
         score = game.hands[actor].score
         self.rows.append((score, game.hands[1 - actor].score, line))
         raise_p = sum(p for a, p in strategy.items()
-                      if getattr(a, "action_type", None) == ActionType.RAISE)
+                      if isinstance(a, MenuRaise)
+                      or getattr(a, "action_type", None) == ActionType.RAISE)
         fold_p = sum(p for a, p in strategy.items()
                      if getattr(a, "action_type", None) == ActionType.FOLD)
         self.choices.append((score, line, raise_p, fold_p))

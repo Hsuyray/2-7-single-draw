@@ -3,6 +3,7 @@ from dataclasses import dataclass, field, replace
 from solver.cfr_node import CFRNode
 from solver.information_state import InformationState
 from solver.legal_actions import SolverAction
+from solver.postdraw_abstraction import RelativePostdrawNode
 
 
 @dataclass
@@ -119,6 +120,15 @@ class NodeStore:
         canonical_public = pool.get(
             public_node
         )
+
+        if canonical_public is None and isinstance(
+            public_node,
+            RelativePostdrawNode,
+        ):
+            # Small, flat key (solver/postdraw_abstraction.py):
+            # pooled as it is.
+            canonical_public = public_node
+            pool[canonical_public] = canonical_public
 
         if canonical_public is None:
             canonical_public = replace(

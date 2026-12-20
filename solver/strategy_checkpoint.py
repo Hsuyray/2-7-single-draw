@@ -24,10 +24,18 @@ from solver.strategy_index import (
 
 
 CHECKPOINT_FORMAT_VERSION = 3
+
+# v4 (day80): adds postdraw_key. Only checkpoints trained with the
+# relative postdraw key (docs/proposals/ABSTRACTION-postdraw-key.md) are
+# written as v4, so code that predates it refuses them instead of looking
+# their states up with the wrong key. Every other checkpoint stays v3.
+RELATIVE_POSTDRAW_CHECKPOINT_VERSION = 4
+
 SUPPORTED_CHECKPOINT_VERSIONS = {
     1,
     2,
     3,
+    4,
 }
 
 CHECKPOINT_GAME = "2-7-single-draw"
@@ -113,6 +121,13 @@ class StrategyCheckpointMetadata:
         int
         | None
     ) = None
+
+    # --- v4 addition ---
+
+    # "exact" or "relative" (solver/postdraw_abstraction.py). v1-v3
+    # checkpoints unpickle without the attribute and read the class
+    # default "exact".
+    postdraw_key: str = "exact"
 
     def __post_init__(self) -> None:
         if self.format_version not in (
@@ -219,6 +234,27 @@ class StrategyCheckpointMetadata:
                 "count must be positive."
             )
 
+        if self.postdraw_key not in {
+            "exact",
+            "relative",
+        }:
+            raise ValueError(
+                "Unknown checkpoint postdraw "
+                "key."
+            )
+
+        if (
+            self.postdraw_key == "relative"
+        ) != (
+            self.format_version
+            == RELATIVE_POSTDRAW_CHECKPOINT_VERSION
+        ):
+            raise ValueError(
+                "Only v4 checkpoints use the "
+                "relative postdraw key, and "
+                "every v4 checkpoint does."
+            )
+
 
 @dataclass(frozen=True)
 class LoadedStrategyCheckpoint:
@@ -278,6 +314,7 @@ def build_checkpoint_metadata(
         int
         | None
     ) = None,
+    postdraw_key: str = "exact",
 ) -> StrategyCheckpointMetadata:
     (
         bet_sizing_mode,
@@ -294,7 +331,9 @@ def build_checkpoint_metadata(
 
     return StrategyCheckpointMetadata(
         format_version=(
-            CHECKPOINT_FORMAT_VERSION
+            RELATIVE_POSTDRAW_CHECKPOINT_VERSION
+            if postdraw_key == "relative"
+            else CHECKPOINT_FORMAT_VERSION
         ),
         game=CHECKPOINT_GAME,
         created_at_utc=(
@@ -350,6 +389,7 @@ def build_checkpoint_metadata(
         postdraw_bucket_count=(
             postdraw_bucket_count
         ),
+        postdraw_key=postdraw_key,
     )
 
 
@@ -373,7 +413,10 @@ def save_strategy_checkpoint(
 
     payload = {
         "format_version": (
-            CHECKPOINT_FORMAT_VERSION
+            metadata.format_version
+            if metadata.format_version
+            == RELATIVE_POSTDRAW_CHECKPOINT_VERSION
+            else CHECKPOINT_FORMAT_VERSION
         ),
         "metadata": metadata,
         "strategies": strategies,
@@ -586,8 +629,9 @@ def _upgrade_metadata(
     *,
     payload_version: int,
 ) -> StrategyCheckpointMetadata:
-    if payload_version == (
-        CHECKPOINT_FORMAT_VERSION
+    if payload_version in (
+        CHECKPOINT_FORMAT_VERSION,
+        RELATIVE_POSTDRAW_CHECKPOINT_VERSION,
     ):
         return metadata
 
