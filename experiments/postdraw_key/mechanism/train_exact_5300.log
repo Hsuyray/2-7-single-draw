@@ -1,0 +1,86 @@
+Training started:
+  iterations: 5,300
+  stack: 20.0
+  abstraction: bucket
+  traversal: external_sampling
+  average mode: simple
+  iteration weighting: uniform
+  draw action sampling: 4
+  strategy export: average
+  postdraw key: exact
+  bet sizing: full
+  pot fractions: (0.2, 0.33, 0.5, 0.66, 0.9, 1.0, 1.25)
+  include all-in: True
+  draw action setting: auto
+  resolved draw actions: full
+  max draw: 5
+  seed: 42
+  seed mode: sequential
+  batch size: 100
+  min free memory (GB): 2.0
+  checkpoint every N batches: 53
+  max RSS (GB): disabled
+
+  starting free memory: 15.36 GB
+
+Batch 1: completed_iterations=100, CFR_nodes=14,763, batch_seconds=15.6, elapsed_total=15.6s, free_memory=15.34GB
+Batch 2: completed_iterations=200, CFR_nodes=29,334, batch_seconds=15.7, elapsed_total=31.3s, free_memory=15.32GB
+Batch 3: completed_iterations=300, CFR_nodes=43,578, batch_seconds=16.5, elapsed_total=47.8s, free_memory=15.29GB
+Batch 4: completed_iterations=400, CFR_nodes=56,694, batch_seconds=15.0, elapsed_total=62.8s, free_memory=15.28GB
+Batch 5: completed_iterations=500, CFR_nodes=69,214, batch_seconds=14.2, elapsed_total=76.9s, free_memory=15.26GB
+Batch 6: completed_iterations=600, CFR_nodes=80,970, batch_seconds=14.1, elapsed_total=91.0s, free_memory=15.25GB
+Batch 7: completed_iterations=700, CFR_nodes=92,541, batch_seconds=13.9, elapsed_total=104.9s, free_memory=15.23GB
+Batch 8: completed_iterations=800, CFR_nodes=104,046, batch_seconds=14.7, elapsed_total=119.6s, free_memory=15.21GB
+Batch 9: completed_iterations=900, CFR_nodes=115,542, batch_seconds=14.6, elapsed_total=134.2s, free_memory=15.20GB
+Batch 10: completed_iterations=1,000, CFR_nodes=126,518, batch_seconds=13.6, elapsed_total=147.8s, free_memory=15.18GB
+Batch 11: completed_iterations=1,100, CFR_nodes=136,924, batch_seconds=14.3, elapsed_total=162.1s, free_memory=15.17GB
+Batch 12: completed_iterations=1,200, CFR_nodes=148,157, batch_seconds=15.2, elapsed_total=177.2s, free_memory=15.16GB
+Batch 13: completed_iterations=1,300, CFR_nodes=157,965, batch_seconds=16.7, elapsed_total=194.0s, free_memory=15.15GB
+Batch 14: completed_iterations=1,400, CFR_nodes=167,975, batch_seconds=15.5, elapsed_total=209.5s, free_memory=15.14GB
+Batch 15: completed_iterations=1,500, CFR_nodes=178,224, batch_seconds=15.9, elapsed_total=225.4s, free_memory=15.12GB
+Batch 16: completed_iterations=1,600, CFR_nodes=189,206, batch_seconds=18.2, elapsed_total=243.7s, free_memory=15.11GB
+Batch 17: completed_iterations=1,700, CFR_nodes=198,135, batch_seconds=14.8, elapsed_total=258.4s, free_memory=15.09GB
+Batch 18: completed_iterations=1,800, CFR_nodes=207,880, batch_seconds=17.0, elapsed_total=275.4s, free_memory=15.08GB
+Batch 19: completed_iterations=1,900, CFR_nodes=217,640, batch_seconds=15.9, elapsed_total=291.3s, free_memory=15.07GB
+Batch 20: completed_iterations=2,000, CFR_nodes=227,528, batch_seconds=16.3, elapsed_total=307.7s, free_memory=15.06GB
+Batch 21: completed_iterations=2,100, CFR_nodes=237,413, batch_seconds=15.7, elapsed_total=323.4s, free_memory=15.05GB
+Batch 22: completed_iterations=2,200, CFR_nodes=246,543, batch_seconds=15.8, elapsed_total=339.2s, free_memory=15.03GB
+Batch 23: completed_iterations=2,300, CFR_nodes=256,550, batch_seconds=16.2, elapsed_total=355.4s, free_memory=15.02GB
+Batch 24: completed_iterations=2,400, CFR_nodes=265,208, batch_seconds=14.5, elapsed_total=369.9s, free_memory=15.01GB
+Batch 25: completed_iterations=2,500, CFR_nodes=273,021, batch_seconds=14.1, elapsed_total=384.0s, free_memory=15.00GB
+Batch 26: completed_iterations=2,600, CFR_nodes=281,602, batch_seconds=14.5, elapsed_total=398.6s, free_memory=14.99GB
+Batch 27: completed_iterations=2,700, CFR_nodes=290,458, batch_seconds=15.9, elapsed_total=414.5s, free_memory=14.98GB
+Batch 28: completed_iterations=2,800, CFR_nodes=299,316, batch_seconds=16.0, elapsed_total=430.5s, free_memory=14.97GB
+Batch 29: completed_iterations=2,900, CFR_nodes=307,414, batch_seconds=16.5, elapsed_total=447.0s, free_memory=14.96GB
+Batch 30: completed_iterations=3,000, CFR_nodes=315,503, batch_seconds=15.0, elapsed_total=462.0s, free_memory=14.95GB
+Batch 31: completed_iterations=3,100, CFR_nodes=323,500, batch_seconds=15.1, elapsed_total=477.1s, free_memory=14.94GB
+Batch 32: completed_iterations=3,200, CFR_nodes=331,092, batch_seconds=15.6, elapsed_total=492.8s, free_memory=14.92GB
+Batch 33: completed_iterations=3,300, CFR_nodes=338,220, batch_seconds=14.5, elapsed_total=507.2s, free_memory=14.92GB
+Batch 34: completed_iterations=3,400, CFR_nodes=345,534, batch_seconds=15.0, elapsed_total=522.2s, free_memory=14.91GB
+Batch 35: completed_iterations=3,500, CFR_nodes=353,397, batch_seconds=15.2, elapsed_total=537.5s, free_memory=14.88GB
+Batch 36: completed_iterations=3,600, CFR_nodes=360,477, batch_seconds=13.9, elapsed_total=551.4s, free_memory=14.88GB
+Batch 37: completed_iterations=3,700, CFR_nodes=368,445, batch_seconds=15.4, elapsed_total=566.8s, free_memory=14.87GB
+Batch 38: completed_iterations=3,800, CFR_nodes=376,704, batch_seconds=17.0, elapsed_total=583.8s, free_memory=14.86GB
+Batch 39: completed_iterations=3,900, CFR_nodes=384,271, batch_seconds=15.2, elapsed_total=599.0s, free_memory=14.85GB
+Batch 40: completed_iterations=4,000, CFR_nodes=392,120, batch_seconds=15.6, elapsed_total=614.6s, free_memory=14.84GB
+Batch 41: completed_iterations=4,100, CFR_nodes=399,639, batch_seconds=15.7, elapsed_total=630.3s, free_memory=14.83GB
+Batch 42: completed_iterations=4,200, CFR_nodes=406,220, batch_seconds=14.1, elapsed_total=644.4s, free_memory=14.82GB
+Batch 43: completed_iterations=4,300, CFR_nodes=412,558, batch_seconds=14.2, elapsed_total=658.6s, free_memory=14.81GB
+Batch 44: completed_iterations=4,400, CFR_nodes=419,426, batch_seconds=14.8, elapsed_total=673.4s, free_memory=14.80GB
+Batch 45: completed_iterations=4,500, CFR_nodes=425,911, batch_seconds=14.9, elapsed_total=688.3s, free_memory=14.79GB
+Batch 46: completed_iterations=4,600, CFR_nodes=432,364, batch_seconds=14.3, elapsed_total=702.5s, free_memory=14.79GB
+Batch 47: completed_iterations=4,700, CFR_nodes=438,623, batch_seconds=15.2, elapsed_total=717.7s, free_memory=14.77GB
+Batch 48: completed_iterations=4,800, CFR_nodes=445,355, batch_seconds=15.1, elapsed_total=732.8s, free_memory=14.77GB
+Batch 49: completed_iterations=4,900, CFR_nodes=451,841, batch_seconds=15.6, elapsed_total=748.4s, free_memory=14.76GB
+Batch 50: completed_iterations=5,000, CFR_nodes=458,111, batch_seconds=14.9, elapsed_total=763.3s, free_memory=14.75GB
+Batch 51: completed_iterations=5,100, CFR_nodes=464,218, batch_seconds=15.8, elapsed_total=779.2s, free_memory=14.75GB
+Batch 52: completed_iterations=5,200, CFR_nodes=470,464, batch_seconds=14.9, elapsed_total=794.1s, free_memory=14.74GB
+Batch 53: completed_iterations=5,300, CFR_nodes=476,134, batch_seconds=15.7, elapsed_total=809.8s, free_memory=14.73GB
+  Saved checkpoint (5,300 iterations) to /home/user/2-7-single-draw/experiments/postdraw_key/mechanism/exact_5300.chk.gz
+
+Training completed
+:
+  iterations: 5,300
+  CFR nodes: 476,134
+  final free memory: 14.66 GB
+  checkpoint: /home/user/2-7-single-draw/experiments/postdraw_key/mechanism/exact_5300.chk.gz
