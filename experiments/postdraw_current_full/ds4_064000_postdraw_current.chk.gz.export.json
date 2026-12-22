@@ -1,0 +1,11 @@
+{
+  "state": "solutions\\hu_d5_full_bucket_s20_e70s_ds4\\training.state.gz",
+  "output": "experiments\\postdraw_current_full\\ds4_064000_postdraw_current.chk.gz",
+  "iterations": 64000,
+  "strategy_export": "postdraw_current",
+  "threshold": Infinity,
+  "information_sets": 1602603,
+  "nodes_replaced": 1244848,
+  "verified_average_against": "solutions\\hu_d5_full_bucket_s20_e70s_ds4\\strategy_064000.chk.gz",
+  "seconds": 276.5
+}
