@@ -1,0 +1,32 @@
+{
+  "experiments/postdraw_key/rel.state.gz": {
+    "iterations": 16000,
+    "postdraw_key": "relative",
+    "phases": {
+      "draw": {
+        "info_sets": 145164,
+        "regret_updates_median": 1.0,
+        "regret_updates_mean": 1.3058816235430273,
+        "share_below_3": 0.8773662891626023,
+        "regret_updates_visit_weighted_median": 2.0,
+        "visits_total": 563510
+      },
+      "postdraw_betting": {
+        "info_sets": 240416,
+        "regret_updates_median": 1.0,
+        "regret_updates_mean": 4.480774990017303,
+        "share_below_3": 0.6765523093304938,
+        "regret_updates_visit_weighted_median": 18.0,
+        "visits_total": 4599117
+      },
+      "predraw_betting": {
+        "info_sets": 51855,
+        "regret_updates_median": 1,
+        "regret_updates_mean": 2.3187156494070003,
+        "share_below_3": 0.7906084273454826,
+        "regret_updates_visit_weighted_median": 5.0,
+        "visits_total": 350362
+      }
+    }
+  }
+}

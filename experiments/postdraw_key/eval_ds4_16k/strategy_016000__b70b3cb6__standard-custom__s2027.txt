@@ -1,0 +1,36 @@
+========================================================================
+CHECKPOINT EVALUATION
+========================================================================
+  checkpoint: strategy_016000.chk.gz
+  sha256: b70b3cb615bcf5e2908b9fa7f0da61476aa1145b1dc2350dad6a818c76dcc920
+  format v3, 16,000 iterations, 908,799 strategies
+  abstraction=bucket max_draw=5 draw_action_mode=full bet_sizing=policy [0.2, 0.33, 0.5, 0.66, 0.9, 1.0, 1.25]
+  preset=standard seed=2027 overridden=-
+
+SBR PROXY (2 repeats/seat, 1,000 response deals, 1,000 validation deals, <= 3 sweeps, grouping coarse)
+  seat_0: mean gain +3.5391 sd 0.2783 [+3.3423, +3.7359]
+  seat_1: mean gain +4.1447 sd 0.9744 [+3.4557, +4.8337]
+  mean over seats: +3.8419 ± 0.4429 (se over repeats)
+  per-run gain se (validation noise): 0.6166..0.6647
+  responder validation decisions from fallback: 0.70%..1.65%
+  proxy only; NOT exploitability
+
+BASELINES (duplicate, 5,000 deal pairs)
+  vs uniform       +1.7914 ± 0.1255 chips/deal (profile coverage 94.36%)
+  vs call_station  +0.2428 ± 0.1417 chips/deal (profile coverage 79.62%)
+
+current-vs-average: unavailable (checkpoint has no regrets)
+
+GATES v2: INCOMPLETE
+  H1  MISSING  No NaN, inf, negative or non-normalized stored strategy
+  H2  MISSING  Stored action sets equal the rebuilt legal actions at every played state
+  H3  PASS     Every simulated deal is zero-sum
+  H4  EXTERNAL Same checkpoint and arguments give an identical report
+  Q1  MISSING  Self-play coverage (button 0): overall >= 97%, every phase >= 95%
+  Q2  MISSING  Deals with any missing decision <= 10%
+  Q3  MISSING  Played decisions using a near-uniform stored strategy, every phase <= 10%
+  Q4  PASS     Does not lose to any fixed opponent (utility >= -2 SE). Necessary for equilibrium; the winning margin is information only
+  Q5  N/A      Does not lose to the previous compatible checkpoint (utility >= -2 SE)
+  Q6  FAIL     SBR exploitability lower bound: mean gain - 2 SE <= 0.2 chips/deal (can only reject)
+
+TIMING  load_s=38.7  sbr_s=19001.1  baselines_s=254.9  peak_rss_gb=1.506
