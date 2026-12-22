@@ -654,3 +654,14 @@ Mechanism run, two trainers differing only in the key (`max_draw=5`, bucket, `fu
 - **Confirmed:** the mechanism rule (≥ 3× regret updates) passes. **Evidence:** head-to-head and strength sensitivity favour relative at 3k. **Caveat:** at 3k the exact key misses 47% of postdraw decisions (uniform fallback), so part of the h2h gain is coverage and may shrink with training; relative costs ~1.8× per iteration; SBR not measured. Laptop 16k vs ds4 16k (and vs ds4 32k at equal time) queued in `docs/PENDING_RUNS.md`.
 - Equal-time check: exact 5,300 iterations (relative 3k's 863 s ≈ exact 5,090 iterations under the same concurrent load; solo 810 s; 476,134 nodes). Postdraw coverage 68.6%, near-uniform when played 18.1 / 40.7 / 70.1% (relative 23.5 / 50.3 / 23.2%); vs uniform +1.22, vs call_station +0.14. Head-to-head relative 3k vs exact 5,300: **+0.90 ± 0.14**. **Evidence:** the extra time is not the main source of the gain; exact's 31% missing postdraw nodes still confound it (laptop 16k separates them).
 
+
+## Relative postdraw key, laptop 16k (B3, day81, in progress)
+
+Training `--postdraw-key relative`, otherwise ds4 settings (seed 42, sequential), 16,000 iterations: 18,521 s (ds4 16k 10,294 s; 1.80×), 437,435 nodes (ds4 16k 908,799), peak RSS 1.95 GB.
+
+Baseline ds4 16k (no report before): SBR seed 2027 +3.84 ± 0.44 (seats +3.54 / +4.14), seed 2028 +3.05 ± 0.93 (seats +2.44 / +3.66), pooled 3.45; vs uniform +1.79 ± 0.13, vs call_station +0.24 ± 0.14; SBR ~19,000-19,700 s per seed, peak RSS 1.5 GB. Bucket diagnostic (b0 / pair+): BTN facing a raise folds 0.21 / 0.47; BB first-to-act raises 0.88 / 0.81.
+
+Ablation on ds4 64k (18,716 postdraw public nodes, 1,244,848 info sets): types 23.63× / 13.93×; size classes 7.54× / **5.32×** (full 4k: 3.08×); classes + legal set 4.68× / 3.34×; slots + legal + aggressor 1.89× / 1.68×. **Confirmed:** the info-set merge approaches the public-node merge as training fills each node.
+
+Relative 16k evaluation still pending (`docs/PENDING_RUNS.md`).
+
