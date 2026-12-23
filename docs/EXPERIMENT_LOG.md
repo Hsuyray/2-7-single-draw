@@ -655,7 +655,7 @@ Mechanism run, two trainers differing only in the key (`max_draw=5`, bucket, `fu
 - Equal-time check: exact 5,300 iterations (relative 3k's 863 s ≈ exact 5,090 iterations under the same concurrent load; solo 810 s; 476,134 nodes). Postdraw coverage 68.6%, near-uniform when played 18.1 / 40.7 / 70.1% (relative 23.5 / 50.3 / 23.2%); vs uniform +1.22, vs call_station +0.14. Head-to-head relative 3k vs exact 5,300: **+0.90 ± 0.14**. **Evidence:** the extra time is not the main source of the gain; exact's 31% missing postdraw nodes still confound it (laptop 16k separates them).
 
 
-## Relative postdraw key, laptop 16k (B3, day81, in progress)
+## Relative postdraw key, laptop 16k (B3, day81)
 
 Training `--postdraw-key relative`, otherwise ds4 settings (seed 42, sequential), 16,000 iterations: 18,521 s (ds4 16k 10,294 s; 1.80×), 437,435 nodes (ds4 16k 908,799), peak RSS 1.95 GB.
 
@@ -663,5 +663,13 @@ Baseline ds4 16k (no report before): SBR seed 2027 +3.84 ± 0.44 (seats +3.54 / 
 
 Ablation on ds4 64k (18,716 postdraw public nodes, 1,244,848 info sets): types 23.63× / 13.93×; size classes 7.54× / **5.32×** (full 4k: 3.08×); classes + legal set 4.68× / 3.34×; slots + legal + aggressor 1.89× / 1.68×. **Confirmed:** the info-set merge approaches the public-node merge as training fills each node.
 
-Relative 16k evaluation still pending (`docs/PENDING_RUNS.md`).
+Relative 16k evaluation (A2 `standard`, seed 2027; SBR also seed 2028; 4,271 postdraw public nodes, 240,416 postdraw info sets):
+
+- Postdraw regret updates mean 4.48, visit-weighted median 18 (draw 1.31 / 2, predraw 2.32 / 5).
+- Coverage 95.63% (predraw 96.68, draw 91.73, postdraw 98.73%); near-uniform when played 8.5 / 21.7 / 7.0%; deals with any miss 14.5%; action-space mismatches 0; gates FAIL Q1 (draw), Q2, Q3 (draw), Q6. Peak RSS 2.36 GB.
+- SBR seed 2027 +4.70 ± 0.29 (seats 4.41 / 5.00), seed 2028 +4.55 ± 0.56 (4.21 / 4.89); pooled **4.63** vs ds4 16k 3.45 (**+1.18**; +0.86 / +1.50 per seed). SBR ~22,000-24,000 s per seed.
+- vs uniform +3.00 ± 0.13 (ds4 16k +1.79); vs call_station +0.35 ± 0.15 (+0.24).
+- Head-to-head vs ds4 16k **+1.35 ± 0.15**; vs ds4 32k (23,374 s of training vs 18,521 s) +1.18 ± 0.15.
+- Bucket diagnostic (b0 / pair+): BTN facing a raise folds 0.01 / 0.32 (ds4 16k 0.21 / 0.47); BB first-to-act raises 0.89 / 0.82 (0.88 / 0.81; uniform over the 9-action menu is 0.89).
+- **Verdict (pre-registered rules, proposal section 7):** mechanism, head-to-head and baselines pass; strength sensitivity half passes (folds yes, BB lead no); **SBR fails (+1.18 > ~1)**, so the relative key is **not adopted as the default**; the option stays. **Evidence:** much stronger against a fixed solver-like opponent, more exploitable by a best response that sees exact sizes and stacks (the risk listed in proposal section 4). **Hypothesis:** the leak is the coarse size classes / SPR bands; SBR has no per-phase breakdown, so unconfirmed.
 
