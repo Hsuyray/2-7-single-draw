@@ -1,0 +1,294 @@
+{
+  "checkpoint": {
+    "metadata": {
+      "abstraction": "bucket",
+      "bet_all_in_threshold": 0.9,
+      "bet_chip_increment": 0.1,
+      "bet_include_all_in": true,
+      "bet_pot_fractions": [
+        0.2,
+        0.33,
+        0.5,
+        0.66,
+        0.9,
+        1.0,
+        1.25
+      ],
+      "bet_sizing_mode": "policy",
+      "big_blind": 2.0,
+      "big_blind_ante": 1.5,
+      "completed_iterations": 16000,
+      "created_at_utc": "2026-12-21T12:52:42.691622+00:00",
+      "draw_action_mode": "full",
+      "format_version": 4,
+      "game": "2-7-single-draw",
+      "max_draw": 5,
+      "player_count": 2,
+      "postdraw_bucket_count": 128,
+      "postdraw_key": "relative",
+      "raise_sizes": null,
+      "small_blind": 1.0,
+      "starting_stack": 20.0,
+      "starting_stacks": null,
+      "traversal_mode": "external_sampling"
+    },
+    "name": "rel_016000.chk.gz",
+    "sha256": "dcd4bfba049337980e6c2726c3728cc44c457b3ddc821032971f5bc6b3c19462",
+    "size_bytes": 8629116,
+    "strategy_count": 437435
+  },
+  "current_vs_average": {
+    "available": false,
+    "reason": "Checkpoints store the average strategy only (no regrets), so the current strategy cannot be reconstructed. Use the distance to a previous checkpoint and the SBR proxy instead."
+  },
+  "environment": {
+    "git_commit": "d3d19b18b9fcf61774c607d8f60ad79425109264",
+    "platform": "Windows-11-10.0.26300-SP0",
+    "python": "3.12.9"
+  },
+  "gates": {
+    "benchmark_run": true,
+    "gates": [
+      {
+        "description": "No NaN, inf, negative or non-normalized stored strategy",
+        "id": "H1",
+        "kind": "hard",
+        "status": "missing"
+      },
+      {
+        "description": "Stored action sets equal the rebuilt legal actions at every played state",
+        "id": "H2",
+        "kind": "hard",
+        "status": "missing"
+      },
+      {
+        "description": "Every simulated deal is zero-sum",
+        "id": "H3",
+        "kind": "hard",
+        "status": "missing"
+      },
+      {
+        "description": "Same checkpoint and arguments give an identical report",
+        "detail": "checked by evaluate_checkpoint --compare on two runs",
+        "id": "H4",
+        "kind": "hard",
+        "status": "external"
+      },
+      {
+        "description": "Self-play coverage (button 0): overall >= 97%, every phase >= 95%",
+        "id": "Q1",
+        "kind": "quality",
+        "status": "missing"
+      },
+      {
+        "description": "Deals with any missing decision <= 10%",
+        "id": "Q2",
+        "kind": "quality",
+        "status": "missing"
+      },
+      {
+        "description": "Played decisions using a near-uniform stored strategy, every phase <= 10%",
+        "id": "Q3",
+        "kind": "quality",
+        "status": "missing"
+      },
+      {
+        "description": "Does not lose to any fixed opponent (utility >= -2 SE). Necessary for equilibrium; the winning margin is information only",
+        "id": "Q4",
+        "kind": "quality",
+        "status": "missing"
+      },
+      {
+        "description": "Does not lose to the previous compatible checkpoint (utility >= -2 SE)",
+        "detail": "no --previous given",
+        "id": "Q5",
+        "kind": "quality",
+        "status": "n/a"
+      },
+      {
+        "description": "SBR exploitability lower bound: mean gain - 2 SE <= 0.2 chips/deal (can only reject)",
+        "id": "Q6",
+        "kind": "quality",
+        "status": "fail",
+        "threshold": "<= 0.2",
+        "value": {
+          "lower_bound": 3.2275294438125486,
+          "mean_gain": 4.548512499999999,
+          "runs": 4,
+          "standard_error": 0.6604915280937254
+        }
+      }
+    ],
+    "gates_version": 2,
+    "note": null,
+    "verdict": "INCOMPLETE"
+  },
+  "parameters": {
+    "button1_deals": 2000,
+    "deals": 20000,
+    "match_deal_pairs": 5000,
+    "overridden": [],
+    "preset": "standard",
+    "sbr_grouping": "coarse",
+    "sbr_repeats": 2,
+    "sbr_response_deals": 1000,
+    "sbr_sweeps": 3,
+    "sbr_validation_deals": 1000,
+    "sections": [
+      "sbr"
+    ],
+    "seed": 2028,
+    "top": 25
+  },
+  "report_version": 2,
+  "sbr": {
+    "gain_by_seat": {
+      "seat_0": {
+        "count": 2,
+        "max": 4.731849999999998,
+        "mean": 4.209624999999999,
+        "min": 3.687400000000001,
+        "sd": 0.7385376776102872,
+        "standard_error": 0.5222250000000054
+      },
+      "seat_1": {
+        "count": 2,
+        "max": 5.4778,
+        "mean": 4.8873999999999995,
+        "min": 4.296999999999998,
+        "sd": 0.834951687225077,
+        "standard_error": 0.5903999999999968
+      }
+    },
+    "grouping": "coarse",
+    "max_sweeps": 3,
+    "mean_seat_gain": {
+      "count": 2,
+      "max": 5.104824999999999,
+      "mean": 4.548512499999999,
+      "min": 3.9921999999999995,
+      "sd": 0.786744682417682,
+      "standard_error": 0.5563125
+    },
+    "note": "Lower-bound proxy, not exact exploitability. Gain = held-out response value minus held-out profile value for the responder seat. grouping 'coarse' learns one action per (seat, public node, coarse hand class) and plays the profile elsewhere; 'none' is the original per-state SBR, which is sample-starved (A2_DESIGN 11-12).",
+    "repeats": 2,
+    "response_deals": 1000,
+    "runs": {
+      "seat_0": [
+        {
+          "baseline_standard_error": 0.4655657503058593,
+          "baseline_value": -0.3231,
+          "changed_actions": 116873,
+          "gain": 3.687400000000001,
+          "gain_standard_error": 0.6506595877562544,
+          "information_states": 116873,
+          "opponent_strategy_coverage": 0.9667556962092531,
+          "policy_seed": 1088144638,
+          "repeat": 0,
+          "response_decisions": 2877,
+          "response_fallback_share": 0.008689607229753215,
+          "response_fallback_tie_decisions": 21,
+          "response_first_deck_seed": 2894843861,
+          "response_value": 3.364300000000001,
+          "sweeps_completed": 3
+        },
+        {
+          "baseline_standard_error": 0.46462295690385563,
+          "baseline_value": -1.5578999999999978,
+          "changed_actions": 116225,
+          "gain": 4.731849999999998,
+          "gain_standard_error": 0.634439273113486,
+          "information_states": 116225,
+          "opponent_strategy_coverage": 0.9675188174598374,
+          "policy_seed": 364415386,
+          "repeat": 1,
+          "response_decisions": 2501,
+          "response_fallback_share": 0.009996001599360257,
+          "response_fallback_tie_decisions": 25,
+          "response_first_deck_seed": 2975433989,
+          "response_value": 3.1739499999999996,
+          "sweeps_completed": 3
+        }
+      ],
+      "seat_1": [
+        {
+          "baseline_standard_error": 0.4698643076757668,
+          "baseline_value": -2.3522000000000003,
+          "changed_actions": 124534,
+          "gain": 4.296999999999998,
+          "gain_standard_error": 0.6702303333181057,
+          "information_states": 124534,
+          "opponent_strategy_coverage": 0.9332009169832245,
+          "policy_seed": 1572717592,
+          "repeat": 0,
+          "response_decisions": 2500,
+          "response_fallback_share": 0.0204,
+          "response_fallback_tie_decisions": 35,
+          "response_first_deck_seed": 2609090882,
+          "response_value": 1.9447999999999979,
+          "sweeps_completed": 3
+        },
+        {
+          "baseline_standard_error": 0.4760327070046114,
+          "baseline_value": -2.7730000000000015,
+          "changed_actions": 123512,
+          "gain": 5.4778,
+          "gain_standard_error": 0.6866369181870553,
+          "information_states": 123512,
+          "opponent_strategy_coverage": 0.9330786007743419,
+          "policy_seed": 1810487276,
+          "repeat": 1,
+          "response_decisions": 2563,
+          "response_fallback_share": 0.008973858759266484,
+          "response_fallback_tie_decisions": 18,
+          "response_first_deck_seed": 2076239434,
+          "response_value": 2.704799999999999,
+          "sweeps_completed": 3
+        }
+      ]
+    },
+    "validation_deals": 1000,
+    "validation_first_deck_seed": 1748709793
+  },
+  "setup": {
+    "abstraction": "bucket",
+    "assumed_fields": [],
+    "bet_sizing_policy": {
+      "all_in_threshold": 0.9,
+      "chip_increment": 0.1,
+      "include_all_in": true,
+      "pot_fractions": [
+        0.2,
+        0.33,
+        0.5,
+        0.66,
+        0.9,
+        1.0,
+        1.25
+      ]
+    },
+    "draw_action_mode": "full",
+    "game_config": {
+      "big_blind": 2.0,
+      "big_blind_ante": 1.5,
+      "player_count": 2,
+      "small_blind": 1.0,
+      "starting_stack": 20.0,
+      "starting_stacks": null
+    },
+    "max_draw": 5,
+    "postdraw_key": "relative",
+    "raise_sizes": null
+  },
+  "timing": {
+    "load_s": 21.48169359995518,
+    "peak_rss_gb": 1.367,
+    "sbr_runs_s": {
+      "seat0_repeat0": 5844.067554899957,
+      "seat0_repeat1": 5886.845268199919,
+      "seat1_repeat0": 7064.28349349997,
+      "seat1_repeat1": 3471.48633590003
+    },
+    "sbr_s": 22266.69435669994
+  }
+}

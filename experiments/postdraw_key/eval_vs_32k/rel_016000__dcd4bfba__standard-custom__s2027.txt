@@ -1,0 +1,51 @@
+========================================================================
+CHECKPOINT EVALUATION
+========================================================================
+  checkpoint: rel_016000.chk.gz
+  sha256: dcd4bfba049337980e6c2726c3728cc44c457b3ddc821032971f5bc6b3c19462
+  format v4, 16,000 iterations, 437,435 strategies
+  abstraction=bucket max_draw=5 draw_action_mode=full bet_sizing=policy [0.2, 0.33, 0.5, 0.66, 0.9, 1.0, 1.25]
+  preset=standard seed=2027 overridden=-
+
+COVERAGE (self-play, 20,000 deals, button 0)
+  overall: 95.63% (se 0.07%, 92,313/96,536)
+  predraw_betting    96.68% (50,345/52,072)  near-uniform when played: 8.48%
+  draw               91.73% (25,316/27,598)  near-uniform when played: 21.72%
+  postdraw_betting   98.73% (16,652/16,866)  near-uniform when played: 6.96%
+  deals with any miss: 14.46%; first miss by phase: predraw_betting=1,390, draw=1,397, postdraw_betting=104
+  action-space mismatches: 0
+  self-play seat 0: +0.9927 ± 0.1099 chips/deal; max zero-sum error 7.11e-15
+  top missing public nodes:
+       460  pot=4.5 bet=2  (root)
+        89  pot=23.5 bet=20  pre: s0 raise 20
+        78  pot=40 bet=20  pre: s0 raise 20, s1 call
+        75  pot=12.4 bet=8.9  pre: s0 raise 8.9
+        71  pot=8.3 bet=4.8  pre: s0 raise 4.8
+        69  pot=5.5 bet=2  pre: s0 call
+        51  pot=28.9 bet=18.5  pre: s0 raise 8.9, s1 raise 18.5
+        51  pot=10.5 bet=7  pre: s0 raise 7
+        51  pot=11 bet=7.5  pre: s0 raise 7.5
+        49  pot=9.1 bet=5.6  pre: s0 raise 5.6
+
+PREVIOUS: strategy_032000.chk.gz
+  visit-weighted L1: 0.9639128858045236
+  predraw_betting   weighted=0.848729494865765 median=1.3877787807814457e-16 shared=43,610
+  draw              weighted=1.1991709014157677 median=0.0 shared=98,807
+  postdraw_betting  weighted=None median=None shared=0
+  head-to-head: +1.1833 ± 0.1452 chips/deal for the current checkpoint
+
+current-vs-average: unavailable (checkpoint has no regrets)
+
+GATES v2: INCOMPLETE
+  H1  MISSING  No NaN, inf, negative or non-normalized stored strategy
+  H2  PASS     Stored action sets equal the rebuilt legal actions at every played state
+  H3  PASS     Every simulated deal is zero-sum
+  H4  EXTERNAL Same checkpoint and arguments give an identical report
+  Q1  FAIL     Self-play coverage (button 0): overall >= 97%, every phase >= 95%  failing: draw
+  Q2  FAIL     Deals with any missing decision <= 10%
+  Q3  FAIL     Played decisions using a near-uniform stored strategy, every phase <= 10%  failing: draw
+  Q4  MISSING  Does not lose to any fixed opponent (utility >= -2 SE). Necessary for equilibrium; the winning margin is information only
+  Q5  PASS     Does not lose to the previous compatible checkpoint (utility >= -2 SE)
+  Q6  MISSING  SBR exploitability lower bound: mean gain - 2 SE <= 0.2 chips/deal (can only reject)
+
+TIMING  load_s=18.0  coverage_s=178.0  previous_load_s=53.7  previous_s=105.8  peak_rss_gb=2.876
