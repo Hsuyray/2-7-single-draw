@@ -218,3 +218,11 @@ predraw / 換牌的覆蓋率和接近均勻比例兩邊一樣(差異只在 postd
 - **要小心:** SBR 是下界，同一個 checkpoint 換 seed 會差約 1;這次兩個 seed 方向一致，差距約 3 SE(每邊 8 次的平均),比較像是真的。
 
 **更正(day81):上面的 SBR 數字無效。** 確認的 bug(第一階段的 SBR 接法):回應者那一方在「照 profile 打」時(基準 baseline,以及回應沒學到時的 fallback)用精確 key 查 relative checkpoint,postdraw 全部查不到，變成均勻亂打。所以 baseline 被壓低，增益(= 回應值 − baseline)被灌水。證據：在 3k relative checkpoint 上同一批牌,baseline 兩個座位相加 −2.83(應該是 0;exact checkpoint 是 0.000);16k 的 8 次 SBR,baseline 平均 −1.63(ds4 16k 是 +0.13),但回應值平均反而比較低(2.99 vs 3.57)。SBR 條件的判定要等修好後重跑;exact checkpoint 不受影響。
+
+**修正(day81):** `SampledBestResponse` 的回應者照 profile 打時(baseline、沒學到的 fallback、學習時沒學到節點的值)改成用 profile 自己的 key 和選單動作(`_profile_step`);回應者學最佳回應仍用精確 key 和精確動作。選單動作常常不在精確動作集合裡(隨機 3,000 局:1,920 個 postdraw 節點有 2,730 個選單動作對不到),所以不能直接對應，要在選單空間裡打。
+
+- exact checkpoint 不受影響：固定 seed 的小 SBR 修正前後數字完全相同。
+- 3k relative:同一批牌兩個座位的 baseline 相加從 −2.83 變成 0.000。
+- 測試:`tests/test_regression_fixed_bugs.py` 新增 2 個(修正前會失敗);全部 995 個通過。
+- 雲端小 SBR(300 回應局、1,500 驗證局、2 輪、每座位 1 次，雜訊約 ±0.5):relative 3k 平均 1.58、exact 3k 2.70、exact 5,300(同時間)1.73。relative 沒有變差。只是小樣本，判定以筆電 16k 重跑為準(`docs/PENDING_RUNS.md`)。
+

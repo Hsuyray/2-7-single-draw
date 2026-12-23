@@ -14,6 +14,11 @@ Regression tests for two previously fixed bugs.
    most one player was neither folded nor all-in, even if that
    player still owed chips: a player facing an all-in never got
    to call or fold. See section 3 at the bottom of this file.
+
+4. (day81) solver/best_response.py let the SBR responder play the
+   profile with the exact key on relative-postdraw-key checkpoints,
+   so its baseline and fallback play were uniform in postdraw. See
+   "Bug 5" at the bottom of this file.
 """
 
 from types import SimpleNamespace
@@ -411,3 +416,71 @@ def test_normal_raise_still_allows_reraise() -> None:
 
     assert game.acting_seat == 1
     assert ActionType.RAISE in _action_types(game)
+
+
+# Bug 5 (day81): on a relative-postdraw-key checkpoint, SampledBestResponse
+# let the responder seat play the profile (held-out baseline, unlearned
+# fallback) with the exact key, so every postdraw lookup missed and it played
+# uniform: the baseline was not profile-vs-profile and the gain was inflated.
+
+
+def _relative_sbr_pair(tmp_path):
+    from solver.best_response import SampledBestResponse
+    from solver.checkpoint_evaluation import (
+        SBR_GROUPINGS,
+        make_deal_factory,
+        setup_from_metadata,
+    )
+    from solver.strategy_checkpoint import load_strategy_checkpoint
+    from tests.test_postdraw_abstraction import trained
+
+    trainer, _ = trained("relative", iterations=200)
+    loaded = load_strategy_checkpoint(
+        trainer.save_checkpoint(tmp_path / "relative.chk.gz"))
+    setup = setup_from_metadata(loaded.metadata)
+    assert setup.postdraw_key == "relative"
+
+    def make(seat):
+        return SampledBestResponse(
+            strategy_index=loaded.strategy_index,
+            abstraction=setup.abstraction,
+            responder_seat=seat,
+            max_draw=setup.max_draw,
+            raise_sizes=setup.raise_sizes,
+            bet_sizing_policy=setup.bet_sizing_policy,
+            draw_action_mode=setup.draw_action_mode,
+            random_seed=11,
+            response_grouping=SBR_GROUPINGS["coarse"],
+            postdraw_key=setup.postdraw_key,
+        )
+
+    def factory():
+        return make_deal_factory(setup.game_config, first_deck_seed=777)
+
+    return make, factory
+
+
+def test_relative_key_sbr_baseline_is_profile_self_play(tmp_path) -> None:
+    from copy import deepcopy
+
+    make, factory = _relative_sbr_pair(tmp_path)
+    values = []
+    for seat in (0, 1):
+        sbr = make(seat)
+        deals = factory()
+        values.append(sum(
+            sbr._sample_profile_rollout(deepcopy(deals()))
+            for _ in range(300)
+        ))
+    # Same deals, same sampling seed: profile vs itself from either seat.
+    assert values[0] + values[1] == pytest.approx(0.0, abs=1e-9)
+
+
+def test_relative_key_sbr_runs_and_learns(tmp_path) -> None:
+    make, factory = _relative_sbr_pair(tmp_path)
+    result = make(0).optimize(
+        factory(), deals=30, max_sweeps=1,
+        validation_game_factory=factory(), validation_deals=60)
+    for value in (result.baseline_value, result.response_value,
+                  result.improvement):
+        assert value == value and abs(value) < 50

@@ -14,6 +14,9 @@ from solver.legal_actions import (
     DrawActionMode,
     SolverAction,
 )
+from solver.postdraw_abstraction import (
+    uses_relative_key,
+)
 from solver.single_draw_game import (
     GamePhase,
     SingleDrawGame,
@@ -890,6 +893,40 @@ class SampledBestResponse:
         if (
             chosen_action
             not in actions
+            and self._plays_profile_differently(
+                game
+            )
+        ):
+            # Unlearned under the relative postdraw key:
+            # the response plays the profile in the
+            # profile's own key and action space (its menu
+            # actions need not be among the exact actions
+            # above), so one profile action is played on.
+            profile_game, _ = self._profile_step(
+                game,
+                sample=(
+                    self.response_grouping
+                    is not None
+                ),
+            )
+
+            return (
+                self._sampled_response_traversal(
+                    game=profile_game,
+                    policy=policy,
+                    action_sums=action_sums,
+                    action_counts=(
+                        action_counts
+                    ),
+                    legal_actions_by_state=(
+                        legal_actions_by_state
+                    ),
+                )
+            )
+
+        if (
+            chosen_action
+            not in actions
         ):
             strategy = (
                 self.strategy_index
@@ -943,53 +980,12 @@ class SampledBestResponse:
                     "no acting player."
                 )
 
-            actions = (
-                self._solver_actions(
-                    game
-                )
-            )
-
-            state = (
-                InformationState.from_game(
-                    game,
-                    observer_seat=(
-                        acting_seat
-                    ),
-                    abstraction=(
-                        self.abstraction
-                    ),
-                    postdraw_key=(
-                        self._postdraw_key_for(
-                            acting_seat
-                        )
-                    ),
-                )
-            )
-
-            strategy = (
-                self._normalized_strategy(
-                    actions=actions,
-                    strategy=(
-                        self.strategy_index
-                        .strategy_for_state(
-                            state
-                        )
-                    ),
-                )
-            )
-
-            action = (
-                self._sample_action(
-                    actions=actions,
-                    strategy=strategy,
-                )
-            )
-
-            game = (
-                self._apply_action(
-                    game=game,
-                    action=action,
-                )
+            # Both seats play the profile, each with the
+            # profile's own key and actions (the responder's
+            # exact view would miss relative postdraw states).
+            game, _ = self._profile_step(
+                game,
+                sample=True,
             )
 
         return terminal_utility(
@@ -1054,6 +1050,31 @@ class SampledBestResponse:
                         )
                     )
                 )
+
+                if (
+                    action
+                    not in actions
+                    and self._plays_profile_differently(
+                        game
+                    )
+                ):
+                    # Fallback under the relative postdraw
+                    # key: play the profile in its own key and
+                    # action space.
+                    game, tied = self._profile_step(
+                        game,
+                        sample=(
+                            self.response_grouping
+                            is not None
+                        ),
+                    )
+
+                    self._response_fallback_decisions += 1
+
+                    if tied:
+                        self._response_fallback_ties += 1
+
+                    continue
 
                 if (
                     action
@@ -1324,6 +1345,76 @@ class SampledBestResponse:
                 return action
 
         return actions[-1]
+
+    def _plays_profile_differently(
+        self,
+        game: SingleDrawGame,
+    ) -> bool:
+        """
+        True where the profile's own key and actions differ from the
+        responder's exact view: postdraw under the relative key.
+        """
+        return uses_relative_key(
+            game,
+            self.postdraw_key,
+        )
+
+    def _profile_step(
+        self,
+        game: SingleDrawGame,
+        *,
+        sample: bool,
+    ) -> tuple[SingleDrawGame, bool]:
+        """
+        One decision of the profile itself at the acting seat, in the
+        profile's own key and action space: a sampled action (sample) or
+        the highest-probability one. Returns the next game and whether
+        the stored strategy was a tie (or missing) at the top.
+        """
+        acting_seat = game.acting_seat
+        helper = self._opponent_action_helper
+        actions = helper._solver_actions(game)
+
+        if not actions:
+            raise RuntimeError(
+                "Non-terminal game has "
+                "no legal solver actions."
+            )
+
+        state = InformationState.from_game(
+            game,
+            observer_seat=acting_seat,
+            abstraction=self.abstraction,
+            postdraw_key=self.postdraw_key,
+        )
+        strategy = self.strategy_index.strategy_for_state(state)
+
+        if sample:
+            action = self._sample_action(
+                actions=actions,
+                strategy=self._normalized_strategy(
+                    actions=actions,
+                    strategy=strategy,
+                ),
+            )
+        else:
+            action = self._highest_probability_action(
+                actions=actions,
+                strategy=strategy,
+            )
+
+        tied = self._is_tied_fallback(
+            actions=actions,
+            strategy=strategy,
+        )
+
+        return (
+            helper._apply_action(
+                game=game,
+                action=action,
+            ),
+            tied,
+        )
 
     def _postdraw_key_for(
         self,
