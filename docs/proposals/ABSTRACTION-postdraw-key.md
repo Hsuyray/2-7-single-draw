@@ -216,3 +216,5 @@ predraw / 換牌的覆蓋率和接近均勻比例兩邊一樣(差異只在 postd
 - **證據:** 同時對打大勝、對固定對手也較好，但 SBR(找最佳回應)比較高。這正是第 4 節預先寫下的風險：抽象變粗，可被針對的空間變大。SBR 的回應者用精確動作和精確 key,可以利用相對 key 看不到的差別(例如同一尺寸級別裡不同的下注、同一 SPR 分檔裡不同的籌碼深度)。
 - **假設(未驗證):** 漏洞主要在 postdraw,來自尺寸級別或 SPR 分檔太粗。也可能在 predraw / 換牌:相對 key 只改 postdraw,但 predraw / 換牌的策略是在新的 postdraw 值上學的。SBR 報告沒有按階段分的增益，現在分不出是哪一種。
 - **要小心:** SBR 是下界，同一個 checkpoint 換 seed 會差約 1;這次兩個 seed 方向一致，差距約 3 SE(每邊 8 次的平均),比較像是真的。
+
+**更正(day81):上面的 SBR 數字無效。** 確認的 bug(第一階段的 SBR 接法):回應者那一方在「照 profile 打」時(基準 baseline,以及回應沒學到時的 fallback)用精確 key 查 relative checkpoint,postdraw 全部查不到，變成均勻亂打。所以 baseline 被壓低，增益(= 回應值 − baseline)被灌水。證據：在 3k relative checkpoint 上同一批牌,baseline 兩個座位相加 −2.83(應該是 0;exact checkpoint 是 0.000);16k 的 8 次 SBR,baseline 平均 −1.63(ds4 16k 是 +0.13),但回應值平均反而比較低(2.99 vs 3.57)。SBR 條件的判定要等修好後重跑;exact checkpoint 不受影響。
