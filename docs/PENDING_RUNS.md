@@ -2,19 +2,11 @@
 
 雲端 session 寫好程式、但需要在筆電上跑的東西，依順序列在這裡。跑完一項就刪掉那一項，並把結果檔 commit 進去。
 
-最後更新:day81(SBR bug 修正後重跑 relative 16k 的 SBR)。
+最後更新:day82(relative 16k SBR 重跑完)。
 
 ## 1. 可以跑
 
-**B3:relative 16k 的 SBR 重跑**(SBR bug 已修,day81;`docs/proposals/ABSTRACTION-postdraw-key.md` 第 11 節)。先 `git pull`。ds4 16k 不用重跑(exact 不受影響)。兩個可以開兩個視窗同時跑:
-
-| # | 指令 | 時間 / 記憶體(估計) | 目的 |
-|---|---|---|---|
-| 1 | `python -m scripts.evaluate_checkpoint experiments/postdraw_key/rel_016000.chk.gz --sections sbr --out-dir experiments/postdraw_key/sbr_fixed_2027` | 約 6-7 h / 約 1.5 GB | SBR seed 2027(修正後) |
-| 2 | `python -m scripts.evaluate_checkpoint experiments/postdraw_key/rel_016000.chk.gz --seed 2028 --sections sbr --out-dir experiments/postdraw_key/sbr_fixed_2028` | 約 6-7 h / 約 1.5 GB | SBR seed 2028(修正後) |
-
-判定(預先定好的):兩個 seed 合併，和 ds4 16k 的 3.45 比，不能變差超過約 1。跑完把輸出貼給我並 commit `.json` / `.txt`。
-
+(B3 relative 16k 的 SBR 重跑已完成,day82。請把這次的 `experiments/postdraw_key/sbr_fixed_2027/`、`sbr_fixed_2028/` 檔案 commit 進去，取代 83480c8 裡前一次(舊程式)的版本。)
 
 ## 2. 可以跑(選擇性)
 
