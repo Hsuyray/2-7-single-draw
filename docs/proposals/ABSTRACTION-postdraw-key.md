@@ -241,3 +241,10 @@ predraw / 換牌的覆蓋率和接近均勻比例兩邊一樣(差異只在 postd
 - **判定:** 只剩「BB 先手下注率拉開」這半條沒過。照預先寫的「任一條不過 → 不採用」,字面上不採用;要不要因為這半條改判，由使用者決定(不事後放寬規則)。
 - **證據:** 其他幾條都大幅通過;BB 先手在兩個 checkpoint 都一樣不看牌力，這個問題相對 key 沒有改善，也沒有變差。BTN 面對過牌時有拉開(b0 0.97 / 對子 0.84,ds4 0.78 / 0.72)。
 
+**決定(day82,使用者):採用。** 雖然強度條件只過一半(BB 先手沒拉開),使用者決定採用 `--postdraw-key relative`。和之前採用的做法一樣(simple averaging、換牌抽樣):程式的預設仍是 `exact`(固定 seed 的結果不變),「採用」是指之後的正式訓練(C1 solution)用 `--postdraw-key relative`。BB 先手不看牌力是另一個獨立問題，之後另外處理。
+
+還沒做(採用後需要的):
+1. C1 solution library 支援 `postdraw_key`(manifest 的 abstraction 欄位、`solve_library`),才能用它訓練正式 solution。
+2. 第二階段：查詢 API 和 range 工具接上相對 key(使用者才查得到 v4 checkpoint 的 postdraw)。
+3. `evaluate_checkpoint` 在開始時就記錄 git commit(這次 `sbr_fixed_*` 的混淆就是因為寫報告時才讀)。
+
