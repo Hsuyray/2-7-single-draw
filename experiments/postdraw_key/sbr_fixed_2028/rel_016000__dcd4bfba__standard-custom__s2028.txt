@@ -8,11 +8,11 @@ CHECKPOINT EVALUATION
   preset=standard seed=2028 overridden=-
 
 SBR PROXY (2 repeats/seat, 1,000 response deals, 1,000 validation deals, <= 3 sweeps, grouping coarse)
-  seat_0: mean gain +4.2096 sd 0.7385 [+3.6874, +4.7318]
-  seat_1: mean gain +4.8874 sd 0.8350 [+4.2970, +5.4778]
-  mean over seats: +4.5485 ± 0.5563 (se over repeats)
-  per-run gain se (validation noise): 0.6344..0.6866
-  responder validation decisions from fallback: 0.87%..2.04%
+  seat_0: mean gain +2.9140 sd 0.0453 [+2.8820, +2.9461]
+  seat_1: mean gain +3.6476 sd 0.9217 [+2.9959, +4.2993]
+  mean over seats: +3.2808 ± 0.3419 (se over repeats)
+  per-run gain se (validation noise): 0.6442..0.6649
+  responder validation decisions from fallback: 0.77%..1.54%
   proxy only; NOT exploitability
 
 current-vs-average: unavailable (checkpoint has no regrets)
@@ -29,4 +29,4 @@ GATES v2: INCOMPLETE
   Q5  N/A      Does not lose to the previous compatible checkpoint (utility >= -2 SE)
   Q6  FAIL     SBR exploitability lower bound: mean gain - 2 SE <= 0.2 chips/deal (can only reject)
 
-TIMING  load_s=16.5  sbr_s=24332.4  peak_rss_gb=1.376
+TIMING  load_s=9.8  sbr_s=16487.8  peak_rss_gb=1.399

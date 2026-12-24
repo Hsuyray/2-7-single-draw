@@ -42,7 +42,7 @@
     "reason": "Checkpoints store the average strategy only (no regrets), so the current strategy cannot be reconstructed. Use the distance to a previous checkpoint and the SBR proxy instead."
   },
   "environment": {
-    "git_commit": "4f89f75f50c3e158abeeefa868584bcd94187144",
+    "git_commit": "83480c890678b157c246aabe62e68e049d93d629",
     "platform": "Windows-11-10.0.26300-SP0",
     "python": "3.12.9"
   },
@@ -112,10 +112,10 @@
         "status": "fail",
         "threshold": "<= 0.2",
         "value": {
-          "lower_bound": 3.430606873479866,
-          "mean_gain": 4.702187499999999,
+          "lower_bound": 1.6529182116773597,
+          "mean_gain": 2.9896749999999983,
           "runs": 4,
-          "standard_error": 0.6357903132600666
+          "standard_error": 0.6683783941613193
         }
       }
     ],
@@ -145,30 +145,30 @@
     "gain_by_seat": {
       "seat_0": {
         "count": 2,
-        "max": 5.188699999999998,
-        "mean": 4.409349999999998,
-        "min": 3.629999999999999,
-        "sd": 1.102167339835471,
-        "standard_error": 0.7793500000000019
+        "max": 3.335899999999998,
+        "mean": 2.530649999999997,
+        "min": 1.725399999999996,
+        "sd": 1.138795471100936,
+        "standard_error": 0.8052500000000007
       },
       "seat_1": {
         "count": 2,
-        "max": 5.2002999999999995,
-        "mean": 4.995025,
-        "min": 4.7897500000000015,
-        "sd": 0.29030268901613565,
-        "standard_error": 0.20527500000001248
+        "max": 3.8172999999999995,
+        "mean": 3.4486999999999997,
+        "min": 3.0801,
+        "sd": 0.5212791190907226,
+        "standard_error": 0.36860000000000037
       }
     },
     "grouping": "coarse",
     "max_sweeps": 3,
     "mean_seat_gain": {
       "count": 2,
-      "max": 4.989224999999999,
-      "mean": 4.702187499999999,
-      "min": 4.415149999999999,
-      "sd": 0.40593232540966767,
-      "standard_error": 0.2870375000000068
+      "max": 3.207999999999999,
+      "mean": 2.9896749999999983,
+      "min": 2.7713499999999978,
+      "sd": 0.30875817600510674,
+      "standard_error": 0.21832500000000382
     },
     "note": "Lower-bound proxy, not exact exploitability. Gain = held-out response value minus held-out profile value for the responder seat. grouping 'coarse' learns one action per (seat, public node, coarse hand class) and plays the profile elsewhere; 'none' is the original per-state SBR, which is sample-starved (A2_DESIGN 11-12).",
     "repeats": 2,
@@ -176,73 +176,73 @@
     "runs": {
       "seat_0": [
         {
-          "baseline_standard_error": 0.4681348089058421,
-          "baseline_value": -0.25330000000000036,
-          "changed_actions": 116183,
-          "gain": 3.629999999999999,
-          "gain_standard_error": 0.6211675854140885,
-          "information_states": 116183,
-          "opponent_strategy_coverage": 0.967250608378049,
+          "baseline_standard_error": 0.4854986394717588,
+          "baseline_value": 2.0100000000000016,
+          "changed_actions": 118677,
+          "gain": 1.725399999999996,
+          "gain_standard_error": 0.67672152830161,
+          "information_states": 118677,
+          "opponent_strategy_coverage": 0.9652400687674103,
           "policy_seed": 2013936138,
           "repeat": 0,
-          "response_decisions": 2821,
-          "response_fallback_share": 0.012761432116270826,
-          "response_fallback_tie_decisions": 32,
+          "response_decisions": 2590,
+          "response_fallback_share": 0.010810810810810811,
+          "response_fallback_tie_decisions": 26,
           "response_first_deck_seed": 2413011771,
-          "response_value": 3.3766999999999987,
+          "response_value": 3.7353999999999976,
           "sweeps_completed": 3
         },
         {
-          "baseline_standard_error": 0.47781590731293294,
-          "baseline_value": -0.7974,
-          "changed_actions": 116844,
-          "gain": 5.188699999999998,
-          "gain_standard_error": 0.6357378586610485,
-          "information_states": 116844,
-          "opponent_strategy_coverage": 0.9663258653485722,
+          "baseline_standard_error": 0.48849913609541395,
+          "baseline_value": 0.9112000000000002,
+          "changed_actions": 120439,
+          "gain": 3.335899999999998,
+          "gain_standard_error": 0.6629636052845823,
+          "information_states": 120439,
+          "opponent_strategy_coverage": 0.9637244277168534,
           "policy_seed": 1088867861,
           "repeat": 1,
-          "response_decisions": 2304,
-          "response_fallback_share": 0.009114583333333334,
-          "response_fallback_tie_decisions": 20,
+          "response_decisions": 2654,
+          "response_fallback_share": 0.013187641296156745,
+          "response_fallback_tie_decisions": 31,
           "response_first_deck_seed": 1705444815,
-          "response_value": 4.391299999999998,
+          "response_value": 4.247099999999998,
           "sweeps_completed": 3
         }
       ],
       "seat_1": [
         {
-          "baseline_standard_error": 0.4744750350322649,
-          "baseline_value": -2.4613,
-          "changed_actions": 122227,
-          "gain": 5.2002999999999995,
-          "gain_standard_error": 0.640005341186108,
-          "information_states": 122227,
-          "opponent_strategy_coverage": 0.9330949273765741,
+          "baseline_standard_error": 0.49617547711882537,
+          "baseline_value": -1.2449000000000008,
+          "changed_actions": 129594,
+          "gain": 3.8172999999999995,
+          "gain_standard_error": 0.6656534122012554,
+          "information_states": 129594,
+          "opponent_strategy_coverage": 0.9304253606266836,
           "policy_seed": 196826116,
           "repeat": 0,
-          "response_decisions": 2496,
-          "response_fallback_share": 0.011217948717948718,
-          "response_fallback_tie_decisions": 19,
+          "response_decisions": 2519,
+          "response_fallback_share": 0.013100436681222707,
+          "response_fallback_tie_decisions": 25,
           "response_first_deck_seed": 3044649421,
-          "response_value": 2.7389999999999994,
+          "response_value": 2.5723999999999987,
           "sweeps_completed": 3
         },
         {
-          "baseline_standard_error": 0.47519046788711033,
-          "baseline_value": -2.528900000000001,
-          "changed_actions": 125360,
-          "gain": 4.7897500000000015,
-          "gain_standard_error": 0.6462504677790215,
-          "information_states": 125360,
-          "opponent_strategy_coverage": 0.933204253809881,
+          "baseline_standard_error": 0.4990586694122399,
+          "baseline_value": -1.5102000000000002,
+          "changed_actions": 128896,
+          "gain": 3.0801,
+          "gain_standard_error": 0.6681750308578294,
+          "information_states": 128896,
+          "opponent_strategy_coverage": 0.933089893754202,
           "policy_seed": 552741942,
           "repeat": 1,
-          "response_decisions": 2499,
-          "response_fallback_share": 0.007202881152460984,
-          "response_fallback_tie_decisions": 16,
+          "response_decisions": 2752,
+          "response_fallback_share": 0.017805232558139535,
+          "response_fallback_tie_decisions": 28,
           "response_first_deck_seed": 2057928573,
-          "response_value": 2.26085,
+          "response_value": 1.5698999999999994,
           "sweeps_completed": 3
         }
       ]
@@ -281,14 +281,14 @@
     "raise_sizes": null
   },
   "timing": {
-    "load_s": 14.770264499937184,
-    "peak_rss_gb": 1.372,
+    "load_s": 12.694603399955668,
+    "peak_rss_gb": 1.4,
     "sbr_runs_s": {
-      "seat0_repeat0": 5145.161932899966,
-      "seat0_repeat1": 5716.118417400052,
-      "seat1_repeat0": 6412.79517659999,
-      "seat1_repeat1": 7025.8907556999475
+      "seat0_repeat0": 2989.8719399999827,
+      "seat0_repeat1": 4115.93289549998,
+      "seat1_repeat0": 4660.2917262000265,
+      "seat1_repeat1": 4633.600053700036
     },
-    "sbr_s": 24299.97425930004
+    "sbr_s": 16399.69997419999
   }
 }
