@@ -384,3 +384,12 @@ python -m scripts.solve_library evaluate hu_d5_full_bucket_s20 32000
   - 原本判停的 2.5 / 2.4 / 2.35(SE 0.1)現在是「continue: SBR too noisy」,這是預期的行為改變。
 - 對 `solutions/manifest.json` 的 `hu_d5_full_bucket_s20_e70`:現在的建議是「continue」(day73 是誤判的「stop」)。
 - 第 2 點(低雜訊指標)還沒做：評估紀錄裡只存了 SBR 的摘要，要加均勻比例欄位才能用。
+
+### 8.13 解庫支援 postdraw key(day82)
+
+relative postdraw key 已採用(day82,`docs/proposals/ABSTRACTION-postdraw-key.md`),解庫現在可以用它訓練：
+
+- `solve_library add ... --postdraw-key {exact,relative}`(預設 `exact`),存在 manifest 的 `abstraction.postdraw_key`。
+- `training_argv` 會傳 `--postdraw-key`;day82 以前的項目沒有這個欄位，當作 `exact`(和訓練器預設相同，所以這些項目續跑的結果不變)。
+- `status` 會顯示 `postdraw key`。
+- 測試(`tests/test_solve_library.py`):relative 項目訓練出 v4 checkpoint,並能從 relative 的訓練狀態續跑到下一個里程碑;沒有欄位的舊項目傳 `exact`。既有的「解庫訓練 = 直接訓練」測試(不帶 `--postdraw-key`)仍通過，證明預設路徑結果相同。
