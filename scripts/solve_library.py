@@ -36,6 +36,9 @@ from scripts import save_training_checkpoint  # noqa: E402
 from solver.benchmark_gates import (  # noqa: E402
     evaluate_gates,
 )
+from solver.postdraw_abstraction import (  # noqa: E402
+    POSTDRAW_KEY_MODES,
+)
 from solver.memory_guard import (  # noqa: E402
     DEFAULT_RSS_CHECK_EVERY,
 )
@@ -149,6 +152,10 @@ def parse_args(
     )
     add.add_argument(
         "--draw-action-sampling", type=int, default=0,
+    )
+    add.add_argument(
+        "--postdraw-key", default="exact",
+        choices=POSTDRAW_KEY_MODES,
     )
     add.add_argument(
         "--note", default="",
@@ -270,6 +277,7 @@ def command_add(
         average_mode=args.average_mode,
         iteration_weighting=args.iteration_weighting,
         draw_action_sampling=args.draw_action_sampling,
+        postdraw_key=args.postdraw_key,
         note=args.note,
     )
 
@@ -648,7 +656,9 @@ def format_solution(
             f"weighting "
             f"{abstraction.get('iteration_weighting', 'uniform')}, "
             f"draw sampling "
-            f"{abstraction.get('draw_action_sampling', 0)}; "
+            f"{abstraction.get('draw_action_sampling', 0)}, "
+            f"postdraw key "
+            f"{abstraction.get('postdraw_key', 'exact')}; "
             f"seed {entry['seed']} "
             f"({entry['seed_mode']})"
         ),

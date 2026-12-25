@@ -151,6 +151,7 @@ def new_solution_entry(
     average_mode: str = "reach",
     iteration_weighting: str = "uniform",
     draw_action_sampling: int = 0,
+    postdraw_key: str = "exact",
     note: str = "",
 ) -> dict[str, Any]:
     if stack <= 0:
@@ -191,6 +192,7 @@ def new_solution_entry(
             "average_mode": average_mode,
             "iteration_weighting": iteration_weighting,
             "draw_action_sampling": draw_action_sampling,
+            "postdraw_key": postdraw_key,
         },
         "seed": seed,
         "seed_mode": seed_mode,
@@ -292,6 +294,10 @@ def training_argv(
         # they explore every draw action (0).
         "--draw-action-sampling",
         str(abstraction.get("draw_action_sampling", 0)),
+        # Entries written before day82 have no postdraw_key:
+        # they use the exact postdraw key.
+        "--postdraw-key",
+        abstraction.get("postdraw_key", "exact"),
     ]
 
 

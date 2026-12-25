@@ -360,3 +360,48 @@ def test_release_requires_benchmark_pass_or_allow_fail(
 
     with pytest.raises(SystemExit, match="released"):
         train(manifest)
+
+
+def test_postdraw_key_reaches_the_trainer(tmp_path: Path) -> None:
+    manifest = tmp_path / "solutions" / "manifest.json"
+
+    library(
+        manifest, "add", SOLUTION, *ADD_ARGS,
+        "--postdraw-key", "relative",
+    )
+
+    assert entry(manifest)["abstraction"]["postdraw_key"] == "relative"
+
+    argv = training_argv(entry(manifest))
+
+    assert argv[argv.index("--postdraw-key") + 1] == "relative"
+
+    train(manifest, "--until", "3")
+
+    record = entry(manifest)["checkpoints"][0]
+
+    checkpoint = load_strategy_checkpoint(
+        manifest.parent / record["path"]
+    )
+
+    assert checkpoint.metadata.format_version == 4
+
+    # Resuming from the relative-key training state.
+    train(manifest)
+
+    assert [
+        r["iterations"] for r in entry(manifest)["checkpoints"]
+    ] == [3, 6]
+
+
+def test_entries_without_postdraw_key_train_with_exact() -> None:
+    legacy = new_solution_entry(
+        stack=20, max_draw=1, abstraction="exact",
+        bet_sizing="fast", seed=1, milestones=[1],
+    )
+
+    assert legacy["abstraction"].pop("postdraw_key") == "exact"
+
+    argv = training_argv(legacy)
+
+    assert argv[argv.index("--postdraw-key") + 1] == "exact"
