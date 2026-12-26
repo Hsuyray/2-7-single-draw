@@ -1,0 +1,210 @@
+{
+  "checkpoint": "solutions/hu_d5_full_bucket_s20_e70s_ds4_rel/strategy_032000.chk.gz",
+  "state": "solutions/hu_d5_full_bucket_s20_e70s_ds4_rel/training.state.gz",
+  "iterations": 32000,
+  "deals": 20000,
+  "seed": 2027,
+  "draw_buckets": 2193,
+  "played_multi_action_draw_decisions": 27844,
+  "missing_draw_decisions": 1330,
+  "near_uniform_rate": 0.13557678494469186,
+  "tables": {
+    "draw_order": [
+      {
+        "group": "first",
+        "decision_share": 0.5066082459416751,
+        "near_uniform_rate": 0.09889408762228839,
+        "share_of_near_uniform": 0.3695364238410596
+      },
+      {
+        "group": "second (opp drew 0)",
+        "decision_share": 0.019214193363022554,
+        "near_uniform_rate": 0.44299065420560746,
+        "share_of_near_uniform": 0.06278145695364239
+      },
+      {
+        "group": "second (opp drew 1)",
+        "decision_share": 0.0819207010486999,
+        "near_uniform_rate": 0.20035072336694432,
+        "share_of_near_uniform": 0.12105960264900663
+      },
+      {
+        "group": "second (opp drew 2)",
+        "decision_share": 0.15374946128429823,
+        "near_uniform_rate": 0.12870824573697734,
+        "share_of_near_uniform": 0.14596026490066225
+      },
+      {
+        "group": "second (opp drew 3)",
+        "decision_share": 0.1510558827754633,
+        "near_uniform_rate": 0.1300523062291964,
+        "share_of_near_uniform": 0.14490066225165563
+      },
+      {
+        "group": "second (opp drew 4)",
+        "decision_share": 0.07495331130584686,
+        "near_uniform_rate": 0.2060373742213704,
+        "share_of_near_uniform": 0.11390728476821192
+      },
+      {
+        "group": "second (opp drew 5)",
+        "decision_share": 0.01249820428099411,
+        "near_uniform_rate": 0.4540229885057471,
+        "share_of_near_uniform": 0.04185430463576159
+      }
+    ],
+    "expected_deals_in_bucket": [
+      {
+        "group": "0-5",
+        "decision_share": 0.023703490877747452,
+        "near_uniform_rate": 0.7712121212121212,
+        "share_of_near_uniform": 0.13483443708609272
+      },
+      {
+        "group": "5-20",
+        "decision_share": 0.10695302399080592,
+        "near_uniform_rate": 0.4294828744123573,
+        "share_of_near_uniform": 0.33880794701986755
+      },
+      {
+        "group": "20-100",
+        "decision_share": 0.34520902169228557,
+        "near_uniform_rate": 0.1517894298793175,
+        "share_of_near_uniform": 0.3864900662251656
+      },
+      {
+        "group": "100-500",
+        "decision_share": 0.4184743571325959,
+        "near_uniform_rate": 0.044284243048403706,
+        "share_of_near_uniform": 0.1366887417218543
+      },
+      {
+        "group": ">=500",
+        "decision_share": 0.10566010630656515,
+        "near_uniform_rate": 0.004078857919782461,
+        "share_of_near_uniform": 0.0031788079470198675
+      }
+    ],
+    "public_node_decisions": [
+      {
+        "group": "0-10",
+        "decision_share": 0.02316477517598046,
+        "near_uniform_rate": 0.4511627906976744,
+        "share_of_near_uniform": 0.07708609271523179
+      },
+      {
+        "group": "10-100",
+        "decision_share": 0.21634822582962218,
+        "near_uniform_rate": 0.24684594953519257,
+        "share_of_near_uniform": 0.3939072847682119
+      },
+      {
+        "group": "100-1000",
+        "decision_share": 0.5871642005458986,
+        "near_uniform_rate": 0.10392072909658083,
+        "share_of_near_uniform": 0.45006622516556294
+      },
+      {
+        "group": ">=1000",
+        "decision_share": 0.17332279844849877,
+        "near_uniform_rate": 0.06174886033982594,
+        "share_of_near_uniform": 0.07894039735099338
+      }
+    ],
+    "regret_updates": [
+      {
+        "group": "0",
+        "decision_share": 0.0687401235454676,
+        "near_uniform_rate": 1.0,
+        "share_of_near_uniform": 0.5070198675496689
+      },
+      {
+        "group": "1",
+        "decision_share": 0.09179715558109466,
+        "near_uniform_rate": 0.36932707355242567,
+        "share_of_near_uniform": 0.2500662251655629
+      },
+      {
+        "group": "2",
+        "decision_share": 0.08120241344634392,
+        "near_uniform_rate": 0.17072091994692615,
+        "share_of_near_uniform": 0.10225165562913907
+      },
+      {
+        "group": "3-4",
+        "decision_share": 0.12289900876310875,
+        "near_uniform_rate": 0.08328462887200468,
+        "share_of_near_uniform": 0.07549668874172186
+      },
+      {
+        "group": "5-9",
+        "decision_share": 0.20122827180002872,
+        "near_uniform_rate": 0.032661074424415494,
+        "share_of_near_uniform": 0.04847682119205298
+      },
+      {
+        "group": "10-19",
+        "decision_share": 0.2120025858353685,
+        "near_uniform_rate": 0.008131458580382856,
+        "share_of_near_uniform": 0.01271523178807947
+      },
+      {
+        "group": ">=20",
+        "decision_share": 0.22213044102858784,
+        "near_uniform_rate": 0.002425222312045271,
+        "share_of_near_uniform": 0.003973509933774834
+      }
+    ],
+    "opponent_visits": [
+      {
+        "group": "0",
+        "decision_share": 0.02241057319350668,
+        "near_uniform_rate": 1.0,
+        "share_of_near_uniform": 0.16529801324503313
+      },
+      {
+        "group": "1",
+        "decision_share": 0.04105013647464445,
+        "near_uniform_rate": 0.7331583552055994,
+        "share_of_near_uniform": 0.2219867549668874
+      },
+      {
+        "group": "2",
+        "decision_share": 0.03548340755638558,
+        "near_uniform_rate": 0.6163967611336032,
+        "share_of_near_uniform": 0.16132450331125828
+      },
+      {
+        "group": "3-4",
+        "decision_share": 0.0559546042235311,
+        "near_uniform_rate": 0.417201540436457,
+        "share_of_near_uniform": 0.17218543046357615
+      },
+      {
+        "group": "5-9",
+        "decision_share": 0.11014940382129004,
+        "near_uniform_rate": 0.20345614607107923,
+        "share_of_near_uniform": 0.16529801324503313
+      },
+      {
+        "group": "10-19",
+        "decision_share": 0.14746444476368337,
+        "near_uniform_rate": 0.0752557233317097,
+        "share_of_near_uniform": 0.08185430463576158
+      },
+      {
+        "group": ">=20",
+        "decision_share": 0.5874874299669588,
+        "near_uniform_rate": 0.007396992297346864,
+        "share_of_near_uniform": 0.03205298013245033
+      }
+    ]
+  },
+  "public_draw_nodes_played": 408,
+  "near_uniform_breakdown": {
+    "decisions": 3775,
+    "no_regret_update": 1914,
+    "updated_but_current_still_uniform": 41,
+    "updated_and_current_moved": 1820
+  }
+}
