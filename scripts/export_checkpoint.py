@@ -9,6 +9,8 @@ without training again (`solver/strategy_export.py`):
   training run wrote at the same iteration count.
 - postdraw_current: postdraw betting nodes with fewer than --threshold regret
   updates (default: all) use the current regret-matching strategy.
+- draw_current: draw nodes whose average is still exactly uniform but whose
+  current strategy moved use the current strategy (--threshold ignored).
 
 Also writes <output>.export.json (state, iterations, mode, threshold, nodes
 replaced), because the checkpoint schema (v3) has no field for the mode.

@@ -142,3 +142,46 @@ def test_verify_average_rejects_another_checkpoint(runs):
         "--output", str(runs["dir"] / "unused.chk.gz"),
         "--verify-average", str(runs["other"][0]),
     ]) == 1
+
+
+def test_draw_current_replaces_exactly_uniform_draw_averages(runs):
+    """
+    day83: only draw nodes whose average is still uniform and whose current
+    strategy moved are replaced, by the current strategy.
+    """
+    from solver.checkpoint_evaluation import (
+        NEAR_UNIFORM_TOLERANCE as EVALUATION_TOLERANCE,
+    )
+    from solver.strategy_export import (
+        DRAW_PHASE,
+        NEAR_UNIFORM_TOLERANCE,
+        is_uniform,
+    )
+
+    assert NEAR_UNIFORM_TOLERANCE == EVALUATION_TOLERANCE
+
+    trainer = load_training_state(runs["average"][1]).trainer
+    average = trainer.strategy_index().strategies()
+    index, replaced = export_strategy_index(trainer, "draw_current")
+    exported = index.strategies()
+
+    assert set(exported) == set(average)
+
+    changed = [state for state in average if exported[state] != average[state]]
+
+    assert replaced == len(changed) > 0
+
+    for state in changed:
+        node = trainer.node_store.nodes[state]
+        assert phase_of(state) == DRAW_PHASE
+        assert is_uniform(average[state])
+        assert not is_uniform(exported[state])
+        assert exported[state] == node.current_strategy()
+
+    # Every draw node left on a uniform average has a uniform current too.
+    for state, strategy in exported.items():
+        if phase_of(state) == DRAW_PHASE and len(strategy) > 1:
+            if is_uniform(strategy):
+                assert is_uniform(
+                    trainer.node_store.nodes[state].current_strategy()
+                )
