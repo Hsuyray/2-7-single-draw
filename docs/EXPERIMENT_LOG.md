@@ -681,3 +681,23 @@ Relative 16k evaluation (A2 `standard`, seed 2027; SBR also seed 2028; 4,271 pos
 
 **Decision (day82, user): relative postdraw key adopted** despite the half-failed strength rule (BB first-to-act lead). As with earlier adoptions, the trainer default stays `exact` (fingerprints unchanged); production C1 solutions are to use `--postdraw-key relative`. Follow-ups: solution-library support for `postdraw_key`, query API / range tools (phase 2), recording the git commit at the start of an evaluation.
 
+## C1 `hu_d5_full_bucket_s20_e70s_ds4_rel` 16k / 32k (day82-83, laptop)
+
+Settings: `hu_d5_full_bucket_s20_e70s_ds4` + `--postdraw-key relative` (one variable; seed 42, sequential, `full`, bucket, simple averaging, draw sampling k=4). The 16k milestone reuses the B3 relative 16k state (`experiments/postdraw_key/rel.state.gz`, same settings; resume checks the settings); its library evaluation is bit-identical to the B3 report (SBR +2.9897). 16k → 32k: 21,749 s (partly concurrent with the 16k evaluation), cumulative 40,270 s (ds4 32k: 23,374 s, 1.72×); 574,701 nodes (ds4 32k: 1,242,223); peak RSS 2.74 GB (at the final save).
+
+| 32k | relative | ds4 32k |
+|---|---|---|
+| coverage overall / draw | 97.67% / 95.50% | 97.03% / 95.55% |
+| near-uniform when played (pre / draw / post) | 5.1 / 13.9 / **2.9%** | 5.2 / 13.5 / 22.9% |
+| deals with any miss | 8.31% | |
+| SBR seed 2027 / 2028 / pooled | 2.23 / 2.89 / **2.56** | 2.58 / 3.41 / 3.00 |
+| vs uniform | +3.14 ± 0.13 | +2.11 ± 0.13 |
+| vs call_station | +0.58 ± 0.15 | +0.48 ± 0.14 |
+| gates | FAIL Q3 (draw), Q6 | FAIL Q3 (draw, postdraw), Q6 |
+
+- **Head-to-head relative 32k vs ds4 32k: +1.34 ± 0.15** (same iterations; 16k vs 16k was +1.35).
+- Relative 16k → 32k: SBR pooled 3.14 → 2.56, near-uniform postdraw 7.0 → 2.9%, draw 21.7 → 13.9%, coverage 95.63 → 97.67%. Stopping rule: continue.
+- Strength (`diagnose_postdraw_buckets`): BTN facing a bet folds 0.01 with bucket 0 vs 0.31 with a pair; BB first-to-act lead still does not separate (0.91 b0 vs 0.80 pair; uniform over the 9-action menu 0.89; ds4 64k 0.90 / 0.81).
+- **Evidence:** postdraw is no longer the lagging phase; draw is (only remaining Q3 failure, 13.9%, about the same as ds4 32k: the relative key does not touch draw nodes).
+- Not measured: `count_node_updates` at 32k (results not yet committed); h2h vs ds4 64k (51,180 s, more training time than relative 32k).
+
