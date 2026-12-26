@@ -713,3 +713,24 @@ The draw phase is the only Q3 failure left on the relative-key solution (13.9% n
   - a large (c) share → averaging lag; candidate: current-strategy export for draw nodes with few opponent visits (the `postdraw_current` mechanism);
   - more than a few % (b) → check the draw-sampling estimator for a bug before anything else.
 
+### Laptop result: relative-key solution 32k (day83)
+
+`diagnose_draw_phase` on `hu_d5_full_bucket_s20_e70s_ds4_rel` 32k checkpoint + state, 20,000 deals: 27,844 played multi-action draw decisions, 1,330 missing, near-uniform 13.56% (A2 coverage: 13.85%).
+
+| near-uniform decisions (3,775) | share |
+|---|---|
+| (a) no regret update | 50.7% |
+| (b) updated, current strategy still uniform | 1.1% |
+| (c) updated, current moved, average still uniform | 48.2% |
+
+- By regret updates: nodes with 0-1 updates are 16.1% of draw decisions but 75.7% of the near-uniform ones; with ≥ 5 updates the near-uniform rate is ≤ 3.3%.
+- By opponent visits: 0 visits (stored average uniform by construction) 2.2% of decisions, 16.5% of near-uniform; ≥ 20 visits 58.7% of decisions, 0.7% near-uniform.
+- By bucket rarity (bucket share × 32,000): buckets expected < 20 times are 13.1% of decisions and 47.4% of near-uniform (77% / 43% rates); ≥ 100 times: 52% of decisions, 3.6% rate.
+- By draw order: first drawer 9.9%; second drawer 44-45% when the opponent drew 0 or 5 (3.1% of decisions), 13-21% otherwise.
+- Which buckets are rare (cloud, exact counts; rare = expected < 20 times at 32k): no-pair hands are 47% of hands in only 140 buckets, almost none rare; the rare mass is one pair (46% of rare mass; 380 buckets from rank classes × positions), no-pair 4-flush (15%; 700 buckets for 3% of hands), two pair (14%), trips (11%), one pair 4-flush (7%; 380 buckets). The 4-flush variants alone are 1,125 of the 2,193 buckets for 4.3% of hands.
+
+Reading (rules written before the run):
+- **Evidence:** both mechanisms are about half each. (a) fragmentation: concentrated in rare buckets (pairs, 4-flush variants) and rare second-drawer lines. (c) averaging lag: the regrets moved but every opponent visit came before that, so the average never left uniform.
+- (b) is 1.1% (41 decisions): below the "more than a few %" bug threshold. Not investigated further. A legitimate cause is possible (all sampled discards had equal estimated value).
+- **Hypothesis:** a draw current-strategy export (the `postdraw_current` mechanism applied to draw nodes whose average is still uniform) would remove most of (c), about 6.5 points, taking Q3 draw to about 7%. By construction it lowers the near-uniform metric, so only head-to-head and SBR can show whether play improves. A coarser draw bucket (merging the 4-flush and pair-position variants) targets (a), but it changes the draw key and needs retraining.
+
