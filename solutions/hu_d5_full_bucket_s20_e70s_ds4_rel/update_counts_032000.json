@@ -1,0 +1,32 @@
+{
+  "solutions/hu_d5_full_bucket_s20_e70s_ds4_rel/training.state.gz": {
+    "iterations": 32000,
+    "postdraw_key": "relative",
+    "phases": {
+      "draw": {
+        "info_sets": 206227,
+        "regret_updates_median": 1,
+        "regret_updates_mean": 1.8875123044024302,
+        "share_below_3": 0.8137052859227938,
+        "regret_updates_visit_weighted_median": 4.0,
+        "visits_total": 1164899
+      },
+      "postdraw_betting": {
+        "info_sets": 302060,
+        "regret_updates_median": 2.0,
+        "regret_updates_mean": 7.2673938952525985,
+        "share_below_3": 0.5980136396742369,
+        "regret_updates_visit_weighted_median": 37.0,
+        "visits_total": 9561991
+      },
+      "predraw_betting": {
+        "info_sets": 66414,
+        "regret_updates_median": 1.0,
+        "regret_updates_mean": 3.6367332188996295,
+        "share_below_3": 0.7248923419760894,
+        "regret_updates_visit_weighted_median": 11.0,
+        "visits_total": 696760
+      }
+    }
+  }
+}

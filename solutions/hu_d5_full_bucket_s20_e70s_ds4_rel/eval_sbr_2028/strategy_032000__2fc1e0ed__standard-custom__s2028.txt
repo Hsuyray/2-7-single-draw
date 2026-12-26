@@ -1,0 +1,32 @@
+========================================================================
+CHECKPOINT EVALUATION
+========================================================================
+  checkpoint: strategy_032000.chk.gz
+  sha256: 2fc1e0edfb73294a76c15c42971004e8384d1d3f1383f7c80b09a660cda3f9fd
+  format v4, 32,000 iterations, 574,701 strategies
+  abstraction=bucket max_draw=5 draw_action_mode=full bet_sizing=policy [0.2, 0.33, 0.5, 0.66, 0.9, 1.0, 1.25]
+  preset=standard seed=2028 overridden=-
+
+SBR PROXY (2 repeats/seat, 1,000 response deals, 1,000 validation deals, <= 3 sweeps, grouping coarse)
+  seat_0: mean gain +2.4807 sd 0.1055 [+2.4061, +2.5554]
+  seat_1: mean gain +3.3053 sd 0.3103 [+3.0858, +3.5247]
+  mean over seats: +2.8930 ± 0.0724 (se over repeats)
+  per-run gain se (validation noise): 0.6561..0.6708
+  responder validation decisions from fallback: 1.13%..1.60%
+  proxy only; NOT exploitability
+
+current-vs-average: unavailable (checkpoint has no regrets)
+
+GATES v2: INCOMPLETE
+  H1  MISSING  No NaN, inf, negative or non-normalized stored strategy
+  H2  MISSING  Stored action sets equal the rebuilt legal actions at every played state
+  H3  MISSING  Every simulated deal is zero-sum
+  H4  EXTERNAL Same checkpoint and arguments give an identical report
+  Q1  MISSING  Self-play coverage (button 0): overall >= 97%, every phase >= 95%
+  Q2  MISSING  Deals with any missing decision <= 10%
+  Q3  MISSING  Played decisions using a near-uniform stored strategy, every phase <= 10%
+  Q4  MISSING  Does not lose to any fixed opponent (utility >= -2 SE). Necessary for equilibrium; the winning margin is information only
+  Q5  N/A      Does not lose to the previous compatible checkpoint (utility >= -2 SE)
+  Q6  FAIL     SBR exploitability lower bound: mean gain - 2 SE <= 0.2 chips/deal (can only reject)
+
+TIMING  load_s=14.9  sbr_s=14634.3  peak_rss_gb=1.682

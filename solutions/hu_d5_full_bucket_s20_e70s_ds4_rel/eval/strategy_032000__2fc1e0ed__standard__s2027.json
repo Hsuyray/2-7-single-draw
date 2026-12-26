@@ -1,0 +1,1300 @@
+{
+  "baselines": {
+    "deal_pairs": 5000,
+    "format": "duplicate: each deck played twice with seats swapped; utility is the profile's chips per deal",
+    "opponents": {
+      "call_station": {
+        "deal_pairs": 5000,
+        "first_deck_seed": 1205653720,
+        "max_zero_sum_error": 3.552713678800501e-15,
+        "opponent_coverage": 1.0,
+        "policy_seed": 720892427,
+        "profile_coverage": 0.9380226622741918,
+        "standard_error": 0.14594692624675654,
+        "utility": 0.5774699999999997
+      },
+      "uniform": {
+        "deal_pairs": 5000,
+        "first_deck_seed": 2872474806,
+        "max_zero_sum_error": 7.105427357601002e-15,
+        "opponent_coverage": 1.0,
+        "policy_seed": 1961047217,
+        "profile_coverage": 0.9762283575105288,
+        "standard_error": 0.12734643265793552,
+        "utility": 3.1359799999999804
+      }
+    }
+  },
+  "checkpoint": {
+    "metadata": {
+      "abstraction": "bucket",
+      "bet_all_in_threshold": 0.9,
+      "bet_chip_increment": 0.1,
+      "bet_include_all_in": true,
+      "bet_pot_fractions": [
+        0.2,
+        0.33,
+        0.5,
+        0.66,
+        0.9,
+        1.0,
+        1.25
+      ],
+      "bet_sizing_mode": "policy",
+      "big_blind": 2.0,
+      "big_blind_ante": 1.5,
+      "completed_iterations": 32000,
+      "created_at_utc": "2026-12-25T15:26:23.161138+00:00",
+      "draw_action_mode": "full",
+      "format_version": 4,
+      "game": "2-7-single-draw",
+      "max_draw": 5,
+      "player_count": 2,
+      "postdraw_bucket_count": 128,
+      "postdraw_key": "relative",
+      "raise_sizes": null,
+      "small_blind": 1.0,
+      "starting_stack": 20.0,
+      "starting_stacks": null,
+      "traversal_mode": "external_sampling"
+    },
+    "name": "strategy_032000.chk.gz",
+    "sha256": "2fc1e0edfb73294a76c15c42971004e8384d1d3f1383f7c80b09a660cda3f9fd",
+    "size_bytes": 13303394,
+    "strategy_count": 574701
+  },
+  "coverage": {
+    "action_space_mismatch_examples": [],
+    "action_space_mismatches": 0,
+    "button_seat": 0,
+    "by_phase": {
+      "draw": {
+        "matched": 28160,
+        "missing": 1326,
+        "near_uniform_played": 0.13849431818181818,
+        "rate": 0.9550295055280472,
+        "standard_error": 0.0012068805699530752,
+        "total": 29486
+      },
+      "postdraw_betting": {
+        "matched": 17578,
+        "missing": 88,
+        "near_uniform_played": 0.028842871771532597,
+        "rate": 0.9950186799501868,
+        "standard_error": 0.0005296862837325291,
+        "total": 17666
+      },
+      "predraw_betting": {
+        "matched": 51373,
+        "missing": 900,
+        "near_uniform_played": 0.05055184630058591,
+        "rate": 0.9827826985250512,
+        "standard_error": 0.0005689480070202196,
+        "total": 52273
+      }
+    },
+    "deals": 20000,
+    "distinct_visited_states": 38097,
+    "first_deck_seed": 2850243615,
+    "first_miss": {
+      "by_phase": {
+        "draw": 882,
+        "postdraw_betting": 54,
+        "predraw_betting": 727
+      },
+      "deals_with_miss": 1663,
+      "rate": 0.08315
+    },
+    "near_uniform_played": {
+      "rate": 0.07212365231539167,
+      "standard_error": 0.0008301368535378584,
+      "total": 97111
+    },
+    "overall": {
+      "matched": 97111,
+      "missing": 2314,
+      "rate": 0.9767261755091777,
+      "standard_error": 0.00047815917220021207,
+      "total": 99425
+    },
+    "policy_seed": 654749614,
+    "self_play": {
+      "max_zero_sum_error": 7.105427357601002e-15,
+      "seat_0_standard_error": 0.113244118373389,
+      "seat_0_utility": 0.7604550000000021,
+      "seat_1_standard_error": 0.113244118373389,
+      "seat_1_utility": -0.7604550000000021
+    },
+    "top_missing_hand_keys": [
+      {
+        "count": 9,
+        "hand_key": "DrawHandBucket(rank_classes=(2, 2, 2, 3, 3), rank_multiplicities=(2, 2, 1, 1, 1), pair_classes=(2,), trip_classes=(), quad_classes=(), unique_rank_count=4, flush_risk_positions=(False, False, False, False, False), is_straight=False, is_flush=False)",
+        "phase": "predraw_betting"
+      },
+      {
+        "count": 7,
+        "hand_key": "DrawHandBucket(rank_classes=(0, 1, 3, 3, 3), rank_multiplicities=(1, 1, 2, 2, 1), pair_classes=(3,), trip_classes=(), quad_classes=(), unique_rank_count=4, flush_risk_positions=(False, False, False, False, False), is_straight=False, is_flush=False)",
+        "phase": "draw"
+      },
+      {
+        "count": 7,
+        "hand_key": "DrawHandBucket(rank_classes=(0, 0, 2, 2, 2), rank_multiplicities=(1, 1, 2, 2, 1), pair_classes=(2,), trip_classes=(), quad_classes=(), unique_rank_count=4, flush_risk_positions=(False, False, False, False, False), is_straight=False, is_flush=False)",
+        "phase": "predraw_betting"
+      },
+      {
+        "count": 7,
+        "hand_key": "DrawHandBucket(rank_classes=(0, 1, 1, 4, 5), rank_multiplicities=(1, 1, 1, 1, 1), pair_classes=(), trip_classes=(), quad_classes=(), unique_rank_count=5, flush_risk_positions=(True, False, True, True, True), is_straight=False, is_flush=False)",
+        "phase": "predraw_betting"
+      },
+      {
+        "count": 7,
+        "hand_key": "DrawHandBucket(rank_classes=(0, 1, 2, 2, 4), rank_multiplicities=(1, 1, 1, 1, 1), pair_classes=(), trip_classes=(), quad_classes=(), unique_rank_count=5, flush_risk_positions=(True, True, False, True, True), is_straight=False, is_flush=False)",
+        "phase": "predraw_betting"
+      },
+      {
+        "count": 7,
+        "hand_key": "DrawHandBucket(rank_classes=(1, 2, 2, 3, 4), rank_multiplicities=(1, 1, 1, 1, 1), pair_classes=(), trip_classes=(), quad_classes=(), unique_rank_count=5, flush_risk_positions=(True, True, True, True, False), is_straight=False, is_flush=False)",
+        "phase": "predraw_betting"
+      },
+      {
+        "count": 6,
+        "hand_key": "DrawHandBucket(rank_classes=(1, 1, 1, 3, 3), rank_multiplicities=(1, 2, 2, 1, 1), pair_classes=(1,), trip_classes=(), quad_classes=(), unique_rank_count=4, flush_risk_positions=(False, False, False, False, False), is_straight=False, is_flush=False)",
+        "phase": "draw"
+      },
+      {
+        "count": 6,
+        "hand_key": "DrawHandBucket(rank_classes=(0, 1, 1, 2, 4), rank_multiplicities=(1, 1, 1, 1, 1), pair_classes=(), trip_classes=(), quad_classes=(), unique_rank_count=5, flush_risk_positions=(False, True, True, True, True), is_straight=False, is_flush=False)",
+        "phase": "predraw_betting"
+      },
+      {
+        "count": 6,
+        "hand_key": "DrawHandBucket(rank_classes=(0, 2, 2, 4, 5), rank_multiplicities=(1, 1, 1, 1, 1), pair_classes=(), trip_classes=(), quad_classes=(), unique_rank_count=5, flush_risk_positions=(False, True, True, True, True), is_straight=False, is_flush=False)",
+        "phase": "predraw_betting"
+      },
+      {
+        "count": 6,
+        "hand_key": "DrawHandBucket(rank_classes=(0, 3, 4, 4, 5), rank_multiplicities=(1, 1, 1, 1, 1), pair_classes=(), trip_classes=(), quad_classes=(), unique_rank_count=5, flush_risk_positions=(True, True, False, True, True), is_straight=False, is_flush=False)",
+        "phase": "predraw_betting"
+      },
+      {
+        "count": 6,
+        "hand_key": "DrawHandBucket(rank_classes=(1, 2, 4, 4, 5), rank_multiplicities=(1, 1, 1, 1, 1), pair_classes=(), trip_classes=(), quad_classes=(), unique_rank_count=5, flush_risk_positions=(True, True, True, False, True), is_straight=False, is_flush=False)",
+        "phase": "predraw_betting"
+      },
+      {
+        "count": 5,
+        "hand_key": "DrawHandBucket(rank_classes=(0, 0, 2, 4, 4), rank_multiplicities=(1, 1, 1, 1, 1), pair_classes=(), trip_classes=(), quad_classes=(), unique_rank_count=5, flush_risk_positions=(False, False, False, False, False), is_straight=False, is_flush=False)",
+        "phase": "draw"
+      },
+      {
+        "count": 5,
+        "hand_key": "DrawHandBucket(rank_classes=(0, 1, 2, 3, 5), rank_multiplicities=(1, 1, 1, 1, 1), pair_classes=(), trip_classes=(), quad_classes=(), unique_rank_count=5, flush_risk_positions=(False, True, True, True, True), is_straight=False, is_flush=False)",
+        "phase": "draw"
+      },
+      {
+        "count": 5,
+        "hand_key": "DrawHandBucket(rank_classes=(0, 2, 2, 4, 4), rank_multiplicities=(1, 1, 1, 1, 1), pair_classes=(), trip_classes=(), quad_classes=(), unique_rank_count=5, flush_risk_positions=(False, False, False, False, False), is_straight=False, is_flush=False)",
+        "phase": "draw"
+      },
+      {
+        "count": 5,
+        "hand_key": "DrawHandBucket(rank_classes=(1, 1, 1, 1, 5), rank_multiplicities=(2, 2, 2, 2, 1), pair_classes=(1, 1), trip_classes=(), quad_classes=(), unique_rank_count=3, flush_risk_positions=(False, False, False, False, False), is_straight=False, is_flush=False)",
+        "phase": "draw"
+      },
+      {
+        "count": 5,
+        "hand_key": "DrawHandBucket(rank_classes=(2, 2, 2, 4, 4), rank_multiplicities=(2, 2, 1, 2, 2), pair_classes=(2, 4), trip_classes=(), quad_classes=(), unique_rank_count=3, flush_risk_positions=(False, False, False, False, False), is_straight=False, is_flush=False)",
+        "phase": "draw"
+      },
+      {
+        "count": 5,
+        "hand_key": "DrawHandBucket(rank_classes=(2, 2, 3, 3, 3), rank_multiplicities=(1, 1, 2, 2, 1), pair_classes=(3,), trip_classes=(), quad_classes=(), unique_rank_count=4, flush_risk_positions=(False, False, False, False, False), is_straight=False, is_flush=False)",
+        "phase": "draw"
+      },
+      {
+        "count": 5,
+        "hand_key": "DrawHandBucket(rank_classes=(2, 2, 4, 4, 4), rank_multiplicities=(1, 1, 2, 2, 1), pair_classes=(4,), trip_classes=(), quad_classes=(), unique_rank_count=4, flush_risk_positions=(False, False, False, False, False), is_straight=False, is_flush=False)",
+        "phase": "draw"
+      },
+      {
+        "count": 5,
+        "hand_key": "DrawHandBucket(rank_classes=(3, 4, 4, 5, 5), rank_multiplicities=(1, 1, 1, 1, 1), pair_classes=(), trip_classes=(), quad_classes=(), unique_rank_count=5, flush_risk_positions=(False, False, False, False, False), is_straight=True, is_flush=False)",
+        "phase": "draw"
+      },
+      {
+        "count": 5,
+        "hand_key": "DrawHandBucket(rank_classes=(0, 0, 4, 5, 5), rank_multiplicities=(1, 1, 1, 1, 1), pair_classes=(), trip_classes=(), quad_classes=(), unique_rank_count=5, flush_risk_positions=(True, True, True, False, True), is_straight=False, is_flush=False)",
+        "phase": "predraw_betting"
+      },
+      {
+        "count": 5,
+        "hand_key": "DrawHandBucket(rank_classes=(0, 1, 1, 2, 3), rank_multiplicities=(1, 1, 1, 1, 1), pair_classes=(), trip_classes=(), quad_classes=(), unique_rank_count=5, flush_risk_positions=(True, True, True, False, True), is_straight=False, is_flush=False)",
+        "phase": "predraw_betting"
+      },
+      {
+        "count": 5,
+        "hand_key": "DrawHandBucket(rank_classes=(0, 1, 3, 3, 4), rank_multiplicities=(1, 1, 1, 1, 1), pair_classes=(), trip_classes=(), quad_classes=(), unique_rank_count=5, flush_risk_positions=(True, True, True, False, True), is_straight=False, is_flush=False)",
+        "phase": "predraw_betting"
+      },
+      {
+        "count": 5,
+        "hand_key": "DrawHandBucket(rank_classes=(0, 3, 3, 5, 5), rank_multiplicities=(1, 1, 1, 1, 1), pair_classes=(), trip_classes=(), quad_classes=(), unique_rank_count=5, flush_risk_positions=(True, False, True, True, True), is_straight=False, is_flush=False)",
+        "phase": "predraw_betting"
+      },
+      {
+        "count": 5,
+        "hand_key": "DrawHandBucket(rank_classes=(1, 1, 2, 2, 5), rank_multiplicities=(1, 1, 1, 1, 1), pair_classes=(), trip_classes=(), quad_classes=(), unique_rank_count=5, flush_risk_positions=(True, True, True, True, False), is_straight=False, is_flush=False)",
+        "phase": "predraw_betting"
+      },
+      {
+        "count": 5,
+        "hand_key": "DrawHandBucket(rank_classes=(1, 1, 2, 5, 5), rank_multiplicities=(1, 1, 1, 1, 1), pair_classes=(), trip_classes=(), quad_classes=(), unique_rank_count=5, flush_risk_positions=(True, True, True, True, False), is_straight=False, is_flush=False)",
+        "phase": "predraw_betting"
+      }
+    ],
+    "top_missing_public_nodes": [
+      {
+        "acting_seat": 0,
+        "button_seat": 0,
+        "count": 224,
+        "current_bet": 2.0,
+        "history": "",
+        "history_length": 0,
+        "phase": "predraw_betting",
+        "pot": 4.5
+      },
+      {
+        "acting_seat": 1,
+        "button_seat": 0,
+        "count": 50,
+        "current_bet": 20.0,
+        "history": "pre: s0 raise 20",
+        "history_length": 1,
+        "phase": "predraw_betting",
+        "pot": 23.5
+      },
+      {
+        "acting_seat": 1,
+        "button_seat": 0,
+        "count": 44,
+        "current_bet": 20.0,
+        "history": "pre: s0 raise 20, s1 call",
+        "history_length": 2,
+        "phase": "draw",
+        "pot": 40.0
+      },
+      {
+        "acting_seat": 1,
+        "button_seat": 0,
+        "count": 38,
+        "current_bet": 2.0,
+        "history": "pre: s0 call",
+        "history_length": 1,
+        "phase": "predraw_betting",
+        "pot": 5.5
+      },
+      {
+        "acting_seat": 1,
+        "button_seat": 0,
+        "count": 34,
+        "current_bet": 7.0,
+        "history": "pre: s0 raise 7",
+        "history_length": 1,
+        "phase": "predraw_betting",
+        "pot": 10.5
+      },
+      {
+        "acting_seat": 1,
+        "button_seat": 0,
+        "count": 34,
+        "current_bet": 8.9,
+        "history": "pre: s0 raise 8.9",
+        "history_length": 1,
+        "phase": "predraw_betting",
+        "pot": 12.4
+      },
+      {
+        "acting_seat": 1,
+        "button_seat": 0,
+        "count": 26,
+        "current_bet": 8.9,
+        "history": "pre: s0 raise 8.9, s1 call",
+        "history_length": 2,
+        "phase": "draw",
+        "pot": 19.3
+      },
+      {
+        "acting_seat": 1,
+        "button_seat": 0,
+        "count": 26,
+        "current_bet": 4.8,
+        "history": "pre: s0 raise 4.8",
+        "history_length": 1,
+        "phase": "predraw_betting",
+        "pot": 8.3
+      },
+      {
+        "acting_seat": 1,
+        "button_seat": 0,
+        "count": 25,
+        "current_bet": 18.5,
+        "history": "pre: s0 raise 7, s1 raise 18.5, s0 call",
+        "history_length": 3,
+        "phase": "draw",
+        "pot": 38.5
+      },
+      {
+        "acting_seat": 1,
+        "button_seat": 0,
+        "count": 25,
+        "current_bet": 7.5,
+        "history": "pre: s0 raise 7.5",
+        "history_length": 1,
+        "phase": "predraw_betting",
+        "pot": 11.0
+      },
+      {
+        "acting_seat": 1,
+        "button_seat": 0,
+        "count": 25,
+        "current_bet": 5.6,
+        "history": "pre: s0 raise 5.6",
+        "history_length": 1,
+        "phase": "predraw_betting",
+        "pot": 9.1
+      },
+      {
+        "acting_seat": 1,
+        "button_seat": 0,
+        "count": 24,
+        "current_bet": 15.8,
+        "history": "pre: s0 raise 7.5, s1 raise 15.8, s0 call",
+        "history_length": 3,
+        "phase": "draw",
+        "pot": 33.1
+      },
+      {
+        "acting_seat": 0,
+        "button_seat": 0,
+        "count": 23,
+        "current_bet": 18.5,
+        "history": "pre: s0 raise 7.5, s1 raise 18.5",
+        "history_length": 2,
+        "phase": "predraw_betting",
+        "pot": 27.5
+      },
+      {
+        "acting_seat": 0,
+        "button_seat": 0,
+        "count": 22,
+        "current_bet": 18.5,
+        "history": "pre: s0 raise 8.9, s1 raise 18.5",
+        "history_length": 2,
+        "phase": "predraw_betting",
+        "pot": 28.9
+      },
+      {
+        "acting_seat": 0,
+        "button_seat": 0,
+        "count": 21,
+        "current_bet": 20.0,
+        "history": "pre: s0 raise 20, s1 call | draw: s1 draw 2",
+        "history_length": 3,
+        "phase": "draw",
+        "pot": 40.0
+      },
+      {
+        "acting_seat": 0,
+        "button_seat": 0,
+        "count": 20,
+        "current_bet": 20.0,
+        "history": "pre: s0 raise 20, s1 call | draw: s1 draw 4",
+        "history_length": 3,
+        "phase": "draw",
+        "pot": 40.0
+      },
+      {
+        "acting_seat": 1,
+        "button_seat": 0,
+        "count": 20,
+        "current_bet": 18.5,
+        "history": "pre: s0 raise 8.9, s1 raise 18.5, s0 call",
+        "history_length": 3,
+        "phase": "draw",
+        "pot": 38.5
+      },
+      {
+        "acting_seat": 1,
+        "button_seat": 0,
+        "count": 19,
+        "current_bet": 4.8,
+        "history": "pre: s0 raise 4.8, s1 call",
+        "history_length": 2,
+        "phase": "draw",
+        "pot": 11.100000000000001
+      },
+      {
+        "acting_seat": 0,
+        "button_seat": 0,
+        "count": 19,
+        "current_bet": 18.5,
+        "history": "pre: s0 raise 5.6, s1 raise 18.5",
+        "history_length": 2,
+        "phase": "predraw_betting",
+        "pot": 25.6
+      },
+      {
+        "acting_seat": 1,
+        "button_seat": 0,
+        "count": 17,
+        "current_bet": 7.0,
+        "history": "pre: s0 raise 7, s1 call",
+        "history_length": 2,
+        "phase": "draw",
+        "pot": 15.5
+      },
+      {
+        "acting_seat": 1,
+        "button_seat": 0,
+        "count": 17,
+        "current_bet": 14.8,
+        "history": "pre: s0 raise 7, s1 raise 14.8, s0 call",
+        "history_length": 3,
+        "phase": "draw",
+        "pot": 31.1
+      },
+      {
+        "acting_seat": 0,
+        "button_seat": 0,
+        "count": 17,
+        "current_bet": 18.5,
+        "history": "pre: s0 raise 7, s1 raise 18.5",
+        "history_length": 2,
+        "phase": "predraw_betting",
+        "pot": 27.0
+      },
+      {
+        "acting_seat": 0,
+        "button_seat": 0,
+        "count": 16,
+        "current_bet": 20.0,
+        "history": "pre: s0 raise 20, s1 call | draw: s1 draw 0",
+        "history_length": 3,
+        "phase": "draw",
+        "pot": 40.0
+      },
+      {
+        "acting_seat": 1,
+        "button_seat": 0,
+        "count": 16,
+        "current_bet": 18.5,
+        "history": "pre: s0 call, s1 raise 18.5, s0 call",
+        "history_length": 3,
+        "phase": "draw",
+        "pot": 38.5
+      },
+      {
+        "acting_seat": 0,
+        "button_seat": 0,
+        "count": 15,
+        "current_bet": 20.0,
+        "history": "pre: s0 raise 20, s1 call | draw: s1 draw 3",
+        "history_length": 3,
+        "phase": "draw",
+        "pot": 40.0
+      }
+    ]
+  },
+  "coverage_button_1": {
+    "action_space_mismatch_examples": [],
+    "action_space_mismatches": 0,
+    "button_seat": 1,
+    "by_phase": {
+      "draw": {
+        "matched": 0,
+        "missing": 1742,
+        "near_uniform_played": null,
+        "rate": 0.0,
+        "standard_error": 0.0,
+        "total": 1742
+      },
+      "postdraw_betting": {
+        "matched": 0,
+        "missing": 1295,
+        "near_uniform_played": null,
+        "rate": 0.0,
+        "standard_error": 0.0,
+        "total": 1295
+      },
+      "predraw_betting": {
+        "matched": 0,
+        "missing": 4937,
+        "near_uniform_played": null,
+        "rate": 0.0,
+        "standard_error": 0.0,
+        "total": 4937
+      }
+    },
+    "deals": 2000,
+    "distinct_visited_states": 0,
+    "first_deck_seed": 1053106142,
+    "first_miss": {
+      "by_phase": {
+        "predraw_betting": 2000
+      },
+      "deals_with_miss": 2000,
+      "rate": 1.0
+    },
+    "near_uniform_played": {
+      "rate": null,
+      "standard_error": null,
+      "total": 0
+    },
+    "note": "Training only uses button_seat=0 and PublicNodeKey stores the absolute button seat, so button-1 states are expected to be missing. Diagnostic only; not part of the main coverage.",
+    "overall": {
+      "matched": 0,
+      "missing": 7974,
+      "rate": 0.0,
+      "standard_error": 0.0,
+      "total": 7974
+    },
+    "policy_seed": 863827203,
+    "self_play": {
+      "max_zero_sum_error": 3.552713678800501e-15,
+      "seat_0_standard_error": 0.27076914462987034,
+      "seat_0_utility": 0.5787499999999991,
+      "seat_1_standard_error": 0.27076914462987034,
+      "seat_1_utility": -0.5787499999999991
+    },
+    "top_missing_hand_keys": [
+      {
+        "count": 93,
+        "hand_key": "DrawHandBucket(rank_classes=(0, 1, 3, 4, 5), rank_multiplicities=(1, 1, 1, 1, 1), pair_classes=(), trip_classes=(), quad_classes=(), unique_rank_count=5, flush_risk_positions=(False, False, False, False, False), is_straight=False, is_flush=False)",
+        "phase": "predraw_betting"
+      },
+      {
+        "count": 90,
+        "hand_key": "DrawHandBucket(rank_classes=(1, 2, 3, 4, 5), rank_multiplicities=(1, 1, 1, 1, 1), pair_classes=(), trip_classes=(), quad_classes=(), unique_rank_count=5, flush_risk_positions=(False, False, False, False, False), is_straight=False, is_flush=False)",
+        "phase": "predraw_betting"
+      },
+      {
+        "count": 89,
+        "hand_key": "DrawHandBucket(rank_classes=(0, 1, 2, 3, 5), rank_multiplicities=(1, 1, 1, 1, 1), pair_classes=(), trip_classes=(), quad_classes=(), unique_rank_count=5, flush_risk_positions=(False, False, False, False, False), is_straight=False, is_flush=False)",
+        "phase": "predraw_betting"
+      },
+      {
+        "count": 88,
+        "hand_key": "DrawHandBucket(rank_classes=(0, 1, 2, 4, 5), rank_multiplicities=(1, 1, 1, 1, 1), pair_classes=(), trip_classes=(), quad_classes=(), unique_rank_count=5, flush_risk_positions=(False, False, False, False, False), is_straight=False, is_flush=False)",
+        "phase": "predraw_betting"
+      },
+      {
+        "count": 88,
+        "hand_key": "DrawHandBucket(rank_classes=(0, 2, 3, 4, 5), rank_multiplicities=(1, 1, 1, 1, 1), pair_classes=(), trip_classes=(), quad_classes=(), unique_rank_count=5, flush_risk_positions=(False, False, False, False, False), is_straight=False, is_flush=False)",
+        "phase": "predraw_betting"
+      },
+      {
+        "count": 51,
+        "hand_key": "DrawHandBucket(rank_classes=(0, 1, 2, 5, 5), rank_multiplicities=(1, 1, 1, 1, 1), pair_classes=(), trip_classes=(), quad_classes=(), unique_rank_count=5, flush_risk_positions=(False, False, False, False, False), is_straight=False, is_flush=False)",
+        "phase": "predraw_betting"
+      },
+      {
+        "count": 50,
+        "hand_key": "DrawHandBucket(rank_classes=(0, 1, 2, 3, 4), rank_multiplicities=(1, 1, 1, 1, 1), pair_classes=(), trip_classes=(), quad_classes=(), unique_rank_count=5, flush_risk_positions=(False, False, False, False, False), is_straight=False, is_flush=False)",
+        "phase": "predraw_betting"
+      },
+      {
+        "count": 50,
+        "hand_key": "DrawHandBucket(rank_classes=(0, 2, 4, 5, 5), rank_multiplicities=(1, 1, 1, 1, 1), pair_classes=(), trip_classes=(), quad_classes=(), unique_rank_count=5, flush_risk_positions=(False, False, False, False, False), is_straight=False, is_flush=False)",
+        "phase": "predraw_betting"
+      },
+      {
+        "count": 50,
+        "hand_key": "DrawHandBucket(rank_classes=(0, 3, 4, 5, 5), rank_multiplicities=(1, 1, 1, 1, 1), pair_classes=(), trip_classes=(), quad_classes=(), unique_rank_count=5, flush_risk_positions=(False, False, False, False, False), is_straight=False, is_flush=False)",
+        "phase": "predraw_betting"
+      },
+      {
+        "count": 45,
+        "hand_key": "DrawHandBucket(rank_classes=(0, 1, 3, 5, 5), rank_multiplicities=(1, 1, 1, 1, 1), pair_classes=(), trip_classes=(), quad_classes=(), unique_rank_count=5, flush_risk_positions=(False, False, False, False, False), is_straight=False, is_flush=False)",
+        "phase": "predraw_betting"
+      },
+      {
+        "count": 44,
+        "hand_key": "DrawHandBucket(rank_classes=(1, 3, 4, 5, 5), rank_multiplicities=(1, 1, 1, 1, 1), pair_classes=(), trip_classes=(), quad_classes=(), unique_rank_count=5, flush_risk_positions=(False, False, False, False, False), is_straight=False, is_flush=False)",
+        "phase": "predraw_betting"
+      },
+      {
+        "count": 44,
+        "hand_key": "DrawHandBucket(rank_classes=(2, 3, 4, 5, 5), rank_multiplicities=(1, 1, 1, 1, 1), pair_classes=(), trip_classes=(), quad_classes=(), unique_rank_count=5, flush_risk_positions=(False, False, False, False, False), is_straight=False, is_flush=False)",
+        "phase": "predraw_betting"
+      },
+      {
+        "count": 43,
+        "hand_key": "DrawHandBucket(rank_classes=(0, 1, 4, 5, 5), rank_multiplicities=(1, 1, 1, 1, 1), pair_classes=(), trip_classes=(), quad_classes=(), unique_rank_count=5, flush_risk_positions=(False, False, False, False, False), is_straight=False, is_flush=False)",
+        "phase": "predraw_betting"
+      },
+      {
+        "count": 43,
+        "hand_key": "DrawHandBucket(rank_classes=(1, 2, 4, 5, 5), rank_multiplicities=(1, 1, 1, 1, 1), pair_classes=(), trip_classes=(), quad_classes=(), unique_rank_count=5, flush_risk_positions=(False, False, False, False, False), is_straight=False, is_flush=False)",
+        "phase": "predraw_betting"
+      },
+      {
+        "count": 37,
+        "hand_key": "DrawHandBucket(rank_classes=(0, 2, 3, 4, 5), rank_multiplicities=(1, 1, 1, 1, 1), pair_classes=(), trip_classes=(), quad_classes=(), unique_rank_count=5, flush_risk_positions=(False, False, False, False, False), is_straight=False, is_flush=False)",
+        "phase": "draw"
+      },
+      {
+        "count": 35,
+        "hand_key": "DrawHandBucket(rank_classes=(0, 1, 3, 4, 5), rank_multiplicities=(1, 1, 1, 1, 1), pair_classes=(), trip_classes=(), quad_classes=(), unique_rank_count=5, flush_risk_positions=(False, False, False, False, False), is_straight=False, is_flush=False)",
+        "phase": "draw"
+      },
+      {
+        "count": 35,
+        "hand_key": "DrawHandBucket(rank_classes=(0, 2, 3, 5, 5), rank_multiplicities=(1, 1, 1, 1, 1), pair_classes=(), trip_classes=(), quad_classes=(), unique_rank_count=5, flush_risk_positions=(False, False, False, False, False), is_straight=False, is_flush=False)",
+        "phase": "predraw_betting"
+      },
+      {
+        "count": 33,
+        "hand_key": "DrawHandBucket(rank_classes=(1, 2, 3, 4, 5), rank_multiplicities=(1, 1, 1, 1, 1), pair_classes=(), trip_classes=(), quad_classes=(), unique_rank_count=5, flush_risk_positions=(False, False, False, False, False), is_straight=False, is_flush=False)",
+        "phase": "draw"
+      },
+      {
+        "count": 33,
+        "hand_key": "DrawHandBucket(rank_classes=(1, 2, 3, 5, 5), rank_multiplicities=(1, 1, 1, 1, 1), pair_classes=(), trip_classes=(), quad_classes=(), unique_rank_count=5, flush_risk_positions=(False, False, False, False, False), is_straight=False, is_flush=False)",
+        "phase": "predraw_betting"
+      },
+      {
+        "count": 31,
+        "hand_key": "DrawHandBucket(rank_classes=(0, 1, 2, 4, 5), rank_multiplicities=(1, 1, 1, 1, 1), pair_classes=(), trip_classes=(), quad_classes=(), unique_rank_count=5, flush_risk_positions=(False, False, False, False, False), is_straight=False, is_flush=False)",
+        "phase": "draw"
+      },
+      {
+        "count": 31,
+        "hand_key": "DrawHandBucket(rank_classes=(0, 3, 4, 4, 5), rank_multiplicities=(1, 1, 1, 1, 1), pair_classes=(), trip_classes=(), quad_classes=(), unique_rank_count=5, flush_risk_positions=(False, False, False, False, False), is_straight=False, is_flush=False)",
+        "phase": "predraw_betting"
+      },
+      {
+        "count": 31,
+        "hand_key": "DrawHandBucket(rank_classes=(2, 3, 4, 4, 5), rank_multiplicities=(1, 1, 1, 1, 1), pair_classes=(), trip_classes=(), quad_classes=(), unique_rank_count=5, flush_risk_positions=(False, False, False, False, False), is_straight=False, is_flush=False)",
+        "phase": "predraw_betting"
+      },
+      {
+        "count": 29,
+        "hand_key": "DrawHandBucket(rank_classes=(0, 1, 2, 3, 5), rank_multiplicities=(1, 1, 1, 1, 1), pair_classes=(), trip_classes=(), quad_classes=(), unique_rank_count=5, flush_risk_positions=(False, False, False, False, False), is_straight=False, is_flush=False)",
+        "phase": "draw"
+      },
+      {
+        "count": 29,
+        "hand_key": "DrawHandBucket(rank_classes=(1, 2, 4, 4, 5), rank_multiplicities=(1, 1, 1, 1, 1), pair_classes=(), trip_classes=(), quad_classes=(), unique_rank_count=5, flush_risk_positions=(False, False, False, False, False), is_straight=False, is_flush=False)",
+        "phase": "predraw_betting"
+      },
+      {
+        "count": 28,
+        "hand_key": "DrawHandBucket(rank_classes=(0, 0, 1, 4, 5), rank_multiplicities=(2, 2, 1, 1, 1), pair_classes=(0,), trip_classes=(), quad_classes=(), unique_rank_count=4, flush_risk_positions=(False, False, False, False, False), is_straight=False, is_flush=False)",
+        "phase": "predraw_betting"
+      }
+    ],
+    "top_missing_public_nodes": [
+      {
+        "acting_seat": 1,
+        "button_seat": 1,
+        "count": 2000,
+        "current_bet": 2.0,
+        "history": "",
+        "history_length": 0,
+        "phase": "predraw_betting",
+        "pot": 4.5
+      },
+      {
+        "acting_seat": 0,
+        "button_seat": 1,
+        "count": 259,
+        "current_bet": 7.0,
+        "history": "pre: s1 raise 7",
+        "history_length": 1,
+        "phase": "predraw_betting",
+        "pot": 10.5
+      },
+      {
+        "acting_seat": 0,
+        "button_seat": 1,
+        "count": 258,
+        "current_bet": 2.0,
+        "history": "pre: s1 call",
+        "history_length": 1,
+        "phase": "predraw_betting",
+        "pot": 5.5
+      },
+      {
+        "acting_seat": 0,
+        "button_seat": 1,
+        "count": 254,
+        "current_bet": 5.6,
+        "history": "pre: s1 raise 5.6",
+        "history_length": 1,
+        "phase": "predraw_betting",
+        "pot": 9.1
+      },
+      {
+        "acting_seat": 0,
+        "button_seat": 1,
+        "count": 246,
+        "current_bet": 20.0,
+        "history": "pre: s1 raise 20",
+        "history_length": 1,
+        "phase": "predraw_betting",
+        "pot": 23.5
+      },
+      {
+        "acting_seat": 0,
+        "button_seat": 1,
+        "count": 244,
+        "current_bet": 8.9,
+        "history": "pre: s1 raise 8.9",
+        "history_length": 1,
+        "phase": "predraw_betting",
+        "pot": 12.4
+      },
+      {
+        "acting_seat": 0,
+        "button_seat": 1,
+        "count": 232,
+        "current_bet": 7.5,
+        "history": "pre: s1 raise 7.5",
+        "history_length": 1,
+        "phase": "predraw_betting",
+        "pot": 11.0
+      },
+      {
+        "acting_seat": 0,
+        "button_seat": 1,
+        "count": 231,
+        "current_bet": 4.8,
+        "history": "pre: s1 raise 4.8",
+        "history_length": 1,
+        "phase": "predraw_betting",
+        "pot": 8.3
+      },
+      {
+        "acting_seat": 0,
+        "button_seat": 1,
+        "count": 127,
+        "current_bet": 20.0,
+        "history": "pre: s1 raise 20, s0 call",
+        "history_length": 2,
+        "phase": "draw",
+        "pot": 40.0
+      },
+      {
+        "acting_seat": 0,
+        "button_seat": 1,
+        "count": 85,
+        "current_bet": 8.9,
+        "history": "pre: s1 raise 8.9, s0 call",
+        "history_length": 2,
+        "phase": "draw",
+        "pot": 19.3
+      },
+      {
+        "acting_seat": 1,
+        "button_seat": 1,
+        "count": 85,
+        "current_bet": 18.5,
+        "history": "pre: s1 raise 8.9, s0 raise 18.5",
+        "history_length": 2,
+        "phase": "predraw_betting",
+        "pot": 28.9
+      },
+      {
+        "acting_seat": 1,
+        "button_seat": 1,
+        "count": 63,
+        "current_bet": 15.8,
+        "history": "pre: s1 raise 7.5, s0 raise 15.8",
+        "history_length": 2,
+        "phase": "predraw_betting",
+        "pot": 24.8
+      },
+      {
+        "acting_seat": 1,
+        "button_seat": 1,
+        "count": 62,
+        "current_bet": 14.8,
+        "history": "pre: s1 raise 7, s0 raise 14.8",
+        "history_length": 2,
+        "phase": "predraw_betting",
+        "pot": 23.3
+      },
+      {
+        "acting_seat": 1,
+        "button_seat": 1,
+        "count": 58,
+        "current_bet": 18.5,
+        "history": "pre: s1 raise 7.5, s0 raise 18.5",
+        "history_length": 2,
+        "phase": "predraw_betting",
+        "pot": 27.5
+      },
+      {
+        "acting_seat": 0,
+        "button_seat": 1,
+        "count": 55,
+        "current_bet": 7.5,
+        "history": "pre: s1 raise 7.5, s0 call",
+        "history_length": 2,
+        "phase": "draw",
+        "pot": 16.5
+      },
+      {
+        "acting_seat": 1,
+        "button_seat": 1,
+        "count": 52,
+        "current_bet": 14.0,
+        "history": "pre: s1 raise 5.6, s0 raise 14",
+        "history_length": 2,
+        "phase": "predraw_betting",
+        "pot": 21.1
+      },
+      {
+        "acting_seat": 1,
+        "button_seat": 1,
+        "count": 51,
+        "current_bet": 12.1,
+        "history": "pre: s1 raise 7, s0 raise 12.1",
+        "history_length": 2,
+        "phase": "predraw_betting",
+        "pot": 20.6
+      },
+      {
+        "acting_seat": 1,
+        "button_seat": 1,
+        "count": 49,
+        "current_bet": 5.6,
+        "history": "pre: s1 call, s0 raise 5.6",
+        "history_length": 2,
+        "phase": "predraw_betting",
+        "pot": 9.1
+      },
+      {
+        "acting_seat": 1,
+        "button_seat": 1,
+        "count": 48,
+        "current_bet": 9.8,
+        "history": "pre: s1 raise 5.6, s0 raise 9.8",
+        "history_length": 2,
+        "phase": "predraw_betting",
+        "pot": 16.9
+      },
+      {
+        "acting_seat": 0,
+        "button_seat": 1,
+        "count": 47,
+        "current_bet": 7.0,
+        "history": "pre: s1 raise 7, s0 call",
+        "history_length": 2,
+        "phase": "draw",
+        "pot": 15.5
+      },
+      {
+        "acting_seat": 1,
+        "button_seat": 1,
+        "count": 45,
+        "current_bet": 18.5,
+        "history": "pre: s1 raise 7, s0 raise 18.5",
+        "history_length": 2,
+        "phase": "predraw_betting",
+        "pot": 27.0
+      },
+      {
+        "acting_seat": 1,
+        "button_seat": 1,
+        "count": 43,
+        "current_bet": 20.0,
+        "history": "pre: s1 raise 20, s0 call | draw: s0 draw 3",
+        "history_length": 3,
+        "phase": "draw",
+        "pot": 40.0
+      },
+      {
+        "acting_seat": 1,
+        "button_seat": 1,
+        "count": 42,
+        "current_bet": 20.0,
+        "history": "pre: s1 raise 20, s0 call | draw: s0 draw 2",
+        "history_length": 3,
+        "phase": "draw",
+        "pot": 40.0
+      },
+      {
+        "acting_seat": 1,
+        "button_seat": 1,
+        "count": 42,
+        "current_bet": 7.0,
+        "history": "pre: s1 call, s0 raise 7",
+        "history_length": 2,
+        "phase": "predraw_betting",
+        "pot": 10.5
+      },
+      {
+        "acting_seat": 1,
+        "button_seat": 1,
+        "count": 42,
+        "phase": "postdraw_betting",
+        "relative": {
+          "can_raise": false,
+          "draw_counts": [
+            2,
+            3
+          ],
+          "history": [
+            [
+              0,
+              "raise",
+              "A"
+            ]
+          ],
+          "spr_band": 0
+        }
+      }
+    ]
+  },
+  "current_vs_average": {
+    "available": false,
+    "reason": "Checkpoints store the average strategy only (no regrets), so the current strategy cannot be reconstructed. Use the distance to a previous checkpoint and the SBR proxy instead."
+  },
+  "environment": {
+    "git_commit": "d197f0d8ccdd2a875379ddecd843f646d45acbb8",
+    "platform": "Windows-11-10.0.26300-SP0",
+    "python": "3.12.9"
+  },
+  "gates": {
+    "benchmark_run": true,
+    "gates": [
+      {
+        "description": "No NaN, inf, negative or non-normalized stored strategy",
+        "id": "H1",
+        "kind": "hard",
+        "status": "pass",
+        "threshold": "== 0",
+        "value": 0
+      },
+      {
+        "description": "Stored action sets equal the rebuilt legal actions at every played state",
+        "id": "H2",
+        "kind": "hard",
+        "status": "pass",
+        "threshold": "== 0",
+        "value": 0
+      },
+      {
+        "description": "Every simulated deal is zero-sum",
+        "id": "H3",
+        "kind": "hard",
+        "status": "pass",
+        "threshold": "<= 1e-09",
+        "value": 7.105427357601002e-15
+      },
+      {
+        "description": "Same checkpoint and arguments give an identical report",
+        "detail": "checked by evaluate_checkpoint --compare on two runs",
+        "id": "H4",
+        "kind": "hard",
+        "status": "external"
+      },
+      {
+        "description": "Self-play coverage (button 0): overall >= 97%, every phase >= 95%",
+        "failing_phases": [],
+        "id": "Q1",
+        "kind": "quality",
+        "status": "pass",
+        "value": {
+          "by_phase": {
+            "draw": 0.9550295055280472,
+            "postdraw_betting": 0.9950186799501868,
+            "predraw_betting": 0.9827826985250512
+          },
+          "overall": 0.9767261755091777
+        }
+      },
+      {
+        "description": "Deals with any missing decision <= 10%",
+        "id": "Q2",
+        "kind": "quality",
+        "status": "pass",
+        "value": 0.08315
+      },
+      {
+        "description": "Played decisions using a near-uniform stored strategy, every phase <= 10%",
+        "failing_phases": [
+          "draw"
+        ],
+        "id": "Q3",
+        "kind": "quality",
+        "status": "fail",
+        "value": {
+          "draw": 0.13849431818181818,
+          "postdraw_betting": 0.028842871771532597,
+          "predraw_betting": 0.05055184630058591
+        }
+      },
+      {
+        "description": "Does not lose to any fixed opponent (utility >= -2 SE). Necessary for equilibrium; the winning margin is information only",
+        "failing_opponents": [],
+        "id": "Q4",
+        "kind": "quality",
+        "status": "pass",
+        "value": {
+          "call_station": {
+            "standard_error": 0.14594692624675654,
+            "utility": 0.5774699999999997
+          },
+          "uniform": {
+            "standard_error": 0.12734643265793552,
+            "utility": 3.1359799999999804
+          }
+        }
+      },
+      {
+        "description": "Does not lose to the previous compatible checkpoint (utility >= -2 SE)",
+        "detail": "no --previous given",
+        "id": "Q5",
+        "kind": "quality",
+        "status": "n/a"
+      },
+      {
+        "description": "SBR exploitability lower bound: mean gain - 2 SE <= 0.2 chips/deal (can only reject)",
+        "id": "Q6",
+        "kind": "quality",
+        "status": "fail",
+        "threshold": "<= 0.2",
+        "value": {
+          "lower_bound": 0.8682635406083252,
+          "mean_gain": 2.2338,
+          "runs": 4,
+          "standard_error": 0.6827682296958374
+        }
+      }
+    ],
+    "gates_version": 2,
+    "note": null,
+    "verdict": "FAIL"
+  },
+  "parameters": {
+    "button1_deals": 2000,
+    "deals": 20000,
+    "match_deal_pairs": 5000,
+    "overridden": [],
+    "preset": "standard",
+    "sbr_grouping": "coarse",
+    "sbr_repeats": 2,
+    "sbr_response_deals": 1000,
+    "sbr_sweeps": 3,
+    "sbr_validation_deals": 1000,
+    "sections": [
+      "static",
+      "coverage",
+      "button1",
+      "sbr",
+      "baselines",
+      "previous"
+    ],
+    "seed": 2027,
+    "top": 25
+  },
+  "report_version": 2,
+  "sbr": {
+    "gain_by_seat": {
+      "seat_0": {
+        "count": 2,
+        "max": 3.0795000000000012,
+        "mean": 2.3879500000000005,
+        "min": 1.6963999999999997,
+        "sd": 0.977999389059115,
+        "standard_error": 0.6915500000000008
+      },
+      "seat_1": {
+        "count": 2,
+        "max": 2.5260999999999996,
+        "mean": 2.07965,
+        "min": 1.6332,
+        "sd": 0.6313756449214679,
+        "standard_error": 0.44644999999999885
+      }
+    },
+    "grouping": "coarse",
+    "max_sweeps": 3,
+    "mean_seat_gain": {
+      "count": 2,
+      "max": 2.356350000000001,
+      "mean": 2.2338000000000005,
+      "min": 2.1112499999999996,
+      "sd": 0.17331187206882365,
+      "standard_error": 0.12254999999999741
+    },
+    "note": "Lower-bound proxy, not exact exploitability. Gain = held-out response value minus held-out profile value for the responder seat. grouping 'coarse' learns one action per (seat, public node, coarse hand class) and plays the profile elsewhere; 'none' is the original per-state SBR, which is sample-starved (A2_DESIGN 11-12).",
+    "repeats": 2,
+    "response_deals": 1000,
+    "runs": {
+      "seat_0": [
+        {
+          "baseline_standard_error": 0.5060914764076672,
+          "baseline_value": 1.9396999999999998,
+          "changed_actions": 119990,
+          "gain": 1.6963999999999997,
+          "gain_standard_error": 0.6606382746783366,
+          "information_states": 119990,
+          "opponent_strategy_coverage": 0.9821868989543056,
+          "policy_seed": 2013936138,
+          "repeat": 0,
+          "response_decisions": 2906,
+          "response_fallback_share": 0.01686166551961459,
+          "response_fallback_tie_decisions": 24,
+          "response_first_deck_seed": 2413011771,
+          "response_value": 3.6360999999999994,
+          "sweeps_completed": 3
+        },
+        {
+          "baseline_standard_error": 0.5152890780852957,
+          "baseline_value": 0.7621999999999999,
+          "changed_actions": 120279,
+          "gain": 3.0795000000000012,
+          "gain_standard_error": 0.6537521101851766,
+          "information_states": 120279,
+          "opponent_strategy_coverage": 0.9810577826593354,
+          "policy_seed": 1088867861,
+          "repeat": 1,
+          "response_decisions": 2537,
+          "response_fallback_share": 0.009065825778478517,
+          "response_fallback_tie_decisions": 16,
+          "response_first_deck_seed": 1705444815,
+          "response_value": 3.8417000000000012,
+          "sweeps_completed": 3
+        }
+      ],
+      "seat_1": [
+        {
+          "baseline_standard_error": 0.5027401112497981,
+          "baseline_value": -0.5896000000000001,
+          "changed_actions": 127970,
+          "gain": 2.5260999999999996,
+          "gain_standard_error": 0.7061953984066525,
+          "information_states": 127970,
+          "opponent_strategy_coverage": 0.9652072157748488,
+          "policy_seed": 196826116,
+          "repeat": 0,
+          "response_decisions": 2635,
+          "response_fallback_share": 0.01366223908918406,
+          "response_fallback_tie_decisions": 17,
+          "response_first_deck_seed": 3044649421,
+          "response_value": 1.9364999999999992,
+          "sweeps_completed": 3
+        },
+        {
+          "baseline_standard_error": 0.5081523105927599,
+          "baseline_value": -0.40990000000000015,
+          "changed_actions": 131267,
+          "gain": 1.6332,
+          "gain_standard_error": 0.7104871355131839,
+          "information_states": 131267,
+          "opponent_strategy_coverage": 0.9641693506239211,
+          "policy_seed": 552741942,
+          "repeat": 1,
+          "response_decisions": 2555,
+          "response_fallback_share": 0.012915851272015656,
+          "response_fallback_tie_decisions": 16,
+          "response_first_deck_seed": 2057928573,
+          "response_value": 1.2232999999999998,
+          "sweeps_completed": 3
+        }
+      ]
+    },
+    "validation_deals": 1000,
+    "validation_first_deck_seed": 2557633233
+  },
+  "setup": {
+    "abstraction": "bucket",
+    "assumed_fields": [],
+    "bet_sizing_policy": {
+      "all_in_threshold": 0.9,
+      "chip_increment": 0.1,
+      "include_all_in": true,
+      "pot_fractions": [
+        0.2,
+        0.33,
+        0.5,
+        0.66,
+        0.9,
+        1.0,
+        1.25
+      ]
+    },
+    "draw_action_mode": "full",
+    "game_config": {
+      "big_blind": 2.0,
+      "big_blind_ante": 1.5,
+      "player_count": 2,
+      "small_blind": 1.0,
+      "starting_stack": 20.0,
+      "starting_stacks": null
+    },
+    "max_draw": 5,
+    "postdraw_key": "relative",
+    "raise_sizes": null
+  },
+  "static": {
+    "by_phase": {
+      "draw": {
+        "deterministic": 913,
+        "deterministic_fraction": 0.004427160362125231,
+        "information_states": 206227,
+        "invalid": 0,
+        "multi_action": 206227,
+        "near_uniform": 162147,
+        "near_uniform_fraction": 0.786254952067382,
+        "public_nodes": 504,
+        "single_action": 0
+      },
+      "postdraw_betting": {
+        "deterministic": 25365,
+        "deterministic_fraction": 0.08397338277163477,
+        "information_states": 302060,
+        "invalid": 0,
+        "multi_action": 302060,
+        "near_uniform": 175513,
+        "near_uniform_fraction": 0.581053433092763,
+        "public_nodes": 4351,
+        "single_action": 0
+      },
+      "predraw_betting": {
+        "deterministic": 4815,
+        "deterministic_fraction": 0.07249977414400578,
+        "information_states": 66414,
+        "invalid": 0,
+        "multi_action": 66414,
+        "near_uniform": 45735,
+        "near_uniform_fraction": 0.6886349263709459,
+        "public_nodes": 73,
+        "single_action": 0
+      }
+    },
+    "deterministic_threshold": 0.999,
+    "information_states": 574701,
+    "invalid_examples": [],
+    "invalid_strategies": 0,
+    "near_uniform_tolerance": 1e-06
+  },
+  "timing": {
+    "baselines_s": 143.2984041001182,
+    "button1_s": 8.446308400016278,
+    "coverage_s": 107.00744670000859,
+    "load_s": 14.133717800024897,
+    "peak_rss_gb": 1.736,
+    "sbr_runs_s": {
+      "seat0_repeat0": 3010.9225797997788,
+      "seat0_repeat1": 3642.0753828000743,
+      "seat1_repeat0": 4077.4287594000343,
+      "seat1_repeat1": 4220.697856299812
+    },
+    "sbr_s": 14951.126753699966,
+    "static_s": 3.9067094998899847
+  }
+}
