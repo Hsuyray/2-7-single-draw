@@ -6,6 +6,12 @@
 
 ## 1. 可以跑
 
+**draw 階段診斷(day83,先跑這個;要在訓練 64k 之前，因為要用 32k 的訓練狀態):**
+
+`python -m scripts.diagnose_draw_phase solutions/hu_d5_full_bucket_s20_e70s_ds4_rel/strategy_032000.chk.gz --state solutions/hu_d5_full_bucket_s20_e70s_ds4_rel/training.state.gz --out solutions/hu_d5_full_bucket_s20_e70s_ds4_rel/draw_diagnosis_032000.json`
+
+約 5-10 分鐘 / 約 4-5 GB(checkpoint 和訓練狀態都要載入)。跑之前確認 `python -m scripts.solve_library status hu_d5_full_bucket_s20_e70s_ds4_rel` 的 training state 還在 32,000(不然腳本會拒絕)。輸出整段貼給我，並 commit `draw_diagnosis_032000.json`。
+
 **C1 relative 16k / 32k 已跑完(day83,結果在 `docs/EXPERIMENT_LOG.md`)。** 還沒 commit 的:`solutions/manifest.json`(要有 16k、32k 兩筆評估)、`solutions/hu_d5_full_bucket_s20_e70s_ds4_rel/eval/`、`eval_sbr_2028/`、`eval_vs_ds4_32k/`、`buckets_032000.json`、`update_counts_032000.json`(第 4 步;如果還沒跑，要在訓練 64k 之前跑)。
 
 選擇性(約 30 min):對打 vs ds4 64k(ds4 64k 訓練 51,180 s,比 relative 32k 的 40,270 s 多):

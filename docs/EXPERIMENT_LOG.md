@@ -701,3 +701,15 @@ Settings: `hu_d5_full_bucket_s20_e70s_ds4` + `--postdraw-key relative` (one vari
 - **Evidence:** postdraw is no longer the lagging phase; draw is (only remaining Q3 failure, 13.9%, about the same as ds4 32k: the relative key does not touch draw nodes).
 - Not measured: `count_node_updates` at 32k (results not yet committed); h2h vs ds4 64k (51,180 s, more training time than relative 32k).
 
+## Draw-phase diagnosis tool (day83, cloud)
+
+The draw phase is the only Q3 failure left on the relative-key solution (13.9% near-uniform when played at 32k). "Near-uniform" is exact (tolerance 1e-6): the stored average never moved. Under simple averaging the average accumulates the current strategy only at opponent visits, and regrets move only at traverser visits.
+
+- **Confirmed (exact count):** the draw bucket abstraction has 2,193 buckets over all 2,598,960 hands (effective count exp(entropy) = 486). At 32k deals per seat, 19% of hand mass is in buckets expected fewer than 20 times over the whole run (6% fewer than 5); each draw info set is one bucket at one of ~504 public draw nodes.
+- New `scripts/diagnose_draw_phase.py` (test `tests/test_diagnose_draw_phase.py`): self-play with the checkpoint, near-uniform share of played draw decisions by draw order, bucket rarity, public-node frequency and (with `--state`) the training node's regret updates and opponent visits; splits near-uniform decisions into (a) no regret update, (b) updated but current strategy still uniform, (c) updated, current moved, average still uniform.
+- Smoke run (cloud, `full`, relative, ds4, 1,000 iterations, 5,000 deals; far too short to judge 32k): near-uniform 70.3%; (a) 68%, (b) 0.4%, (c) 31.5%; decisions with 0 opponent visits are uniform by construction (13% of decisions).
+- Reading rules for the laptop 32k run (written before it):
+  - mostly (a), concentrated in rare buckets or rare public nodes → fragmentation; candidates: coarser draw key, more deals per iteration;
+  - a large (c) share → averaging lag; candidate: current-strategy export for draw nodes with few opponent visits (the `postdraw_current` mechanism);
+  - more than a few % (b) → check the draw-sampling estimator for a bug before anything else.
+
