@@ -734,3 +734,7 @@ Reading (rules written before the run):
 - (b) is 1.1% (41 decisions): below the "more than a few %" bug threshold. Not investigated further. A legitimate cause is possible (all sampled discards had equal estimated value).
 - **Hypothesis:** a draw current-strategy export (the `postdraw_current` mechanism applied to draw nodes whose average is still uniform) would remove most of (c), about 6.5 points, taking Q3 draw to about 7%. By construction it lowers the near-uniform metric, so only head-to-head and SBR can show whether play improves. A coarser draw bucket (merging the 4-flush and pair-position variants) targets (a), but it changes the draw key and needs retraining.
 
+## Draw current-strategy export, relative-key solution 32k (day83, laptop)
+
+`--strategy-export draw_current` from the 32k training state vs the same state's average checkpoint (`docs/proposals/CFR-draw-current-strategy.md` section 7). Draw near-uniform when played 13.85% → 7.36% (mechanism passes; predicted −6.5 points), Q3 passes (by construction), coverage 97.80%; SBR seeds 2027 / 2028 2.89 / 3.21, pooled 3.05 vs 2.56 (within noise); vs uniform +3.16, vs call_station +0.61 (unchanged); **head-to-head +0.19 ± 0.15 (1.3 SE) < +2 SE: not adopted** (pre-registered rule; option kept). Averaging lag in draw has no measurable effect on play; the remaining draw problem is never-updated rare info sets (fragmentation).
+

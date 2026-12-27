@@ -40,3 +40,28 @@ relative key 的正式 solution 32k,Q3 只剩 draw 沒過(打到時完全均勻 
 1. `python -m scripts.export_checkpoint solutions/hu_d5_full_bucket_s20_e70s_ds4_rel/training.state.gz --strategy-export draw_current --output experiments/draw_current/rel_032000_draw_current.chk.gz --verify-average solutions/hu_d5_full_bucket_s20_e70s_ds4_rel/strategy_032000.chk.gz`(約 5 min;要印 `verified`)
 2. `python -m scripts.evaluate_checkpoint experiments/draw_current/rel_032000_draw_current.chk.gz --previous solutions/hu_d5_full_bucket_s20_e70s_ds4_rel/strategy_032000.chk.gz --out-dir experiments/draw_current/eval`(約 5 h:coverage、SBR seed 2027、baselines、對打)
 3. `python -m scripts.evaluate_checkpoint experiments/draw_current/rel_032000_draw_current.chk.gz --seed 2028 --sections sbr --out-dir experiments/draw_current/sbr_2028`(約 4.5 h,可和 2 同時跑)
+
+## 7. 結果(day83,筆電，從 32k 的訓練狀態輸出)
+
+| | draw_current | average(同一個 32k) |
+|---|---|---|
+| draw 打到時完全均勻 | **7.36%** | 13.85% |
+| 覆蓋率 overall / draw | 97.80% / 95.79% | 97.67% / 95.50% |
+| SBR seed 2027 / 2028 / 合併 | 2.89 / 3.21 / **3.05** | 2.23 / 2.89 / 2.56 |
+| vs uniform | +3.16 ± 0.13 | +3.14 ± 0.13 |
+| vs call_station | +0.61 ± 0.15 | +0.58 ± 0.15 |
+| gates | FAIL 只剩 Q6(Q3 通過) | FAIL Q3、Q6 |
+
+- 對打 draw_current vs average:**+0.19 ± 0.15(1.3 SE)**。visit-weighted L1 只有 0.07(draw),其他階段 0。
+
+| 條件 | 結果 |
+|---|---|
+| 機制(draw 至少降 4 點) | **通過**(−6.5 點，和預測的 6.5 一致) |
+| 對打 ≥ +2 SE | **沒過**(+0.19 ± 0.15) |
+| SBR 合併不變差超過約 1 | 通過(+0.49,在雜訊內) |
+| baselines | 通過 |
+
+- **判定：不採用為這個 solution 的輸出模式**(預先寫的對打條件沒過);選項保留。和 postdraw_current 在 `full` 的結果(+0.18 ± 0.15)幾乎一樣。
+- **證據:** 換掉的節點確實是打到的那些(機制成立),但打法沒有可測的改善。Q3 通過是這個做法本來就會造成的，不代表變好。
+- **推論:** draw 的「平均落後」(c) 對實際打法影響很小;剩下的問題是 (a),也就是資訊集太碎、從沒被訓練到的罕見 draw 資訊集。下一步若要改善 draw,應該針對 (a)(合併 draw 分類)。
+
