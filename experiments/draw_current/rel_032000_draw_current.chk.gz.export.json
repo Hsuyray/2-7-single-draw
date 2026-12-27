@@ -1,0 +1,11 @@
+{
+  "state": "solutions\\hu_d5_full_bucket_s20_e70s_ds4_rel\\training.state.gz",
+  "output": "experiments\\draw_current\\rel_032000_draw_current.chk.gz",
+  "iterations": 32000,
+  "strategy_export": "draw_current",
+  "threshold": Infinity,
+  "information_sets": 574701,
+  "nodes_replaced": 99548,
+  "verified_average_against": "solutions\\hu_d5_full_bucket_s20_e70s_ds4_rel\\strategy_032000.chk.gz",
+  "seconds": 138.0
+}

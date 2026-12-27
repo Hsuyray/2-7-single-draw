@@ -1,0 +1,71 @@
+========================================================================
+CHECKPOINT EVALUATION
+========================================================================
+  checkpoint: rel_032000_draw_current.chk.gz
+  sha256: 7435bca6f7383f42e64c9aadb432e3aac9e238f8a11c2158b4bd3f651cd4ca6d
+  format v4, 32,000 iterations, 574,701 strategies
+  abstraction=bucket max_draw=5 draw_action_mode=full bet_sizing=policy [0.2, 0.33, 0.5, 0.66, 0.9, 1.0, 1.25]
+  preset=standard seed=2027 overridden=-
+
+STATIC
+  invalid strategies: 0
+  predraw_betting   states=   66,414 public=     73 near-uniform= 68.86% deterministic=  7.25%
+  draw              states=  206,227 public=    504 near-uniform= 30.35% deterministic=  2.52%
+  postdraw_betting  states=  302,060 public=  4,351 near-uniform= 58.11% deterministic=  8.40%
+
+COVERAGE (self-play, 20,000 deals, button 0)
+  overall: 97.80% (se 0.05%, 96,757/98,933)
+  predraw_betting    98.34% (51,293/52,161)  near-uniform when played: 5.02%
+  draw               95.79% (28,089/29,322)  near-uniform when played: 7.36%
+  postdraw_betting   99.57% (17,375/17,450)  near-uniform when played: 2.78%
+  deals with any miss: 7.79%; first miss by phase: predraw_betting=694, draw=814, postdraw_betting=49
+  action-space mismatches: 0
+  self-play seat 0: +0.8149 ± 0.1128 chips/deal; max zero-sum error 7.11e-15
+  top missing public nodes:
+       224  pot=4.5 bet=2  (root)
+        42  pot=23.5 bet=20  pre: s0 raise 20
+        42  pot=5.5 bet=2  pre: s0 call
+        36  pot=40 bet=20  pre: s0 raise 20, s1 call
+        33  pot=12.4 bet=8.9  pre: s0 raise 8.9
+        33  pot=8.3 bet=4.8  pre: s0 raise 4.8
+        30  pot=10.5 bet=7  pre: s0 raise 7
+        26  pot=9.1 bet=5.6  pre: s0 raise 5.6
+        23  pot=27.5 bet=18.5  pre: s0 raise 7.5, s1 raise 18.5
+        21  pot=19.3 bet=8.9  pre: s0 raise 8.9, s1 call
+
+BUTTON 1 DIAGNOSTIC (2,000 deals): coverage 0.00%
+
+SBR PROXY (2 repeats/seat, 1,000 response deals, 1,000 validation deals, <= 3 sweeps, grouping coarse)
+  seat_0: mean gain +2.0167 sd 0.1443 [+1.9147, +2.1188]
+  seat_1: mean gain +3.7678 sd 1.1361 [+2.9644, +4.5711]
+  mean over seats: +2.8922 ± 0.3506 (se over repeats)
+  per-run gain se (validation noise): 0.6623..0.6970
+  responder validation decisions from fallback: 1.14%..1.40%
+  proxy only; NOT exploitability
+
+BASELINES (duplicate, 5,000 deal pairs)
+  vs uniform       +3.1619 ± 0.1273 chips/deal (profile coverage 97.67%)
+  vs call_station  +0.6122 ± 0.1454 chips/deal (profile coverage 93.73%)
+
+PREVIOUS: strategy_032000.chk.gz
+  visit-weighted L1: 0.020298458251479096
+  predraw_betting   weighted=0.0 median=0.0 shared=66,414
+  draw              weighted=0.06992124764279124 median=0.0 shared=206,227
+  postdraw_betting  weighted=0.0 median=0.0 shared=302,060
+  head-to-head: +0.1943 ± 0.1483 chips/deal for the current checkpoint
+
+current-vs-average: unavailable (checkpoint has no regrets)
+
+GATES v2: FAIL
+  H1  PASS     No NaN, inf, negative or non-normalized stored strategy
+  H2  PASS     Stored action sets equal the rebuilt legal actions at every played state
+  H3  PASS     Every simulated deal is zero-sum
+  H4  EXTERNAL Same checkpoint and arguments give an identical report
+  Q1  PASS     Self-play coverage (button 0): overall >= 97%, every phase >= 95%
+  Q2  PASS     Deals with any missing decision <= 10%
+  Q3  PASS     Played decisions using a near-uniform stored strategy, every phase <= 10%
+  Q4  PASS     Does not lose to any fixed opponent (utility >= -2 SE). Necessary for equilibrium; the winning margin is information only
+  Q5  PASS     Does not lose to the previous compatible checkpoint (utility >= -2 SE)
+  Q6  FAIL     SBR exploitability lower bound: mean gain - 2 SE <= 0.2 chips/deal (can only reject)
+
+TIMING  load_s=13.2  static_s=3.1  coverage_s=113.0  button1_s=8.4  sbr_s=15503.3  baselines_s=171.3  previous_load_s=25.2  previous_s=100.6  peak_rss_gb=2.582
