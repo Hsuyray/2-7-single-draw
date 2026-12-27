@@ -738,3 +738,7 @@ Reading (rules written before the run):
 
 `--strategy-export draw_current` from the 32k training state vs the same state's average checkpoint (`docs/proposals/CFR-draw-current-strategy.md` section 7). Draw near-uniform when played 13.85% → 7.36% (mechanism passes; predicted −6.5 points), Q3 passes (by construction), coverage 97.80%; SBR seeds 2027 / 2028 2.89 / 3.21, pooled 3.05 vs 2.56 (within noise); vs uniform +3.16, vs call_station +0.61 (unchanged); **head-to-head +0.19 ± 0.15 (1.3 SE) < +2 SE: not adopted** (pre-registered rule; option kept). Averaging lag in draw has no measurable effect on play; the remaining draw problem is never-updated rare info sets (fragmentation).
 
+## Draw bucket coarsening: static measurements (day83, cloud)
+
+Proposal `docs/proposals/ABSTRACTION-draw-bucket.md` (awaiting approval). Candidate K3 for the draw phase only: drop the 4-flush positions (`flush_risk_positions`) and, for paired hands, merge rank classes T-J and Q-K-A; card ordering and discard actions unchanged. Exact over all 2,598,960 hands: buckets 2,193 → 744, effective (exp entropy) 486 → 275, hand mass in buckets expected < 20 times at 32k 19.1% → 7.8% (< 5 times: 6.0% → 1.4%). Information-loss proxy (6,000 sampled hands, P(9-low or better) after each of 32 discards, one shared discard per bucket): mean loss 0.0000 → 0.0001, hands off their own best discard 1.8% → 2.5%. The proxy ignores pat-vs-draw value and opponent ranges.
+
