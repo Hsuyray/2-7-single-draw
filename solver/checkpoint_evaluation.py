@@ -234,6 +234,9 @@ class EvaluationSetup:
     # "exact" or "relative" (solver/postdraw_abstraction.py).
     postdraw_key: str = "exact"
 
+    # "standard" or "coarse" (solver/draw_hand_bucket.py).
+    draw_bucket: str = "standard"
+
     def to_dict(self) -> dict:
         config = self.game_config
 
@@ -292,6 +295,11 @@ class EvaluationSetup:
             **(
                 {"postdraw_key": self.postdraw_key}
                 if self.postdraw_key != "exact"
+                else {}
+            ),
+            **(
+                {"draw_bucket": self.draw_bucket}
+                if self.draw_bucket != "standard"
                 else {}
             ),
         }
@@ -470,6 +478,11 @@ def setup_from_metadata(
             "postdraw_key",
             "exact",
         ),
+        draw_bucket=getattr(
+            metadata,
+            "draw_bucket",
+            "standard",
+        ),
     )
 
 
@@ -567,6 +580,7 @@ def make_profile_evaluator(
         ),
         random_seed=random_seed,
         postdraw_key=setup.postdraw_key,
+        draw_bucket=setup.draw_bucket,
     )
 
 
@@ -1416,6 +1430,7 @@ def evaluate_sampled_best_response(
                     SBR_GROUPINGS[grouping]
                 ),
                 postdraw_key=setup.postdraw_key,
+                draw_bucket=setup.draw_bucket,
             )
 
             started = perf_counter()
@@ -1577,10 +1592,12 @@ def make_head_to_head_evaluator(
     *,
     random_seed: int,
     opponent_postdraw_key: str | None = None,
+    opponent_draw_bucket: str | None = None,
 ) -> HeadToHeadEvaluator:
     """
-    opponent_postdraw_key: the second policy's postdraw key (default:
-    the same as the evaluated checkpoint's).
+    opponent_postdraw_key / opponent_draw_bucket: the second policy's
+    postdraw key and draw bucket (default: the same as the evaluated
+    checkpoint's).
     """
     return HeadToHeadEvaluator(
         abstraction=setup.abstraction,
@@ -1596,6 +1613,10 @@ def make_head_to_head_evaluator(
         postdraw_key=setup.postdraw_key,
         second_postdraw_key=(
             opponent_postdraw_key
+        ),
+        draw_bucket=setup.draw_bucket,
+        second_draw_bucket=(
+            opponent_draw_bucket
         ),
     )
 
@@ -1641,6 +1662,7 @@ def evaluate_baselines(
                 # Fixed opponents always play the exact action
                 # space, so baselines compare across postdraw keys.
                 opponent_postdraw_key="exact",
+                opponent_draw_bucket="standard",
             )
         )
 
@@ -1655,6 +1677,7 @@ def evaluate_head_to_head(
     seed: int,
     deal_pairs: int,
     previous_postdraw_key: str | None = None,
+    previous_draw_bucket: str | None = None,
 ) -> dict:
     """
     previous_postdraw_key: the previous checkpoint's postdraw key when it
@@ -1671,6 +1694,9 @@ def evaluate_head_to_head(
         opponent_postdraw_key=(
             previous_postdraw_key
         ),
+        opponent_draw_bucket=(
+            previous_draw_bucket
+        ),
     )
 
 
@@ -1683,6 +1709,7 @@ def _match(
     label: tuple[str, ...],
     deal_pairs: int,
     opponent_postdraw_key: str | None = None,
+    opponent_draw_bucket: str | None = None,
 ) -> dict:
     first_deck_seed = deck_seed_base(
         seed,
@@ -1700,6 +1727,9 @@ def _match(
         random_seed=policy_seed,
         opponent_postdraw_key=(
             opponent_postdraw_key
+        ),
+        opponent_draw_bucket=(
+            opponent_draw_bucket
         ),
     ).evaluate(
         make_deal_factory(

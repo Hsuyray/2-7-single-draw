@@ -1,7 +1,9 @@
 from dataclasses import dataclass
 
 from solver.draw_hand_bucket import (
+    coarse_draw_bucket,
     draw_hand_bucket,
+    validate_draw_bucket,
 )
 from solver.hand import Hand
 from solver.hand_abstraction import (
@@ -23,6 +25,10 @@ from solver.single_draw_game import (
 class HandStrategyResolver:
     abstraction: AbstractionMode
 
+    # "coarse" for checkpoints trained with --draw-bucket coarse: draw-phase
+    # keys then use coarse_draw_bucket, as InformationState.from_game does.
+    draw_bucket: str = "standard"
+
     def resolve(
         self,
         *,
@@ -43,9 +49,23 @@ class HandStrategyResolver:
                     hand
                 )
 
-            return draw_hand_bucket(
+            validate_draw_bucket(
+                self.draw_bucket
+            )
+
+            bucket = draw_hand_bucket(
                 hand
             )
+
+            if (
+                self.draw_bucket == "coarse"
+                and phase == GamePhase.DRAW
+            ):
+                return coarse_draw_bucket(
+                    bucket
+                )
+
+            return bucket
 
         raise ValueError(
             "Unknown abstraction mode."

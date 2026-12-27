@@ -234,6 +234,7 @@ class SampledBestResponse:
             | None
         ) = None,
         postdraw_key: str = "exact",
+        draw_bucket: str = "standard",
     ) -> None:
         if responder_seat not in {
             0,
@@ -305,9 +306,14 @@ class SampledBestResponse:
         # exact key and legal actions, so a coarser checkpoint does
         # not also get a coarser (weaker) responder. With the exact
         # key both seats use the same helper, as before.
+        # The same holds for the coarse draw bucket
+        # (docs/proposals/ABSTRACTION-draw-bucket.md): the profile's seat
+        # looks draw states up with it, the responder learns with the
+        # standard bucket.
         self.postdraw_key = postdraw_key
+        self.draw_bucket = draw_bucket
 
-        if postdraw_key == "exact":
+        if postdraw_key == "exact" and draw_bucket == "standard":
             self._opponent_action_helper = (
                 self._action_helper
             )
@@ -330,6 +336,7 @@ class SampledBestResponse:
                     ),
                     random_seed=random_seed,
                     postdraw_key=postdraw_key,
+                    draw_bucket=draw_bucket,
                 )
             )
 
@@ -751,6 +758,11 @@ class SampledBestResponse:
                         acting_seat
                     )
                 ),
+                draw_bucket=(
+                    self._draw_bucket_for(
+                        acting_seat
+                    )
+                ),
             )
         )
 
@@ -1032,6 +1044,11 @@ class SampledBestResponse:
                     ),
                     postdraw_key=(
                         self._postdraw_key_for(
+                            acting_seat
+                        )
+                    ),
+                    draw_bucket=(
+                        self._draw_bucket_for(
                             acting_seat
                         )
                     ),
@@ -1352,11 +1369,15 @@ class SampledBestResponse:
     ) -> bool:
         """
         True where the profile's own key and actions differ from the
-        responder's exact view: postdraw under the relative key.
+        responder's exact view: postdraw under the relative key, draw
+        under the coarse draw bucket.
         """
         return uses_relative_key(
             game,
             self.postdraw_key,
+        ) or (
+            self.draw_bucket == "coarse"
+            and game.phase.value == "draw"
         )
 
     def _profile_step(
@@ -1386,6 +1407,7 @@ class SampledBestResponse:
             observer_seat=acting_seat,
             abstraction=self.abstraction,
             postdraw_key=self.postdraw_key,
+            draw_bucket=self.draw_bucket,
         )
         strategy = self.strategy_index.strategy_for_state(state)
 
@@ -1423,6 +1445,14 @@ class SampledBestResponse:
         if seat == self.responder_seat:
             return "exact"
         return self.postdraw_key
+
+    def _draw_bucket_for(
+        self,
+        seat: int,
+    ) -> str:
+        if seat == self.responder_seat:
+            return "standard"
+        return self.draw_bucket
 
     def _helper_for(
         self,

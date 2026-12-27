@@ -740,5 +740,29 @@ Reading (rules written before the run):
 
 ## Draw bucket coarsening: static measurements (day83, cloud)
 
-Proposal `docs/proposals/ABSTRACTION-draw-bucket.md` (awaiting approval). Candidate K3 for the draw phase only: drop the 4-flush positions (`flush_risk_positions`) and, for paired hands, merge rank classes T-J and Q-K-A; card ordering and discard actions unchanged. Exact over all 2,598,960 hands: buckets 2,193 → 744, effective (exp entropy) 486 → 275, hand mass in buckets expected < 20 times at 32k 19.1% → 7.8% (< 5 times: 6.0% → 1.4%). Information-loss proxy (6,000 sampled hands, P(9-low or better) after each of 32 discards, one shared discard per bucket): mean loss 0.0000 → 0.0001, hands off their own best discard 1.8% → 2.5%. The proxy ignores pat-vs-draw value and opponent ranges.
+Proposal `docs/proposals/ABSTRACTION-draw-bucket.md` (approved day83; implemented, see below). Candidate K3 for the draw phase only: drop the 4-flush positions (`flush_risk_positions`) and, for paired hands, merge rank classes T-J and Q-K-A; card ordering and discard actions unchanged. Exact over all 2,598,960 hands: buckets 2,193 → 744, effective (exp entropy) 486 → 275, hand mass in buckets expected < 20 times at 32k 19.1% → 7.8% (< 5 times: 6.0% → 1.4%). Information-loss proxy (6,000 sampled hands, P(9-low or better) after each of 32 discards, one shared discard per bucket): mean loss 0.0000 → 0.0001, hands off their own best discard 1.8% → 2.5%. The proxy ignores pat-vs-draw value and opponent ranges.
 
+Reproducible with `python -m scripts.ablate_draw_bucket [--loss-hands 6000]` (day83; the K3 row uses the trainer's `coarse_draw_bucket` and reproduces the numbers above).
+
+## Coarse draw bucket: implementation and cloud mechanism check (day83)
+
+Implemented `--draw-bucket coarse` (default `standard`): `InformationState.from_game` coarsens the draw-phase bucket; trainer (needs bucket + full draw actions), checkpoint v5 (coarse only; standard stays v3 / v4), resume config, A2 evaluation, SBR (profile seat uses the checkpoint's draw bucket, the responder the standard one), head-to-head between draw buckets, power test, `HandStrategyResolver`, solution library (`abstraction.draw_bucket`). Query API / browser not wired (phase 2, with the relative key). Default path fingerprint-identical vs the previous commit (150 iterations, fast, ds4, simple, seed 42; exact: 9,233 info sets, relative: 9,822, strategies equal). Full suite 1,015 passed.
+
+Cloud mechanism run (pre-registered rule, proposal section 6.1): 3,000 iterations, `full`, bucket, relative, ds4, simple, seed 42, the only difference `--draw-bucket`. Coverage on 5,000 deals, seed 2027.
+
+| | standard | coarse |
+|---|---|---|
+| training time | 1,068 s | 1,089 s |
+| nodes | 176,981 | 175,066 |
+| draw info sets | 49,195 | 43,445 (**1.13×** fewer) |
+| draw regret updates (multi-action nodes): mean / visit-weighted median | 0.67 / 1 | 0.77 / 1 |
+| draw coverage | 72.4% | 81.4% |
+| draw near-uniform when played | 49.8% | 44.5% |
+| predraw / postdraw near-uniform played | 23.1 / 23.0% | 23.9 / 23.2% |
+
+**Rule result: fails** (info sets 1.13× < 1.5×; visit-weighted median unchanged; near-uniform lower: one of three passes). Stopped before the laptop run, as pre-registered.
+
+Why the reduction is small (analysis after the run):
+- **Evidence:** draw info sets per public node are limited by visits, not by the number of buckets. 77% of draw info sets sit in public nodes with 100-1,000 visits, where a public node reaches only 0.51 (standard) / 0.44 (coarse) distinct info sets per visit. Coarse merges mostly rare buckets, which such public nodes rarely reach at all. Number of draw public nodes: 503 in both.
+- **Evidence:** predicted from the all-hands bucket shares and each public node's visit count (expected distinct keys Σ 1 − (1 − p)^n): 58,248 vs 49,437, ratio **1.18** at 3k (observed 1.13), so the implementation behaves as designed. Scaling the visits to 32k: ratio 1.56.
+- **Likely cause:** the 1.5× threshold was set from the static bucket count (2.9×) and does not hold at 3k. The rule was mis-specified for the run length, which is not evidence that the implementation is wrong. This is not a reason to change the rule after the fact; whether to re-test is the user's decision.

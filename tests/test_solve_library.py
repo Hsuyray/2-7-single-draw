@@ -405,3 +405,49 @@ def test_entries_without_postdraw_key_train_with_exact() -> None:
     argv = training_argv(legacy)
 
     assert argv[argv.index("--postdraw-key") + 1] == "exact"
+
+
+def test_draw_bucket_reaches_the_trainer(tmp_path: Path) -> None:
+    manifest = tmp_path / "solutions" / "manifest.json"
+
+    library(
+        manifest, "add", SOLUTION, *ADD_ARGS,
+        "--abstraction", "bucket",
+        "--draw-action-mode", "full",
+        "--draw-bucket", "coarse",
+    )
+
+    assert entry(manifest)["abstraction"]["draw_bucket"] == "coarse"
+
+    argv = training_argv(entry(manifest))
+
+    assert argv[argv.index("--draw-bucket") + 1] == "coarse"
+
+    train(manifest, "--until", "3")
+
+    checkpoint = load_strategy_checkpoint(
+        manifest.parent / entry(manifest)["checkpoints"][0]["path"]
+    )
+
+    assert checkpoint.metadata.format_version == 5
+    assert checkpoint.metadata.draw_bucket == "coarse"
+
+    # Resuming from the coarse training state.
+    train(manifest)
+
+    assert [
+        r["iterations"] for r in entry(manifest)["checkpoints"]
+    ] == [3, 6]
+
+
+def test_entries_without_draw_bucket_train_with_standard() -> None:
+    legacy = new_solution_entry(
+        stack=20, max_draw=1, abstraction="exact",
+        bet_sizing="fast", seed=1, milestones=[1],
+    )
+
+    assert legacy["abstraction"].pop("draw_bucket") == "standard"
+
+    argv = training_argv(legacy)
+
+    assert argv[argv.index("--draw-bucket") + 1] == "standard"

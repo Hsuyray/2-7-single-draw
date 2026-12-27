@@ -1,5 +1,5 @@
 from collections import Counter
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 
 from solver.canonical_hand import RANK_ORDER
 from solver.hand import Hand
@@ -253,4 +253,48 @@ def _is_straight(
             == 1
         )
         for index in range(4)
+    )
+
+
+# Draw-phase bucket granularity (day83; docs/proposals/ABSTRACTION-draw-bucket.md).
+# "standard" (default) is draw_hand_bucket unchanged. "coarse" (K3) is used for
+# the draw phase only: it forgets which positions are 4-flush cards and, in
+# hands with a pair or better, merges rank classes T-J (4) and Q-K-A (5). The
+# card ordering, and so the meaning of every discard action, is unchanged.
+DRAW_BUCKET_MODES: tuple[str, ...] = (
+    "standard",
+    "coarse",
+)
+
+HIGH_RANK_CLASS = 4
+
+
+def validate_draw_bucket(mode: str) -> None:
+    if mode not in DRAW_BUCKET_MODES:
+        raise ValueError(
+            f"Unknown draw bucket {mode!r}; expected one of "
+            f"{DRAW_BUCKET_MODES}."
+        )
+
+
+def coarse_draw_bucket(
+    bucket: DrawHandBucket,
+) -> DrawHandBucket:
+    def merge_high(classes: tuple[int, ...]) -> tuple[int, ...]:
+        return tuple(min(value, HIGH_RANK_CLASS) for value in classes)
+
+    coarse = replace(
+        bucket,
+        flush_risk_positions=(False,) * len(bucket.flush_risk_positions),
+    )
+
+    if bucket.unique_rank_count == len(bucket.rank_classes):
+        return coarse
+
+    return replace(
+        coarse,
+        rank_classes=merge_high(bucket.rank_classes),
+        pair_classes=tuple(sorted(merge_high(bucket.pair_classes))),
+        trip_classes=tuple(sorted(merge_high(bucket.trip_classes))),
+        quad_classes=tuple(sorted(merge_high(bucket.quad_classes))),
     )

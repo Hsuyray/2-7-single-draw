@@ -207,6 +207,7 @@ class StrategyProfileEvaluator:
         draw_action_mode: DrawActionMode = "full",
         random_seed: int | None = None,
         postdraw_key: str = "exact",
+        draw_bucket: str = "standard",
     ) -> None:
         if not (
             0
@@ -226,6 +227,7 @@ class StrategyProfileEvaluator:
         self.max_draw = max_draw
         self.raise_sizes = raise_sizes
         self.postdraw_key = postdraw_key
+        self.draw_bucket = draw_bucket
 
         self.bet_sizing_policy = (
             bet_sizing_policy
@@ -261,6 +263,7 @@ class StrategyProfileEvaluator:
             ),
             random_seed=random_seed,
             postdraw_key=postdraw_key,
+            draw_bucket=draw_bucket,
         )
 
     def evaluate(
@@ -431,6 +434,9 @@ class StrategyProfileEvaluator:
                     ),
                     postdraw_key=(
                         self.postdraw_key
+                    ),
+                    draw_bucket=(
+                        self.draw_bucket
                     ),
                 )
             )
@@ -843,6 +849,8 @@ class HeadToHeadEvaluator:
         random_seed: int | None = None,
         postdraw_key: str = "exact",
         second_postdraw_key: str | None = None,
+        draw_bucket: str = "standard",
+        second_draw_bucket: str | None = None,
     ) -> None:
         self.abstraction = abstraction
 
@@ -862,6 +870,7 @@ class HeadToHeadEvaluator:
             ),
             random_seed=random_seed,
             postdraw_key=postdraw_key,
+            draw_bucket=draw_bucket,
         )
 
         # The second policy may use another postdraw key
@@ -869,10 +878,18 @@ class HeadToHeadEvaluator:
         # gets its own action space and keys, sharing the first
         # helper's RNG so a match stays one random stream. With
         # equal keys both sides use the same helper, as before.
+        # The same holds for the draw bucket
+        # (docs/proposals/ABSTRACTION-draw-bucket.md).
         if second_postdraw_key is None:
             second_postdraw_key = postdraw_key
 
-        if second_postdraw_key == postdraw_key:
+        if second_draw_bucket is None:
+            second_draw_bucket = draw_bucket
+
+        if (
+            second_postdraw_key == postdraw_key
+            and second_draw_bucket == draw_bucket
+        ):
             second_helper = self._helper
         else:
             second_helper = StrategyProfileEvaluator(
@@ -888,6 +905,7 @@ class HeadToHeadEvaluator:
                 ),
                 random_seed=random_seed,
                 postdraw_key=second_postdraw_key,
+                draw_bucket=second_draw_bucket,
             )
             second_helper._random = (
                 self._helper._random
@@ -1062,6 +1080,9 @@ class HeadToHeadEvaluator:
                     ),
                     postdraw_key=(
                         helper.postdraw_key
+                    ),
+                    draw_bucket=(
+                        helper.draw_bucket
                     ),
                 )
             )

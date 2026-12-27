@@ -1,6 +1,6 @@
 # 提案:合併 draw 分類(draw bucket 粗化)(day83)
 
-標記:**[確認]** = 已用程式或實測驗證;**[推測]** = 推論。等使用者核准後才實作。
+標記:**[確認]** = 已用程式或實測驗證;**[推測]** = 推論。核准(day83),已實作;雲端機制條件沒過(第 8 節)。
 
 ## 1. 問題 [確認]
 
@@ -89,3 +89,24 @@ draw 資訊集 = 手牌的 draw 分類(`solver/draw_hand_bucket.py` 的 `DrawHan
 2. A2 評估、SBR、`hand_strategy_resolver` 用 checkpoint 的分類查。
 3. 雲端機制實驗;通過後給筆電指令。
 4. 解庫支援;查詢 API 等 relative key 的第二階段一起做。
+
+## 8. 實作與雲端機制結果(day83)
+
+**實作 [確認]:** `--draw-bucket coarse`(預設 `standard`)。`InformationState.from_game` 在 draw 階段用 `coarse_draw_bucket`;訓練器(需要 bucket + full draw actions)、checkpoint v5(只有 coarse)、訓練狀態設定、A2 評估、SBR(profile 那一邊用 checkpoint 的分類，responder 用 standard)、不同分類之間的對打、power test、`HandStrategyResolver`、解庫(`abstraction.draw_bucket`)。查詢 API / browser 留到第二階段。預設路徑和上一個 commit 完全相同(150 次，exact 9,233 / relative 9,822 個資訊集，策略相同)。測試 1,015 個全過。靜態量測腳本 `scripts/ablate_draw_bucket.py` 重現第 2 節的表。
+
+**雲端機制(3,000 次，`full`、relative、ds4、simple、seed 42,只差 `--draw-bucket`):**
+
+| | standard | coarse |
+|---|---|---|
+| draw 資訊集 | 49,195 | 43,445(**少 1.13 倍**) |
+| draw regret 更新：平均 / visit-weighted 中位數 | 0.67 / 1 | 0.77 / 1 |
+| draw 覆蓋率 | 72.4% | 81.4% |
+| draw 打到時完全均勻 | 49.8% | 44.5% |
+| 時間 | 1,068 s | 1,089 s |
+
+**結果：條件沒過**(少 1.13 倍 < 1.5 倍;中位數沒有上升;只有完全均勻率下降)。照事先寫的規則停在這裡，沒有給筆電指令。
+
+**為什麼少得不多(跑完後的分析):**
+- [確認] 每個公開節點的 draw 資訊集數量受「到訪次數」限制，不是受分類數量限制:77% 的 draw 資訊集在到訪 100-1,000 次的公開節點，每次到訪只產生 0.51(standard)/ 0.44(coarse)個不同資訊集。coarse 合併的主要是罕見分類，而這些公開節點本來就很少碰到罕見分類。
+- [確認] 用全部手牌的分類比例和每個公開節點的到訪次數預測(期望的不同 key 數 Σ 1 − (1 − p)^n):3k 時比例 **1.18**(實際 1.13),所以實作符合設計;把到訪次數放大到 32k,比例 1.56。
+- [推測] 1.5 倍的門檻是用靜態分類數(2.9 倍)訂的，在 3k 不成立：是規則訂錯了跑的長度，不是實作錯。但不能事後改規則；要不要重新測、怎麼測，由使用者決定。

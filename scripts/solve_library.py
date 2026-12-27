@@ -36,6 +36,9 @@ from scripts import save_training_checkpoint  # noqa: E402
 from solver.benchmark_gates import (  # noqa: E402
     evaluate_gates,
 )
+from solver.draw_hand_bucket import (  # noqa: E402
+    DRAW_BUCKET_MODES,
+)
 from solver.postdraw_abstraction import (  # noqa: E402
     POSTDRAW_KEY_MODES,
 )
@@ -158,6 +161,10 @@ def parse_args(
         choices=POSTDRAW_KEY_MODES,
     )
     add.add_argument(
+        "--draw-bucket", default="standard",
+        choices=DRAW_BUCKET_MODES,
+    )
+    add.add_argument(
         "--note", default="",
     )
 
@@ -278,6 +285,7 @@ def command_add(
         iteration_weighting=args.iteration_weighting,
         draw_action_sampling=args.draw_action_sampling,
         postdraw_key=args.postdraw_key,
+        draw_bucket=args.draw_bucket,
         note=args.note,
     )
 
@@ -658,7 +666,9 @@ def format_solution(
             f"draw sampling "
             f"{abstraction.get('draw_action_sampling', 0)}, "
             f"postdraw key "
-            f"{abstraction.get('postdraw_key', 'exact')}; "
+            f"{abstraction.get('postdraw_key', 'exact')}, "
+            f"draw bucket "
+            f"{abstraction.get('draw_bucket', 'standard')}; "
             f"seed {entry['seed']} "
             f"({entry['seed_mode']})"
         ),

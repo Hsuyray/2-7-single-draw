@@ -7,7 +7,9 @@ from typing import (
 
 from solver.draw_hand_bucket import (
     DrawHandBucket,
+    coarse_draw_bucket,
     draw_hand_bucket,
+    validate_draw_bucket,
 )
 from solver.hand_abstraction import (
     ExactHandKey,
@@ -111,6 +113,7 @@ class InformationState:
         observer_seat: int,
         abstraction: AbstractionMode = "exact",
         postdraw_key: str = "exact",
+        draw_bucket: str = "standard",
     ) -> "InformationState":
         if not (
             0
@@ -143,6 +146,19 @@ class InformationState:
                 ),
             )
         )
+
+        validate_draw_bucket(
+            draw_bucket
+        )
+
+        if (
+            draw_bucket == "coarse"
+            and abstraction == "bucket"
+            and game.phase.value == "draw"
+        ):
+            own_hand_key = coarse_draw_bucket(
+                own_hand_key
+            )
 
         validate_postdraw_key(
             postdraw_key

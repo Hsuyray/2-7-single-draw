@@ -40,6 +40,9 @@ from solver.memory_guard import (  # noqa: E402
     iteration_chunks,
     peak_rss_bytes,
 )
+from solver.draw_hand_bucket import (  # noqa: E402
+    DRAW_BUCKET_MODES,
+)
 from solver.postdraw_abstraction import (  # noqa: E402
     POSTDRAW_KEY_MODES,
 )
@@ -187,6 +190,23 @@ def parse_args(
             "postdraw-key.md). Changes "
             "training; needs --bet-sizing "
             "fast or full."
+        ),
+    )
+
+    parser.add_argument(
+        "--draw-bucket",
+        choices=DRAW_BUCKET_MODES,
+        default="standard",
+        help=(
+            "standard (default): draw "
+            "information sets use the draw "
+            "bucket. coarse: draw-phase buckets "
+            "forget 4-flush positions and merge "
+            "high rank classes in paired hands "
+            "(docs/proposals/ABSTRACTION-draw-"
+            "bucket.md). Changes training; needs "
+            "--abstraction bucket and full draw "
+            "actions."
         ),
     )
 
@@ -484,6 +504,11 @@ def training_config(
             if args.postdraw_key != "exact"
             else {}
         ),
+        **(
+            {"draw_bucket": args.draw_bucket}
+            if args.draw_bucket != "standard"
+            else {}
+        ),
     }
 
 
@@ -659,6 +684,7 @@ def main(
                 args.draw_action_sampling
             ),
             postdraw_key=args.postdraw_key,
+            draw_bucket=args.draw_bucket,
             game_config=shared_game_config,
         )
 
@@ -805,6 +831,11 @@ def main(
     print(
         f"  postdraw key: "
         f"{args.postdraw_key}"
+    )
+
+    print(
+        f"  draw bucket: "
+        f"{args.draw_bucket}"
     )
 
     print(

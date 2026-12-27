@@ -31,12 +31,34 @@ CHECKPOINT_FORMAT_VERSION = 3
 # their states up with the wrong key. Every other checkpoint stays v3.
 RELATIVE_POSTDRAW_CHECKPOINT_VERSION = 4
 
+# v5 (day83): adds draw_bucket. Only checkpoints trained with the coarse
+# draw bucket (docs/proposals/ABSTRACTION-draw-bucket.md) are written as v5,
+# with either postdraw key, so code that predates it refuses them instead of
+# looking their draw states up with the standard bucket. Other checkpoints
+# stay v3 / v4.
+COARSE_DRAW_CHECKPOINT_VERSION = 5
+
 SUPPORTED_CHECKPOINT_VERSIONS = {
     1,
     2,
     3,
     4,
+    5,
 }
+
+
+def checkpoint_version_for(
+    *,
+    postdraw_key: str,
+    draw_bucket: str,
+) -> int:
+    if draw_bucket == "coarse":
+        return COARSE_DRAW_CHECKPOINT_VERSION
+
+    if postdraw_key == "relative":
+        return RELATIVE_POSTDRAW_CHECKPOINT_VERSION
+
+    return CHECKPOINT_FORMAT_VERSION
 
 CHECKPOINT_GAME = "2-7-single-draw"
 
@@ -128,6 +150,13 @@ class StrategyCheckpointMetadata:
     # checkpoints unpickle without the attribute and read the class
     # default "exact".
     postdraw_key: str = "exact"
+
+    # --- v5 addition ---
+
+    # "standard" or "coarse" (solver/draw_hand_bucket.py). Older
+    # checkpoints unpickle without the attribute and read the class
+    # default "standard".
+    draw_bucket: str = "standard"
 
     def __post_init__(self) -> None:
         if self.format_version not in (
@@ -243,16 +272,42 @@ class StrategyCheckpointMetadata:
                 "key."
             )
 
+        if self.draw_bucket not in {
+            "standard",
+            "coarse",
+        }:
+            raise ValueError(
+                "Unknown checkpoint draw bucket."
+            )
+
         if (
-            self.postdraw_key == "relative"
-        ) != (
             self.format_version
-            == RELATIVE_POSTDRAW_CHECKPOINT_VERSION
+            in {
+                RELATIVE_POSTDRAW_CHECKPOINT_VERSION,
+                COARSE_DRAW_CHECKPOINT_VERSION,
+            }
+            and self.format_version
+            != checkpoint_version_for(
+                postdraw_key=self.postdraw_key,
+                draw_bucket=self.draw_bucket,
+            )
+        ) or (
+            self.format_version
+            not in {
+                RELATIVE_POSTDRAW_CHECKPOINT_VERSION,
+                COARSE_DRAW_CHECKPOINT_VERSION,
+            }
+            and (
+                self.postdraw_key == "relative"
+                or self.draw_bucket == "coarse"
+            )
         ):
             raise ValueError(
-                "Only v4 checkpoints use the "
-                "relative postdraw key, and "
-                "every v4 checkpoint does."
+                "Checkpoint version does not match "
+                "its keys: v5 exactly when the draw "
+                "bucket is coarse, otherwise v4 "
+                "exactly when the postdraw key is "
+                "relative."
             )
 
 
@@ -315,6 +370,7 @@ def build_checkpoint_metadata(
         | None
     ) = None,
     postdraw_key: str = "exact",
+    draw_bucket: str = "standard",
 ) -> StrategyCheckpointMetadata:
     (
         bet_sizing_mode,
@@ -330,10 +386,9 @@ def build_checkpoint_metadata(
     )
 
     return StrategyCheckpointMetadata(
-        format_version=(
-            RELATIVE_POSTDRAW_CHECKPOINT_VERSION
-            if postdraw_key == "relative"
-            else CHECKPOINT_FORMAT_VERSION
+        format_version=checkpoint_version_for(
+            postdraw_key=postdraw_key,
+            draw_bucket=draw_bucket,
         ),
         game=CHECKPOINT_GAME,
         created_at_utc=(
@@ -390,6 +445,7 @@ def build_checkpoint_metadata(
             postdraw_bucket_count
         ),
         postdraw_key=postdraw_key,
+        draw_bucket=draw_bucket,
     )
 
 
@@ -415,7 +471,10 @@ def save_strategy_checkpoint(
         "format_version": (
             metadata.format_version
             if metadata.format_version
-            == RELATIVE_POSTDRAW_CHECKPOINT_VERSION
+            in {
+                RELATIVE_POSTDRAW_CHECKPOINT_VERSION,
+                COARSE_DRAW_CHECKPOINT_VERSION,
+            }
             else CHECKPOINT_FORMAT_VERSION
         ),
         "metadata": metadata,
@@ -632,6 +691,7 @@ def _upgrade_metadata(
     if payload_version in (
         CHECKPOINT_FORMAT_VERSION,
         RELATIVE_POSTDRAW_CHECKPOINT_VERSION,
+        COARSE_DRAW_CHECKPOINT_VERSION,
     ):
         return metadata
 

@@ -644,6 +644,11 @@ def build_report(
                         "postdraw_key",
                         "exact",
                     ),
+                    previous_draw_bucket=getattr(
+                        previous.metadata,
+                        "draw_bucket",
+                        "standard",
+                    ),
                 )
             )
 

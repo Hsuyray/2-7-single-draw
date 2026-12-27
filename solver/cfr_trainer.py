@@ -36,6 +36,9 @@ from solver.postdraw_abstraction import (
     uses_relative_key,
     validate_postdraw_key,
 )
+from solver.draw_hand_bucket import (
+    validate_draw_bucket,
+)
 from solver.node_store import (
     NodeStore,
 )
@@ -193,6 +196,12 @@ class CFRTrainer:
     # docs/proposals/ABSTRACTION-postdraw-key.md). Training states saved
     # before the option existed unpickle with the class default "exact".
     postdraw_key: PostdrawKeyMode = "exact"
+
+    # "standard" (default): draw information sets use draw_hand_bucket.
+    # "coarse": draw-phase buckets are coarsened (coarse_draw_bucket,
+    # docs/proposals/ABSTRACTION-draw-bucket.md). Training states saved before
+    # the option existed unpickle with the class default "standard".
+    draw_bucket: str = "standard"
 
     game_config: (
         GameConfig
@@ -390,6 +399,22 @@ class CFRTrainer:
         self._resolved_draw_action_mode = (
             self._resolve_draw_action_mode()
         )
+
+        validate_draw_bucket(
+            self.draw_bucket
+        )
+
+        if self.draw_bucket == "coarse" and (
+            self.abstraction != "bucket"
+            or self._resolved_draw_action_mode
+            != "full"
+        ):
+            raise ValueError(
+                "The coarse draw bucket needs the "
+                "bucket abstraction with full "
+                "draw actions (actions must be the "
+                "same for every hand in a bucket)."
+            )
     
         self._random = random.Random(
             self.random_seed
@@ -1017,6 +1042,9 @@ class CFRTrainer:
                 postdraw_key=(
                     self.postdraw_key
                 ),
+                draw_bucket=(
+                    self.draw_bucket
+                ),
             )
         )
 
@@ -1159,6 +1187,11 @@ class CFRTrainer:
                 postdraw_bucket_count
             ),
             postdraw_key=self.postdraw_key,
+            draw_bucket=getattr(
+                self,
+                "draw_bucket",
+                "standard",
+            ),
         )
 
     def save_checkpoint(

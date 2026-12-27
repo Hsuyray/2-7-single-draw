@@ -152,6 +152,7 @@ def new_solution_entry(
     iteration_weighting: str = "uniform",
     draw_action_sampling: int = 0,
     postdraw_key: str = "exact",
+    draw_bucket: str = "standard",
     note: str = "",
 ) -> dict[str, Any]:
     if stack <= 0:
@@ -193,6 +194,7 @@ def new_solution_entry(
             "iteration_weighting": iteration_weighting,
             "draw_action_sampling": draw_action_sampling,
             "postdraw_key": postdraw_key,
+            "draw_bucket": draw_bucket,
         },
         "seed": seed,
         "seed_mode": seed_mode,
@@ -298,6 +300,10 @@ def training_argv(
         # they use the exact postdraw key.
         "--postdraw-key",
         abstraction.get("postdraw_key", "exact"),
+        # Entries written before day83 have no draw_bucket:
+        # they use the standard draw bucket.
+        "--draw-bucket",
+        abstraction.get("draw_bucket", "standard"),
     ]
 
 
